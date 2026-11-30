@@ -1,8 +1,8 @@
 # TheoShift Plan
 
-**Last updated:** 2026-11-09  
+**Last updated:** 2026-11-30  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **v4.45.0 LIVE** (GREEN `10.92.3.22`, `a2840643`). **v4.45.1 STANDBY** BLUE `10.92.3.24` (`4cf4b85e`). Not switched. Switch #119.
+**Status:** **LIVE GREEN** `10.92.3.22` and **STANDBY BLUE** `10.92.3.24` are both healthy at `15c6d86a` (version label 4.45.1). Switch #121 (2026-11-21). `main` is `f9f1fa35` (Windsurf cleanup) and is not deployed.
 
 ---
 
@@ -23,10 +23,15 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — v4.45.1 (oversight sign-in and the Oversight/Volunteer switch) is on STANDBY, not live. TestFlight is still build 13. The next iOS archive hangs in the thinned asset compile. Android 1.0.0 version code 5 is on the Play internal track. Maestro sign-in passed on the iOS Simulator and the Android emulator.
+- **Volunteer phone app** — TestFlight is still build 13. The next iOS archive hangs in the thinned asset compile. Android 1.0.0 version code 5 is on the Play internal track. Both website nodes already include the oversight sign-in work that was v4.45.1, plus the Nov 20 stack upgrade.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
-- **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0.
+- **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
 - **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
+
+### Recently Completed (2026-11-20 → 2026-11-27)
+- ✅ **Runtime stack** — Next 16, React 19, Prisma 7, Tailwind 4 so standby can build on Ubuntu 26.04 and Node 26 (`64b97d16`). LIVE and STANDBY are both `15c6d86a`.
+- ✅ **Tests** — Hook and export tests match toast and assignment calls (`15c6d86a`).
+- ✅ **Windsurf cleanup** — Committed on `main` (`f9f1fa35`). Not deployed.
 
 ### Recently Completed (2026-11-08)
 - ✅ **v4.45.0** — Phone Tools opens the website. Chat can alert the lock screen. Shipped + synced (`a2840643`)
