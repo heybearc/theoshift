@@ -1,8 +1,8 @@
 # TheoShift Plan
 
-**Last updated:** 2026-11-30  
+**Last updated:** 2026-12-06  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE GREEN** `10.92.3.22` and **STANDBY BLUE** `10.92.3.24` are both healthy at `15c6d86a` (version label 4.45.1). Switch #121 (2026-11-21). `main` is `f9f1fa35` (Windsurf cleanup) and is not deployed.
+**Status:** **LIVE GREEN** `10.92.3.22` is healthy at `15c6d86a` (version label 4.45.1). **STANDBY BLUE** `10.92.3.24` is down (`blue.theoshift.com` returns 502). Switch #121 (2026-11-21). `main` is `da16e581`.
 
 ---
 
@@ -320,7 +320,8 @@ Feedback **FB-036** closed as deferred; all scope lives in this section until an
 ## Known Issues
 
 ### Current
-- **qa-01 standby URL** — `detect-standby.sh` cannot read HAProxy and uses `.env.test`. After the 2026-10-20 switch, STANDBY is GREEN. `STANDBY_URL` must be `https://green.theoshift.com` or the next gate hits LIVE.
+- **STANDBY BLUE down** — On 2026-12-06 `https://blue.theoshift.com` returned 502 and the health check failed. LIVE GREEN is healthy. Do not deploy or run the release gate until BLUE answers.
+- **qa-01 standby URL** — `detect-standby.sh` cannot read HAProxy and uses `.env.test`. After switch #121, STANDBY is BLUE. `STANDBY_URL` must be `https://blue.theoshift.com` once that node is healthy, or the next gate hits LIVE.
 - **Volunteer Login via Node IP** — Cannot test volunteer login on STANDBY via node IP (http://10.92.3.24:3001)
   - Root cause: NEXTAUTH_URL=https://theoshift.com forces Secure cookies (HTTPS only)
   - Browser rejects secure cookies over HTTP connection to node IP
