@@ -278,6 +278,7 @@ For issues or questions:
 4. Contact the project maintainer for deployment access
 
 ## 📝 Version History
+- **v4.46.0** (2026-12-13) - The phone sign-in matches the website, and the phone can unlock with Face ID or fingerprint
 - **v4.45.1** (2026-11-08) - The phone sign-in screen chooses Oversight or Volunteer, and oversight sign-in works
 - **v4.45.0** (2026-11-08) - The phone app opens the rest of the website, and chat can alert the lock screen
 - **v4.44.0** (2026-11-05) - A lost phone can be signed out, and store review can use a sign-in code
