@@ -1,12 +1,14 @@
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { router } from 'expo-router'
+import DeviceAccessRows from '@/components/DeviceAccessRows'
 import MenuRow from '@/components/MenuRow'
 import { theme } from '@/constants/theme'
 import { profileNeedsAttention, useDashboard } from '@/lib/dashboard'
 import { useAuth } from '@/lib/auth'
 
 export default function MoreScreen() {
-  const { token, signOut } = useAuth()
+  const { token, staffToken, apiBase, signOut } = useAuth()
+  const sessionToken = token || staffToken
   const { data, loading, error, reload } = useDashboard()
   const needsProfile = profileNeedsAttention(data?.volunteer)
   const pendingAnnouncements = data?.announcements?.length || 0
@@ -91,6 +93,8 @@ export default function MoreScreen() {
       {pendingAnnouncements === 0 && !loading && data ? (
         <Text style={styles.empty}>No announcements for this event.</Text>
       ) : null}
+
+      {sessionToken ? <DeviceAccessRows apiBase={apiBase} token={sessionToken} /> : null}
 
       <Pressable
         accessibilityRole="button"

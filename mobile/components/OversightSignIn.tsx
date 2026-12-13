@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput } from 'react-native'
+import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, TextInput } from 'react-native'
 import { theme } from '@/constants/theme'
 import { useAuth } from '@/lib/auth'
 
@@ -41,10 +41,8 @@ export default function OversightSignIn({
             Event tools, IVS, positions, volunteers, and system admin use the same email and password as the website.
           </Text>
         </>
-      ) : (
-        <Text style={styles.help}>Use the same email and password as the website.</Text>
-      )}
-      <Text style={styles.label}>Email</Text>
+      ) : null}
+      <Text style={styles.label}>Email Address</Text>
       <TextInput
         testID="sign-in-staff-email"
         value={email}
@@ -52,7 +50,8 @@ export default function OversightSignIn({
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="email-address"
-        placeholder="you@example.com"
+        textContentType="username"
+        placeholder="Enter your email address"
         style={styles.input}
       />
       <Text style={styles.label}>Password</Text>
@@ -63,18 +62,27 @@ export default function OversightSignIn({
         autoCapitalize="none"
         autoCorrect={false}
         secureTextEntry
-        placeholder="Website password"
+        textContentType="password"
+        placeholder="Enter your password"
         style={styles.input}
       />
+      {error ? (
+        <Text style={styles.error}>{error}</Text>
+      ) : null}
       <Pressable
         testID="sign-in-staff-submit"
         style={[styles.button, (!email.trim() || !password || busy) && styles.buttonDisabled]}
         disabled={!email.trim() || !password || busy}
         onPress={() => void submit()}
       >
-        {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Sign in as oversight</Text>}
+        {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Sign In</Text>}
       </Pressable>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <Text style={styles.support}>
+        Need access?{' '}
+        <Text style={styles.supportLink} onPress={() => void Linking.openURL('mailto:theoshift.team@gmail.com')}>
+          Contact TheoShift Support
+        </Text>
+      </Text>
     </>
   )
 }
@@ -102,5 +110,7 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: { opacity: 0.5 },
   buttonText: { color: '#fff', fontWeight: '700', fontSize: 16 },
-  error: { marginTop: 16, color: '#b91c1c', lineHeight: 22 },
+  error: { marginTop: 12, color: '#b91c1c', lineHeight: 22 },
+  support: { marginTop: 16, textAlign: 'center', color: '#4b5563', fontSize: 14, lineHeight: 20 },
+  supportLink: { color: '#2563eb', fontWeight: '600' },
 })

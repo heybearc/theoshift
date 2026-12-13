@@ -1,4 +1,4 @@
-import { AppState, Platform } from 'react-native'
+import { AppState, Linking, Platform } from 'react-native'
 import Constants from 'expo-constants'
 import * as Device from 'expo-device'
 import * as Notifications from 'expo-notifications'
@@ -7,6 +7,8 @@ import { apiRequest } from './api'
 
 export const PHONE_ALERT_CHANNEL_ID = 'chat-alerts'
 const SEEN_ALERT_KEY = 'theoshift.lastNotification'
+
+export type AlertPermission = 'granted' | 'denied' | 'undetermined' | 'unavailable'
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -32,8 +34,16 @@ async function ensureAndroidChannel() {
   })
 }
 
-export async function registerChatPush(apiBase: string, token: string) {
-  if (!Device.isDevice) return
+export async function phoneAlertPermission(): Promise<AlertPermission> {
+  if (!Device.isDevice) return 'unavailable'
+  const current = await Notifications.getPermissionsAsync()
+  if (current.status === 'granted') return 'granted'
+  if (current.status === 'denied') return 'denied'
+  return 'undetermined'
+}
+
+export async function registerChatPush(apiBase: string, token: string): Promise<AlertPermission> {
+  if (!Device.isDevice) return 'unavailable'
   await ensureAndroidChannel()
   const current = await Notifications.getPermissionsAsync()
   let status = current.status
@@ -43,7 +53,7 @@ export async function registerChatPush(apiBase: string, token: string) {
     })
     status = requested.status
   }
-  if (status !== 'granted') return
+  if (status !== 'granted') return 'denied'
 
   const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId
   const expoToken = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined)
@@ -52,6 +62,17 @@ export async function registerChatPush(apiBase: string, token: string) {
     token,
     body: { expoPushToken: expoToken.data, platform: Platform.OS },
   })
+  return 'granted'
+}
+
+export async function enablePhoneAlerts(apiBase: string, token: string): Promise<AlertPermission> {
+  if (!Device.isDevice) return 'unavailable'
+  const current = await Notifications.getPermissionsAsync()
+  if (current.status !== 'granted' && current.canAskAgain === false) {
+    await Linking.openSettings()
+    return 'denied'
+  }
+  return registerChatPush(apiBase, token)
 }
 
 export async function refreshAppBadge(apiBase: string, token: string) {

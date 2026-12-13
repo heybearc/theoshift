@@ -3,17 +3,11 @@ appId: app.theoshift.volunteer
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "Sign in"
+    visible: "TheoShift"
     timeout: 120000
 - assertVisible:
     id: "sign-in-volunteer"
-- assertVisible: "Email me a sign-in link"
-- tapOn:
-    id: "sign-in-oversight"
-- extendedWaitUntil:
-    visible: "Sign in as oversight"
-    timeout: 10000
-- assertVisible: "Event tools use the same email and password as the website."
+- assertVisible: "Signing in as Oversight or Support"
 - assertVisible:
     id: "sign-in-staff-email"
 - assertVisible:
@@ -21,7 +15,13 @@ appId: app.theoshift.volunteer
 - tapOn:
     id: "sign-in-volunteer"
 - extendedWaitUntil:
-    visible: "Email me a sign-in link"
+    visible: "Send Sign-In Link"
     timeout: 10000
 - assertVisible:
     id: "sign-in-email"
+- assertVisible: "Signing in as Volunteer"
+- tapOn:
+    id: "sign-in-oversight"
+- extendedWaitUntil:
+    visible: "Signing in as Oversight or Support"
+    timeout: 10000

@@ -64,6 +64,12 @@
       ],
       "expo-secure-store",
       [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Unlock TheoShift with Face ID."
+        }
+      ],
+      [
         "expo-notifications",
         {
           "color": "#1e40af",
