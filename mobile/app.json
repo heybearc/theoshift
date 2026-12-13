@@ -10,7 +10,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.theoshift.volunteer",
-      "buildNumber": "13",
+      "buildNumber": "14",
       "associatedDomains": [
         "applinks:theoshift.com"
       ],
@@ -20,7 +20,7 @@
     },
     "android": {
       "package": "app.theoshift.volunteer",
-      "versionCode": 5,
+      "versionCode": 6,
       "usesCleartextTraffic": false,
       "intentFilters": [
         {
