@@ -1,8 +1,8 @@
 # TheoShift Plan
 
-**Last updated:** 2026-12-06  
+**Last updated:** 2026-12-14  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE GREEN** `10.92.3.22` is healthy at `15c6d86a` (version label 4.45.1). **STANDBY BLUE** `10.92.3.24` is down (`blue.theoshift.com` returns 502). Switch #121 (2026-11-21). `main` is `da16e581`.
+**Status:** **LIVE BLUE** `10.92.3.24` and **STANDBY GREEN** `10.92.3.22` are both healthy at **v4.46.0**. Switch #122 (2026-12-13). `main` is `969c5801`.
 
 ---
 
@@ -23,10 +23,13 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — TestFlight is still build 13. The next iOS archive hangs in the thinned asset compile. Android 1.0.0 version code 5 is on the Play internal track. Both website nodes already include the oversight sign-in work that was v4.45.1, plus the Nov 20 stack upgrade.
+- **Volunteer phone app** — v4.46.0 sign-in matches the website. iOS build 14 is in TestFlight. Android version code 6 is on the Play internal track. Install those builds before another store upload.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
 - **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
 - **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
+
+### Recently Completed (2026-12-13)
+- ✅ **v4.46.0** — Phone sign-in matches the website. Face ID or fingerprint unlock. Message alerts for oversight. Shipped + synced (`969c5801`)
 
 ### Recently Completed (2026-11-20 → 2026-11-27)
 - ✅ **Runtime stack** — Next 16, React 19, Prisma 7, Tailwind 4 so standby can build on Ubuntu 26.04 and Node 26 (`64b97d16`). LIVE and STANDBY are both `15c6d86a`.

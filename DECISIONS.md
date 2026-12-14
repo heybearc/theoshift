@@ -685,12 +685,17 @@ This document tracks significant technical decisions made during development.
 ### D-TS-057: Phone store releases are built on this Mac
 **Date:** 2026-11-08  
 **Decision:** `npm run release:ios` and `npm run release:android` in `mobile/` build and upload with Fastlane. The Apple team key is shared. The Android keystore is TheoShift’s.  
-**Consequences:** Android 1.0.0 version code 5 is on the Play internal track (`245407d8`). iOS local upload waits on Xcode.
+**Consequences:** Android 1.0.0 version code 6 is on the Play internal track. iOS 1.0.0 (14) is uploaded to TestFlight (2026-12-13). An agent shell must set `JAVA_HOME` to Homebrew OpenJDK 17 and `ANDROID_HOME` to `~/Library/Android/sdk` before `npm run release:android`.
 
 ### D-TS-058: Phone UI tests run on this Mac; do not replace Xcode actool
 **Date:** 2026-11-09  
 **Decision:** `npm run test:phone` drives the sign-in screen with Maestro on the iOS Simulator and the local Android emulator. The iOS archive’s thinned `actool` run hangs because it omits `--bundle-identifier`. Do not replace `actool` inside Xcode.app. macOS returns Operation not permitted.  
-**Consequences:** Sign-in flow passed on both simulators (`894224b1`). TestFlight is still build 13. v4.45.1 is on STANDBY BLUE and was not switched.
+**Consequences:** Sign-in flow passed on both simulators (`894224b1`). The Fastlane lane sets `ACTOOL_FALLBACK_BUNDLE_ID` so the thinned compile gets a bundle id without replacing Xcode’s `actool`. iOS build 14 uploaded on 2026-12-13.
+
+### D-TS-059: Phone sign-in matches the website and can unlock with biometrics
+**Date:** 2026-12-13  
+**Decision:** The phone sign-in screen uses the website’s Oversight and Volunteer card. A saved session can unlock with Face ID or Touch ID on Apple, and with Android’s fingerprint or face prompt. Oversight sessions register for the same message alerts as volunteers.  
+**Consequences:** Shipped **v4.46.0** (switch #122). iOS build 14 is in TestFlight. Android version code 6 is on the Play internal track.
 
 ---
 
