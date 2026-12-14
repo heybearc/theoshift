@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE BLUE** `10.92.3.24` and **STANDBY GREEN** `10.92.3.22` are both healthy at **v4.46.0**. Switch #122 (2026-12-13). `main` is `969c5801`.
+**Status:** **LIVE BLUE** `10.92.3.24` is **v4.46.1**. **STANDBY GREEN** `10.92.3.22` is **v4.46.1** plus oversight navigation (`5ab17a8a`). Switch #123 (2026-12-14). `main` is `5ab17a8a`.
 
 ---
 
@@ -23,10 +23,14 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — v4.46.0 sign-in matches the website. iOS build 14 is in TestFlight. Android version code 6 is on the Play internal track. Install those builds before another store upload.
+- **Volunteer phone app** — v4.46.1 is live. iOS build 15 and Android version code 9 are uploaded. Oversight tabs (Events, Volunteers, Positions, Help) are on STANDBY only (`5ab17a8a`) and need the next store build. Do not upload 15 or version code 9 again.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
 - **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
 - **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
+
+### Recently Completed (2026-12-14)
+- ✅ **v4.46.1** — Phone sign-in stays signed in after Face ID. Shipped + synced (`70cd9b7d`, switch #123).
+- ✅ **Oversight tabs** — Events, Volunteers, Positions, Help. On STANDBY GREEN only (`5ab17a8a`).
 
 ### Recently Completed (2026-12-13)
 - ✅ **v4.46.0** — Phone sign-in matches the website. Face ID or fingerprint unlock. Message alerts for oversight. Shipped + synced (`969c5801`)

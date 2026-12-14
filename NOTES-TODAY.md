@@ -16,11 +16,13 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - Agent Android builds need Android Studio's JBR as `JAVA_HOME` and `ANDROID_HOME=~/Library/Android/sdk`.
 
 ### Decisions to Promote
-- D-TS-059 recorded: phone sign-in matches the website, biometric unlock, oversight message alerts.
+- D-TS-060: oversight phone tabs are Events, Volunteers, Positions, and Help. Chat alerts use a volunteer session only.
 
 ### Blockers / Risks
 - FB-036 still blocked on age format, visibility, and photo storage.
 - Do not upload iOS build 15 or Android version code 9 again.
+- Oversight navigation (`5ab17a8a`) is on STANDBY GREEN only. The phone still needs a new store build before those tabs appear.
+- Face ID was not tried on a device yet.
 
 ### Links / Commands
 - LIVE: https://theoshift.com

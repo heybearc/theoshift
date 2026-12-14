@@ -695,7 +695,12 @@ This document tracks significant technical decisions made during development.
 ### D-TS-059: Phone sign-in matches the website and can unlock with biometrics
 **Date:** 2026-12-13  
 **Decision:** The phone sign-in screen uses the website’s Oversight and Volunteer card. A saved session can unlock with Face ID or Touch ID on Apple, and with Android’s fingerprint or face prompt. Oversight sessions register for the same message alerts as volunteers.  
-**Consequences:** Shipped **v4.46.0** (switch #122). iOS build 14 is in TestFlight. Android version code 6 is on the Play internal track.
+**Consequences:** Shipped **v4.46.0** (switch #122). iOS build 14 is in TestFlight. Android version code 6 is on the Play internal track. The oversight message-alert line is superseded by D-TS-060.
+
+### D-TS-060: Oversight on the phone uses Events, Volunteers, Positions, and Help
+**Date:** 2026-12-14  
+**Decision:** An oversight sign-in follows the website phone tabs: Events, Volunteers, Positions, and Help. Assignments and Chat stay on a volunteer sign-in. Face ID is offered only after sign-in has left the sign-in screen. Chat alerts use a volunteer session. A staff token must not be sent to those endpoints, because a 401 clears the oversight session.  
+**Consequences:** v4.46.1 (`70cd9b7d`, switch #123) keeps sign-in. iOS build 15 and Android version code 9 are uploaded and must not be uploaded again. Oversight navigation (`5ab17a8a`) is on STANDBY GREEN only. It needs a new store build before the phone shows it.
 
 ---
 
