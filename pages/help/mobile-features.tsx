@@ -15,7 +15,7 @@ export default function MobileFeaturesHelp() {
         <h2>📲 TheoShift phone app</h2>
         <p>
           If you have the TheoShift app on an iPhone or Android phone, the sign-in screen matches the website. Choose Oversight or Volunteer. Oversight uses the same email and password as the website. Volunteers use the same email link, or a sign-in code if you were given one.
-          After you sign in, the phone can ask to unlock TheoShift next time with Face ID or Touch ID. Android phones use fingerprint or face unlock. You can turn that on or off under More.
+          After you sign in, you stay in the app. The phone can then ask to unlock TheoShift next time with Face ID or Touch ID. Android phones use fingerprint or face unlock. You can turn that on or off under More.
           Assignments and chat are on their own tabs. On Assignments you can enter the attendance count that is open for you, open the station diagram, and mark a pinned announcement as read. A submitted count stays grey until an overseer or event staff changes it.
           <strong>More</strong> has notifications, availability, documents, contacts, and your email and phone. Notifications lets you allow message alerts. Chat can also ask for that permission right after you sign in.
           Keymen and overseers also see the volunteers assigned to them, including assignments, count times, and lanyards. They can filter that list to their own positions. Check-in appears on that list only when the event uses the IVS module.
