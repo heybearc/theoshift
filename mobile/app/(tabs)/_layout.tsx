@@ -62,6 +62,7 @@ function AppTabs() {
           name="volunteers"
           options={{
             title: 'Volunteers',
+            headerShown: false,
             href: oversight ? undefined : null,
             tabBarIcon: ({ color }) => (
               <SymbolView name={{ ios: 'person.2', android: 'group', web: 'group' }} tintColor={color} size={24} />
@@ -72,6 +73,7 @@ function AppTabs() {
           name="positions"
           options={{
             title: 'Positions',
+            headerShown: false,
             href: oversight ? undefined : null,
             tabBarIcon: ({ color }) => (
               <SymbolView

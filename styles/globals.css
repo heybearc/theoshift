@@ -29,6 +29,19 @@ a {
   text-decoration: none;
 }
 
+/* Pages opened from the phone app already have the app's tab bar. */
+html.theoshift-app .theoshift-site-header,
+html.theoshift-app .theoshift-site-footer,
+html.theoshift-app .theoshift-phone-nav,
+html.theoshift-app .theoshift-fab {
+  display: none !important;
+}
+
+html.theoshift-app main {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
 :root {
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;

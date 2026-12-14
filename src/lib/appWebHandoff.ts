@@ -26,16 +26,33 @@ export async function writeStaffSessionCookie(
     maxAge: VOLUNTEER_SESSION_SECONDS,
   })
 
-  res.setHeader(
-    'Set-Cookie',
+  const secure = useSecureCookies(req)
+  res.setHeader('Set-Cookie', [
     serialize(sessionTokenCookieName(req), token, {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
-      secure: useSecureCookies(req),
+      secure,
       maxAge: VOLUNTEER_SESSION_SECONDS,
-    })
-  )
+    }),
+    appEmbedCookie(secure),
+  ])
+}
+
+export function appendAppEmbedCookie(req: NextApiRequest, res: NextApiResponse) {
+  const current = res.getHeader('Set-Cookie')
+  const list = current == null ? [] : Array.isArray(current) ? current.map(String) : [String(current)]
+  res.setHeader('Set-Cookie', [...list, appEmbedCookie(useSecureCookies(req))])
+}
+
+function appEmbedCookie(secure: boolean) {
+  return serialize('theoshift_app', '1', {
+    path: '/',
+    httpOnly: false,
+    sameSite: 'lax',
+    secure,
+    maxAge: VOLUNTEER_SESSION_SECONDS,
+  })
 }
 
 export function sessionDeniedHtml(): string {

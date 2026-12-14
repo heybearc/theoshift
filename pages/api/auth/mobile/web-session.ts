@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { handoffHtml, sessionDeniedHtml, verifyWebHandoff, writeStaffSessionCookie } from '@/lib/appWebHandoff'
+import { appendAppEmbedCookie, handoffHtml, sessionDeniedHtml, verifyWebHandoff, writeStaffSessionCookie } from '@/lib/appWebHandoff'
 import { isOversightRole } from '@/lib/mobileSession'
 import { prisma } from '@/lib/prisma'
 import { createVolunteerSignin, volunteerAccessAllows, writeVolunteerSessionCookie } from '@/lib/volunteerSignins'
@@ -39,6 +39,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         },
         sid
       )
+      appendAppEmbedCookie(req, res)
     } else {
       const user = await prisma.users.findUnique({ where: { id: handoff.sub } })
       if (!user || !user.isActive || !isOversightRole(user.role)) {

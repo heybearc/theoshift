@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { router } from 'expo-router'
 import { theme } from '@/constants/theme'
 import { useStaffEvents, type StaffEvent } from '@/lib/staffEvents'
 
@@ -31,7 +32,7 @@ export default function EventsHome() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <Text style={styles.lead}>Pick the event you are working. Volunteers and Positions stay on that event.</Text>
+      <Text style={styles.lead}>Tap an event to open it. Events at the top of the next page brings you back.</Text>
       <TextInput
         value={query}
         onChangeText={setQuery}
@@ -61,13 +62,16 @@ export default function EventsHome() {
               return (
                 <Pressable
                   key={event.id}
-                  onPress={() => setEventId(event.id)}
+                  onPress={() => {
+                    setEventId(event.id)
+                    router.navigate('/volunteers')
+                  }}
                   style={[styles.card, selected && styles.cardOn]}
                 >
                   <Text style={styles.name}>{event.name}</Text>
                   {formatRange(event) ? <Text style={styles.meta}>{formatRange(event)}</Text> : null}
                   {event.location ? <Text style={styles.meta}>{event.location}</Text> : null}
-                  {selected ? <Text style={styles.selected}>Selected</Text> : null}
+                  <Text style={styles.selected}>{selected ? 'Open again' : 'Open'}</Text>
                 </Pressable>
               )
             })}

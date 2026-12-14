@@ -6,14 +6,14 @@ import { WebView } from 'react-native-webview'
 import { theme } from '@/constants/theme'
 import { apiRequest } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
+import { useStaffEvents } from '@/lib/staffEvents'
 
 const Browser = WebView as unknown as ComponentType<Record<string, unknown>>
 
 const hideSiteChrome = `
   (function () {
-    const style = document.createElement('style')
-    style.textContent = 'nav.fixed.bottom-0, footer { display: none !important; } main { padding-bottom: 16px !important; }'
-    document.head.appendChild(style)
+    document.documentElement.classList.add('theoshift-app')
+    document.cookie = 'theoshift_app=1; path=/; SameSite=Lax'
   })()
   true
 `
@@ -32,6 +32,7 @@ export function PickEvent() {
 
 export default function StaffWebPage({ path }: { path: string }) {
   const { staffToken, apiBase } = useAuth()
+  const { event } = useStaffEvents()
   const [uri, setUri] = useState('')
   const [error, setError] = useState('')
 
@@ -65,6 +66,15 @@ export default function StaffWebPage({ path }: { path: string }) {
 
   return (
     <View style={styles.screen}>
+      <View style={styles.crumb}>
+        <Pressable accessibilityRole="button" onPress={() => router.navigate('/')} hitSlop={8}>
+          <Text style={styles.crumbLink}>Events</Text>
+        </Pressable>
+        <Text style={styles.crumbSep}>/</Text>
+        <Text style={styles.crumbTitle} numberOfLines={1}>
+          {event?.name || 'Event'}
+        </Text>
+      </View>
       {!uri && !error ? <ActivityIndicator style={styles.spinner} /> : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {uri ? (
@@ -114,6 +124,19 @@ export default function StaffWebPage({ path }: { path: string }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#fff' },
+  crumb: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    minHeight: 44,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.line,
+    backgroundColor: '#fff',
+  },
+  crumbLink: { color: theme.navy, fontWeight: '700', fontSize: 16 },
+  crumbSep: { color: theme.muted, fontSize: 16 },
+  crumbTitle: { flex: 1, color: theme.ink, fontSize: 16, fontWeight: '600' },
   web: { flex: 1 },
   spinner: { marginTop: 24 },
   error: { color: '#b91c1c', lineHeight: 22, padding: 16 },

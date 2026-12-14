@@ -100,7 +100,7 @@ export default function EventLayout({
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Navigation Header */}
-      <nav className="bg-white shadow-sm border-b border-gray-200">
+      <nav className="theoshift-site-header bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-w-0">
           <div className="flex justify-between items-center gap-2 min-h-16 min-w-0 py-2 md:py-0 md:h-16">
             {/* Left side - Logo and Navigation */}
@@ -239,7 +239,7 @@ export default function EventLayout({
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 mt-auto mb-16 md:mb-0">
+      <footer className="theoshift-site-footer bg-white border-t border-gray-200 mt-auto mb-16 md:mb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600">
             <p>© 2026 TheoShift. All rights reserved.</p>

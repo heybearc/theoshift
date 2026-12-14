@@ -83,7 +83,7 @@ export default function FloatingActionButton({
       )}
 
       {/* FAB Container */}
-      <div className={`fixed ${positionClasses[position]} z-50 md:hidden`}>
+      <div className={`theoshift-fab fixed ${positionClasses[position]} z-50 md:hidden`}>
         {/* Quick Actions Menu */}
         {isExpanded && actions.length > 0 && (
           <div className="absolute bottom-16 right-0 mb-2 space-y-2 animate-fade-in">
