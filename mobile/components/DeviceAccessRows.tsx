@@ -10,7 +10,7 @@ import {
 } from '@/lib/biometrics'
 import { enablePhoneAlerts, phoneAlertPermission, type AlertPermission } from '@/lib/push'
 
-export default function DeviceAccessRows({ apiBase, token }: { apiBase: string; token: string }) {
+export default function DeviceAccessRows({ apiBase, token }: { apiBase: string; token: string | null }) {
   const [alerts, setAlerts] = useState<AlertPermission | null>(null)
   const [bioLabel, setBioLabel] = useState('biometrics')
   const [bioAvailable, setBioAvailable] = useState(false)
@@ -24,6 +24,7 @@ export default function DeviceAccessRows({ apiBase, token }: { apiBase: string; 
   }, [])
 
   async function onAlerts() {
+    if (!token) return
     await enablePhoneAlerts(apiBase, token)
     setAlerts(await phoneAlertPermission())
   }
@@ -60,7 +61,7 @@ export default function DeviceAccessRows({ apiBase, token }: { apiBase: string; 
 
   return (
     <>
-      <MenuRow title="Notifications" detail={alertDetail} onPress={() => void onAlerts()} />
+      {token ? <MenuRow title="Notifications" detail={alertDetail} onPress={() => void onAlerts()} /> : null}
       <MenuRow title={bioTitle} detail={bioDetail} onPress={() => void onBiometric()} />
     </>
   )

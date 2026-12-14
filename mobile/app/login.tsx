@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import { router, useFocusEffect } from 'expo-router'
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -19,7 +20,13 @@ import { friendlyAuthError } from '@/lib/config'
 import { useAuth } from '@/lib/auth'
 
 export default function LoginScreen() {
-  const { apiBase, setApiBase, requestLink, signInWithCode, linkError, clearLinkError } = useAuth()
+  const { apiBase, setApiBase, requestLink, signInWithCode, linkError, clearLinkError, token, staffToken } = useAuth()
+
+  useFocusEffect(
+    useCallback(() => {
+      if (token || staffToken) router.replace('/')
+    }, [token, staffToken])
+  )
   const [serverDraft, setServerDraft] = useState(apiBase)
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')

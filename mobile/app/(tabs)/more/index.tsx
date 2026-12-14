@@ -94,7 +94,7 @@ export default function MoreScreen() {
         <Text style={styles.empty}>No announcements for this event.</Text>
       ) : null}
 
-      {sessionToken ? <DeviceAccessRows apiBase={apiBase} token={sessionToken} /> : null}
+      {sessionToken ? <DeviceAccessRows apiBase={apiBase} token={token} /> : null}
 
       <Pressable
         accessibilityRole="button"

@@ -194,13 +194,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  async function saveStaff(accessToken: string, profile: StaffProfile) {
-    await SecureStore.setItemAsync(STAFF_TOKEN_KEY, accessToken)
-    await SecureStore.setItemAsync(STAFF_KEY, JSON.stringify(profile))
-    setStaffToken(accessToken)
-    setStaff(profile)
-  }
-
   async function signInStaff(email: string, password: string) {
     setLinkError('')
     const result = await apiRequest<{
@@ -214,11 +207,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       form: true,
       body: { email: email.trim(), password, platform: phonePlatform() },
     })
-    await saveStaff(result.data.accessToken, result.data.user)
-    if (result.data.volunteerAccess) {
-      await saveSession(result.data.volunteerAccess.accessToken, result.data.volunteerAccess.volunteer)
-    } else {
-      await clearVolunteer()
+    const linked = result.data.volunteerAccess
+    await SecureStore.setItemAsync(STAFF_TOKEN_KEY, result.data.accessToken)
+    await SecureStore.setItemAsync(STAFF_KEY, JSON.stringify(result.data.user))
+    if (linked) {
+      await SecureStore.setItemAsync(TOKEN_KEY, linked.accessToken)
+      await SecureStore.setItemAsync(VOLUNTEER_KEY, JSON.stringify(linked.volunteer))
+    }
+    const previousVolunteer = tokenRef.current
+    staffTokenRef.current = result.data.accessToken
+    tokenRef.current = linked?.accessToken ?? null
+    setStaffToken(result.data.accessToken)
+    setStaff(result.data.user)
+    setToken(linked?.accessToken ?? null)
+    setVolunteer(linked?.volunteer ?? null)
+    if (!linked) {
+      await forget(TOKEN_KEY)
+      await forget(VOLUNTEER_KEY)
+      if (!previousVolunteer) return
+      try {
+        await apiRequest(apiBaseRef.current, '/api/volunteer/sessions', {
+          method: 'POST',
+          token: previousVolunteer,
+          skipUnauthorized: true,
+          body: { action: 'revoke-current' },
+        })
+      } catch {
+        // The phone copy is already gone.
+      }
     }
   }
 

@@ -41,11 +41,12 @@ function RootNavigator() {
   const segments = useSegments()
   const router = useRouter()
   const signedIn = Boolean(token || staffToken)
-  const alertToken = token || staffToken
+  const onLogin = segments[0] === 'login' || segments[0] === 'staff-sign-in'
   const [locked, setLocked] = useState(false)
   const [lockReady, setLockReady] = useState(false)
   const [accessReady, setAccessReady] = useState(false)
   const decided = useRef(false)
+  const offeringBiometric = useRef(false)
 
   useEffect(() => {
     if (!ready || decided.current) return
@@ -66,38 +67,44 @@ function RootNavigator() {
   useEffect(() => {
     if (!ready || !lockReady || locked) return
     let cancelled = false
-    if (!signedIn) {
-      setAccessReady(true)
+    // Face ID permission is a system dialog. Ask only after sign-in has left this screen,
+    // or the dialog cancels the route change and the next Sign In stays on this page.
+    if (!signedIn || onLogin) {
+      offeringBiometric.current = false
+      if (!signedIn) setAccessReady(true)
       return
     }
+    offeringBiometric.current = true
     setAccessReady(false)
     void maybeOfferBiometric().finally(() => {
-      if (!cancelled) setAccessReady(true)
+      if (cancelled) return
+      offeringBiometric.current = false
+      setAccessReady(true)
     })
     return () => {
       cancelled = true
     }
-  }, [ready, lockReady, locked, signedIn])
+  }, [ready, lockReady, locked, signedIn, onLogin])
 
   useEffect(() => {
-    if (!ready || !lockReady || locked || !accessReady) return
-    if (!alertToken) {
+    if (!ready || !lockReady || locked || !accessReady || offeringBiometric.current || onLogin) return
+    // Chat alerts accept a volunteer session. A staff token gets 401 and used to sign the phone out.
+    if (!token) {
       void clearAppBadge().catch(() => undefined)
       return
     }
-    return startPhoneAlerts(apiBase, alertToken, ({ channelId, eventId }) => {
+    return startPhoneAlerts(apiBase, token, ({ channelId, eventId }) => {
       router.push({
         pathname: '/chat/[channelId]',
         params: eventId ? { channelId, eventId } : { channelId },
       })
     })
-  }, [ready, lockReady, locked, accessReady, alertToken, apiBase, router])
+  }, [ready, lockReady, locked, accessReady, onLogin, token, apiBase, router])
 
   useEffect(() => {
     if (!ready) return
-    const onLogin = segments[0] === 'login'
-    if (!signedIn && !onLogin) router.replace('/login')
-    if (signedIn && onLogin) router.replace('/')
+    if (!signedIn && segments[0] !== 'login') router.replace('/login')
+    if (signedIn && segments[0] === 'login') router.replace('/')
   }, [ready, signedIn, segments, router])
 
   if (!lockReady) return null
