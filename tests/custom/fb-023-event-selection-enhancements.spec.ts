@@ -40,7 +40,7 @@ test.describe('FB-023: Event Selection Page Enhancements', () => {
     await page.waitForTimeout(300)
     
     // Click clear button
-    const clearButton = page.locator('button:has(svg):near(input[placeholder*="Search"])')
+    const clearButton = page.locator('.relative:has(input[placeholder*="Search events by name"]) > button')
     await clearButton.click()
     
     // Verify search is cleared
