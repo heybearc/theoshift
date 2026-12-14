@@ -1,14 +1,25 @@
+import { useLayoutEffect } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { router } from 'expo-router'
+import { router, useNavigation } from 'expo-router'
 import DeviceAccessRows from '@/components/DeviceAccessRows'
 import MenuRow from '@/components/MenuRow'
 import { theme } from '@/constants/theme'
 import { profileNeedsAttention, useDashboard } from '@/lib/dashboard'
 import { useAuth } from '@/lib/auth'
+import { isOversightRole } from '@/lib/roles'
+import { useStaffEvents } from '@/lib/staffEvents'
 
 export default function MoreScreen() {
-  const { token, staffToken, apiBase, signOut } = useAuth()
+  const { token, staffToken, staff, apiBase, signOut } = useAuth()
+  const oversight = Boolean(staff && isOversightRole(staff.role))
+  const navigation = useNavigation()
   const sessionToken = token || staffToken
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ title: oversight ? 'Help' : 'More' })
+  }, [navigation, oversight])
+
+  if (oversight) return <OversightHelp apiBase={apiBase} onSignOut={() => void signOut()} />
   const { data, loading, error, reload } = useDashboard()
   const needsProfile = profileNeedsAttention(data?.volunteer)
   const pendingAnnouncements = data?.announcements?.length || 0
@@ -107,6 +118,42 @@ export default function MoreScreen() {
   )
 }
 
+function OversightHelp({ apiBase, onSignOut }: { apiBase: string; onSignOut: () => void }) {
+  const { staff, token } = useAuth()
+  const { event } = useStaffEvents()
+  const admin = staff?.role === 'ADMIN'
+
+  function open(path: string, title: string) {
+    router.push({ pathname: '/site', params: { path, title, kind: 'staff' } })
+  }
+
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      {event ? <Text style={styles.eventName}>{event.name}</Text> : null}
+      <MenuRow title="Help" detail="Guides for every part of TheoShift" onPress={() => open('/help', 'Help')} />
+      <MenuRow title="Send feedback" detail="Tell us what to fix or add" onPress={() => open('/help/feedback', 'Send feedback')} />
+      <MenuRow title="My feedback" detail="Replies to feedback you sent" onPress={() => open('/help/my-feedback', 'My feedback')} />
+      <MenuRow title="Release notes" detail="What changed" onPress={() => open('/release-notes', 'Release notes')} />
+      {admin ? (
+        <>
+          <Text style={styles.section}>System</Text>
+          <MenuRow title="Admin home" detail="System dashboard" onPress={() => open('/admin', 'Admin')} />
+          <MenuRow title="Users" detail="Accounts and invitations" onPress={() => open('/admin/users', 'Users')} />
+          <MenuRow title="Feedback inbox" detail="Feedback from the field" onPress={() => open('/admin/feedback', 'Feedback')} />
+        </>
+      ) : null}
+      <DeviceAccessRows apiBase={apiBase} token={token} />
+      <Pressable
+        accessibilityRole="button"
+        onPress={onSignOut}
+        style={({ pressed }) => [styles.signOutButton, pressed && styles.signOutPressed]}
+      >
+        <Text style={styles.signOutText}>Sign out</Text>
+      </Pressable>
+    </ScrollView>
+  )
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 16, paddingBottom: 32 },
@@ -118,6 +165,8 @@ const styles = StyleSheet.create({
   bannerTitle: { fontSize: 16, fontWeight: '700', color: '#1e3a8a' },
   bannerBody: { marginTop: 4, color: '#1e40af', lineHeight: 20 },
   empty: { marginTop: 20, color: '#475569' },
+  eventName: { color: theme.ink, fontSize: 20, fontWeight: '700' },
+  section: { marginTop: 22, color: theme.navy, fontWeight: '700', fontSize: 13, letterSpacing: 0.4 },
   error: { marginTop: 16, color: '#b91c1c' },
   link: { color: theme.navy, fontWeight: '600', marginTop: 8, minHeight: 44 },
   signOutButton: {

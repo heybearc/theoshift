@@ -2,12 +2,20 @@ import { useEffect, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { router } from 'expo-router'
 import PinnedAnnouncement from '@/components/PinnedAnnouncement'
+import EventsHome from '@/components/EventsHome'
 import { useAuth } from '@/lib/auth'
+import { isOversightRole } from '@/lib/roles'
 import { countIsLocked, formatCountWhen, profileNeedsAttention, useDashboard } from '@/lib/dashboard'
 import { useVolunteerEvents } from '@/lib/events'
 import { openProtectedDocument } from '@/lib/openDocument'
 
 export default function AssignmentsScreen() {
+  const { staff } = useAuth()
+  if (staff && isOversightRole(staff.role)) return <EventsHome />
+  return <VolunteerAssignments />
+}
+
+function VolunteerAssignments() {
   const { volunteer, signOut, token, apiBase } = useAuth()
   const { events, eventId, setEventId, loading: eventsLoading, error: eventsError, reload } = useVolunteerEvents()
   const { data: dashboard, loading, error, reload: reloadDashboard } = useDashboard()

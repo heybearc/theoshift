@@ -6,17 +6,22 @@ import { theme } from '@/constants/theme'
 import { apiRequest } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 import { EventProvider, useVolunteerEvents } from '@/lib/events'
+import { isOversightRole } from '@/lib/roles'
+import { StaffEventsProvider } from '@/lib/staffEvents'
 
 export default function TabLayout() {
   return (
     <EventProvider>
-      <AppTabs />
+      <StaffEventsProvider>
+        <AppTabs />
+      </StaffEventsProvider>
     </EventProvider>
   )
 }
 
 function AppTabs() {
-  const { token } = useAuth()
+  const { token, staff } = useAuth()
+  const oversight = Boolean(staff && isOversightRole(staff.role))
   const unread = useChatUnread()
   return (
       <Tabs
@@ -39,9 +44,41 @@ function AppTabs() {
         <Tabs.Screen
           name="index"
           options={{
-            title: 'Assignments',
+            title: oversight ? 'Events' : 'Assignments',
             tabBarIcon: ({ color }) => (
-              <SymbolView name={{ ios: 'list.bullet', android: 'list', web: 'list' }} tintColor={color} size={24} />
+              <SymbolView
+                name={
+                  oversight
+                    ? { ios: 'calendar', android: 'calendar_month', web: 'calendar_month' }
+                    : { ios: 'list.bullet', android: 'list', web: 'list' }
+                }
+                tintColor={color}
+                size={24}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="volunteers"
+          options={{
+            title: 'Volunteers',
+            href: oversight ? undefined : null,
+            tabBarIcon: ({ color }) => (
+              <SymbolView name={{ ios: 'person.2', android: 'group', web: 'group' }} tintColor={color} size={24} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="positions"
+          options={{
+            title: 'Positions',
+            href: oversight ? undefined : null,
+            tabBarIcon: ({ color }) => (
+              <SymbolView
+                name={{ ios: 'square.grid.2x2', android: 'grid_view', web: 'grid_view' }}
+                tintColor={color}
+                size={24}
+              />
             ),
           }}
         />
@@ -49,6 +86,7 @@ function AppTabs() {
           name="tools"
           options={{
             title: 'Tools',
+            href: oversight ? null : undefined,
             tabBarIcon: ({ color }) => (
               <SymbolView
                 name={{ ios: 'square.grid.2x2', android: 'grid_view', web: 'grid_view' }}
@@ -61,10 +99,18 @@ function AppTabs() {
         <Tabs.Screen
           name="more"
           options={{
-            title: 'More',
+            title: oversight ? 'Help' : 'More',
             headerShown: false,
             tabBarIcon: ({ color }) => (
-              <SymbolView name={{ ios: 'ellipsis.circle', android: 'more_horiz', web: 'more_horiz' }} tintColor={color} size={24} />
+              <SymbolView
+                name={
+                  oversight
+                    ? { ios: 'questionmark.circle', android: 'help', web: 'help' }
+                    : { ios: 'ellipsis.circle', android: 'more_horiz', web: 'more_horiz' }
+                }
+                tintColor={color}
+                size={24}
+              />
             ),
           }}
         />
@@ -73,7 +119,7 @@ function AppTabs() {
           options={{
             title: 'Chat',
             headerShown: false,
-            href: token ? undefined : null,
+            href: oversight || !token ? null : undefined,
             tabBarBadge: unread > 0 ? unread : undefined,
             tabBarIcon: ({ color }) => (
               <SymbolView
