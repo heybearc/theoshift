@@ -102,10 +102,10 @@ export default function EventPageLayout({
       .catch(() => undefined)
   }, [event.id, session?.user?.role])
 
-  const eventTabs: Array<{ id: EventPageLayoutProps['currentPage']; label: ReactNode; href: string }> = [
-    { id: 'overview', label: 'Overview', href: `/events/${event.id}` },
+  const eventTabs: Array<{ id: EventPageLayoutProps['currentPage']; label: ReactNode; menuLabel: string; href: string }> = [
+    { id: 'overview', label: 'Overview', menuLabel: 'Overview', href: `/events/${event.id}` },
     ...(isPositionsEnabled
-      ? [{ id: 'positions' as const, label: '📋 Positions', href: eventPositionsHref(event.id) }]
+      ? [{ id: 'positions' as const, label: '📋 Positions', menuLabel: 'Positions', href: eventPositionsHref(event.id) }]
       : []),
     {
       id: 'volunteers',
@@ -114,23 +114,54 @@ export default function EventPageLayout({
           👥 <VolunteerText plural />
         </>
       ),
+      menuLabel: 'Volunteers',
       href: `/events/${event.id}/volunteers`
     },
     ...(isCountTimesEnabled
-      ? [{ id: 'count-times' as const, label: '📊 Count Times', href: `/events/${event.id}/count-times` }]
+      ? [{ id: 'count-times' as const, label: '📊 Count Times', menuLabel: 'Count Times', href: `/events/${event.id}/count-times` }]
       : []),
     ...(isLanyardsEnabled
-      ? [{ id: 'lanyards' as const, label: '🏷️ Lanyards', href: `/events/${event.id}/lanyards` }]
+      ? [{ id: 'lanyards' as const, label: '🏷️ Lanyards', menuLabel: 'Lanyards', href: `/events/${event.id}/lanyards` }]
       : []),
-    ...(isIVSEnabled ? [{ id: 'ivs' as const, label: 'IVS Module', href: `/events/${event.id}/ivs` }] : []),
+    ...(isIVSEnabled ? [{ id: 'ivs' as const, label: 'IVS Module', menuLabel: 'IVS', href: `/events/${event.id}/ivs` }] : []),
     ...(isDocumentsEnabled
-      ? [{ id: 'documents' as const, label: '📄 Documents', href: `/events/${event.id}/documents` }]
+      ? [{ id: 'documents' as const, label: '📄 Documents', menuLabel: 'Documents', href: `/events/${event.id}/documents` }]
       : []),
-    { id: 'chat', label: '💬 Chat', href: `/events/${event.id}/chat` },
+    { id: 'chat', label: '💬 Chat', menuLabel: 'Chat', href: `/events/${event.id}/chat` },
     ...(canManagePermissions
-      ? [{ id: 'permissions' as const, label: '🔐 Permissions', href: `/events/${event.id}/permissions` }]
+      ? [{ id: 'permissions' as const, label: '🔐 Permissions', menuLabel: 'Permissions', href: `/events/${event.id}/permissions` }]
       : [])
   ]
+
+  useEffect(() => {
+    const bridge = (window as Window & { ReactNativeWebView?: { postMessage: (body: string) => void } }).ReactNativeWebView
+    if (!bridge) return
+    const canViewAs = ['ADMIN', 'OVERSEER', 'ASSISTANT_OVERSEER'].includes(session?.user?.role || '')
+    const actions = [
+      ...(canEdit ? [{ id: 'settings', label: 'Settings', href: `/events/${event.id}/edit` }] : []),
+      { id: 'qr', label: 'Event QR code', action: 'qr' },
+      ...(canViewAs ? [{ id: 'view-as', label: 'View as a volunteer', action: 'view-as' }] : []),
+    ]
+    bridge.postMessage(
+      JSON.stringify({
+        type: 'event-menu',
+        current: currentPage,
+        items: eventTabs.map((tab) => ({ id: tab.id, label: tab.menuLabel, href: tab.href })),
+        actions,
+      })
+    )
+  }, [
+    event.id,
+    currentPage,
+    canEdit,
+    canManagePermissions,
+    session?.user?.role,
+    isPositionsEnabled,
+    isCountTimesEnabled,
+    isLanyardsEnabled,
+    isIVSEnabled,
+    isDocumentsEnabled,
+  ])
 
   return (
     <EventLayout
@@ -163,7 +194,7 @@ export default function EventPageLayout({
         )}
 
         {/* Action Toolbar */}
-        <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-start">
+        <div className="theoshift-event-toolbar flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-start">
           <div className="flex flex-wrap items-center gap-2">
           <EventQRCode eventId={event.id} eventName={event.name} />
 
@@ -280,7 +311,7 @@ export default function EventPageLayout({
 
         {/* Tab Navigation - Workflow Order */}
         {!isSmallScreen ? (
-          <div className="-mx-3 sm:mx-0 border-b border-gray-200 overflow-x-auto theoshift-x-scroll">
+          <div className="theoshift-section-nav -mx-3 sm:mx-0 border-b border-gray-200 overflow-x-auto theoshift-x-scroll">
             <nav className="flex gap-1 min-w-max px-3 sm:px-0 pb-0.5" aria-label="Event sections">
               <Link
                 href={`/events/${event.id}`}
@@ -388,7 +419,7 @@ export default function EventPageLayout({
             </nav>
           </div>
         ) : (
-          <div className="-mx-3 sm:mx-0 border-b border-gray-200 px-3 sm:px-0 py-2 flex items-center justify-between gap-2">
+          <div className="theoshift-section-nav -mx-3 sm:mx-0 border-b border-gray-200 px-3 sm:px-0 py-2 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="text-xs text-gray-500">Section</div>
               <div className="text-sm font-semibold text-gray-900 truncate">

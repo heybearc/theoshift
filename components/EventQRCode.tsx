@@ -113,6 +113,8 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
     <>
       {/* QR Code Button */}
       <button
+        type="button"
+        data-app-action="qr"
         onClick={() => setShowModal(true)}
         className="inline-flex items-center gap-2 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors"
       >

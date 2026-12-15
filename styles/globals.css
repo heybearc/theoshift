@@ -42,6 +42,15 @@ html.theoshift-app main {
   padding-bottom: 12px !important;
 }
 
+html.theoshift-app-menu .theoshift-event-toolbar,
+html.theoshift-app-menu .theoshift-section-nav {
+  display: none !important;
+}
+
+html.theoshift-app-menu.theoshift-show-tools .theoshift-event-toolbar {
+  display: flex !important;
+}
+
 :root {
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
