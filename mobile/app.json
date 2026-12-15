@@ -20,7 +20,7 @@
     },
     "android": {
       "package": "app.theoshift.volunteer",
-      "versionCode": 11,
+      "versionCode": 12,
       "usesCleartextTraffic": false,
       "intentFilters": [
         {
