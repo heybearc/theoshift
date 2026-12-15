@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   FlatList,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -15,10 +16,12 @@ import { apiRequest } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 import { useVolunteerEvents } from '@/lib/events'
 import { refreshAppBadge } from '@/lib/push'
+import { CHAT_EMOJI } from '@/lib/chatEmoji'
 
 type ChatMessage = {
   id: string
   body: string
+  attachmentUrl?: string | null
   kind: string
   createdAt: string
   senderUser?: { firstName: string; lastName: string } | null
@@ -26,6 +29,14 @@ type ChatMessage = {
 }
 
 type Channel = { id: string; name: string; type: string }
+type GifChoice = { id: string; title: string; preview: string; file: string }
+
+function gifSource(apiBase: string, token: string, url: string) {
+  return {
+    uri: `${apiBase}/api/chat/gifs/file?url=${encodeURIComponent(url)}`,
+    headers: { Authorization: `Bearer ${token}` },
+  }
+}
 
 function senderName(message: ChatMessage) {
   const person = message.senderVolunteer || message.senderUser
@@ -48,6 +59,11 @@ export default function ChannelScreen() {
   const [channel, setChannel] = useState<Channel | null>(null)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [draft, setDraft] = useState('')
+  const [gif, setGif] = useState<string | null>(null)
+  const [emojiOpen, setEmojiOpen] = useState(false)
+  const [gifOpen, setGifOpen] = useState(false)
+  const [gifQuery, setGifQuery] = useState('')
+  const [gifResults, setGifResults] = useState<GifChoice[]>([])
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -119,18 +135,34 @@ export default function ChannelScreen() {
     }
   }, [loadLatest])
 
+  useEffect(() => {
+    if (!gifOpen || !token) return
+    const q = gifQuery.trim()
+    if (!q) {
+      setGifResults([])
+      return
+    }
+    const handle = setTimeout(() => {
+      void apiRequest<{ data: { gifs: GifChoice[] } }>(apiBase, `/api/chat/gifs?q=${encodeURIComponent(q)}`, { token })
+        .then((result) => setGifResults(result.data?.gifs || []))
+        .catch(() => setGifResults([]))
+    }, 250)
+    return () => clearTimeout(handle)
+  }, [gifOpen, gifQuery, apiBase, token])
+
   async function send() {
     const body = draft.trim()
-    if (!body || !token || !eventId || !channelId) return
+    if ((!body && !gif) || !token || !eventId || !channelId) return
     setSending(true)
     setError('')
     try {
       await apiRequest(apiBase, `/api/events/${eventId}/chat/channels/${channelId}/messages`, {
         method: 'POST',
         token,
-        body: { body },
+        body: { body, attachmentUrl: gif },
       })
       setDraft('')
+      setGif(null)
       nearBottom.current = true
       await loadLatest()
       listRef.current?.scrollToEnd({ animated: true })
@@ -179,7 +211,10 @@ export default function ChannelScreen() {
               <Text style={styles.sender}>
                 {senderName(item)} · {new Date(item.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
               </Text>
-              <Text style={styles.body}>{item.body}</Text>
+              {item.body ? <Text style={styles.body}>{item.body}</Text> : null}
+              {item.attachmentUrl && token ? (
+                <Image source={gifSource(apiBase, token, item.attachmentUrl)} style={styles.gif} accessibilityLabel="GIF" />
+              ) : null}
             </View>
           )}
         />
@@ -191,6 +226,76 @@ export default function ChannelScreen() {
         <Text style={styles.notice}>Only organizers can post in Announcements.</Text>
       ) : (
         <View style={styles.composer}>
+          <View style={styles.toolRow}>
+            <Pressable
+              accessibilityLabel="Add an emoji"
+              onPress={() => {
+                setGifOpen(false)
+                setEmojiOpen((open) => !open)
+              }}
+              style={styles.tool}
+            >
+              <Text style={styles.toolText}>😀</Text>
+            </Pressable>
+            <Pressable
+              accessibilityLabel="Add a GIF"
+              onPress={() => {
+                setEmojiOpen(false)
+                setGifOpen((open) => !open)
+              }}
+              style={styles.tool}
+            >
+              <Text style={styles.gifLabel}>GIF</Text>
+            </Pressable>
+            {gif ? (
+              <Pressable onPress={() => setGif(null)}>
+                <Text style={styles.gifLabel}>Remove GIF</Text>
+              </Pressable>
+            ) : null}
+          </View>
+          {emojiOpen ? (
+            <View style={styles.emojiRow}>
+              {CHAT_EMOJI.map((emoji) => (
+                <Pressable
+                  key={emoji}
+                  onPress={() => {
+                    setDraft((current) => `${current}${emoji}`)
+                    setEmojiOpen(false)
+                  }}
+                  style={styles.emoji}
+                >
+                  <Text style={styles.emojiText}>{emoji}</Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+          {gifOpen ? (
+            <View>
+              <TextInput
+                value={gifQuery}
+                onChangeText={setGifQuery}
+                placeholder="Search GIFs"
+                style={styles.input}
+                autoCapitalize="none"
+              />
+              <View style={styles.emojiRow}>
+                {gifResults.map((choice) => (
+                  <Pressable
+                    key={choice.id}
+                    onPress={() => {
+                      setGif(choice.file)
+                      setGifOpen(false)
+                    }}
+                  >
+                    {token ? (
+                      <Image source={gifSource(apiBase, token, choice.preview)} style={styles.gifThumb} accessibilityLabel={choice.title} />
+                    ) : null}
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+          <View style={styles.composerRow}>
           <TextInput
             value={draft}
             onChangeText={setDraft}
@@ -198,9 +303,10 @@ export default function ChannelScreen() {
             style={styles.input}
             multiline
           />
-          <Pressable style={[styles.send, (!draft.trim() || sending) && styles.sendDisabled]} disabled={!draft.trim() || sending} onPress={() => void send()}>
+          <Pressable style={[styles.send, ((!draft.trim() && !gif) || sending) && styles.sendDisabled]} disabled={(!draft.trim() && !gif) || sending} onPress={() => void send()}>
             <Text style={styles.sendText}>{sending ? '…' : 'Send'}</Text>
           </Pressable>
+          </View>
         </View>
       )}
     </KeyboardAvoidingView>
@@ -220,14 +326,22 @@ const styles = StyleSheet.create({
   error: { color: '#b91c1c', paddingHorizontal: 12, paddingBottom: 8 },
   notice: { padding: 16, color: '#475569' },
   composer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
     gap: 8,
     padding: 12,
     borderTopWidth: 1,
     borderTopColor: '#e2e8f0',
     backgroundColor: '#fff',
   },
+  composerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  toolRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  tool: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
+  toolText: { fontSize: 22 },
+  gifLabel: { color: '#1e3a8a', fontWeight: '700' },
+  emojiRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
+  emoji: { minWidth: 36, minHeight: 36, alignItems: 'center', justifyContent: 'center' },
+  emojiText: { fontSize: 22 },
+  gif: { width: 180, height: 120, marginTop: 6, borderRadius: 8, backgroundColor: '#e2e8f0' },
+  gifThumb: { width: 72, height: 72, borderRadius: 8, backgroundColor: '#e2e8f0' },
   input: {
     flex: 1,
     minHeight: 44,

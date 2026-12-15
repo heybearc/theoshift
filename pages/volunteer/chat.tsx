@@ -11,6 +11,7 @@ import {
 } from '@/lib/viewAsClient'
 import { disableChatPushSubscription, enableChatPushSubscription, isAppleTouchDevice } from '@/lib/chatPushClient'
 import { notifyAlert, toast } from '../../lib/ui/toast'
+import { ChatAttachment, ChatComposerTools } from '../../components/chat/ChatComposerTools'
 
 interface ChatChannel {
   id: string
@@ -27,6 +28,7 @@ interface ChatChannel {
 interface ChatMessage {
   id: string
   body: string
+  attachmentUrl?: string | null
   kind: 'TEXT' | 'SYSTEM'
   createdAt: string
   editedAt?: string | null
@@ -63,6 +65,7 @@ export default function VolunteerChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [messagesLoading, setMessagesLoading] = useState(false)
   const [composerValue, setComposerValue] = useState('')
+  const [gif, setGif] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [pinnedMessageId, setPinnedMessageId] = useState<string | null>(null)
   const [pinnedMessage, setPinnedMessage] = useState<ChatMessage | null>(null)
@@ -528,20 +531,21 @@ export default function VolunteerChatPage() {
 
   const handleSend = async () => {
     const eventId = typeof router.query.eventId === 'string' ? router.query.eventId : null
-    if (!eventId || !selectedChannelId || !composerValue.trim()) return
+    if (!eventId || !selectedChannelId || (!composerValue.trim() && !gif)) return
 
     try {
       setSending(true)
       const response = await fetch(`/api/events/${eventId}/chat/channels/${selectedChannelId}/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...getViewAsHeaders() },
-        body: JSON.stringify({ body: composerValue.trim() })
+        body: JSON.stringify({ body: composerValue.trim(), attachmentUrl: gif })
       })
       const data = await response.json()
       if (!response.ok || !data.success) {
         throw new Error(data.error || 'Failed to send message')
       }
       setComposerValue('')
+      setGif(null)
       setMessages((prev) => [...prev, data.data])
       try {
         sendTyping(false)
@@ -983,7 +987,8 @@ export default function VolunteerChatPage() {
                               <p className="text-xs text-amber-700">
                                 {formatSender(pinnedMessage)} · {new Date(pinnedMessage.createdAt).toLocaleTimeString()}
                               </p>
-                              <p className="text-sm text-amber-900 mt-1 whitespace-pre-wrap">{pinnedMessage.body}</p>
+                              {pinnedMessage.body ? <p className="text-sm text-amber-900 mt-1 whitespace-pre-wrap">{pinnedMessage.body}</p> : null}
+                              <ChatAttachment url={pinnedMessage.attachmentUrl} />
                             </div>
                           ) : (
                             <p className="text-xs text-amber-700">Pinned message is not available.</p>
@@ -999,7 +1004,8 @@ export default function VolunteerChatPage() {
                           <p className="text-xs text-gray-500">
                             {formatSender(message)} · {new Date(message.createdAt).toLocaleTimeString()}
                           </p>
-                          <p className="text-sm text-gray-900 mt-1 whitespace-pre-wrap">{message.body}</p>
+                          {message.body ? <p className="text-sm text-gray-900 mt-1 whitespace-pre-wrap">{message.body}</p> : null}
+                          <ChatAttachment url={message.attachmentUrl} />
                         </div>
                       ))}
                     </div>
@@ -1013,7 +1019,20 @@ export default function VolunteerChatPage() {
                         {typingActors.map((a) => a.label).join(', ')} typing…
                       </p>
                     )}
-                    <div className="flex gap-2">
+                    {gif ? (
+                      <p className="text-xs text-gray-600 mb-1">
+                        GIF ready to send.{' '}
+                        <button type="button" className="text-blue-700 underline" onClick={() => setGif(null)}>
+                          Remove
+                        </button>
+                      </p>
+                    ) : null}
+                    <div className="flex gap-2 items-end">
+                      <ChatComposerTools
+                        disabled={sending}
+                        onEmoji={(emoji) => setComposerValue((current) => `${current}${emoji}`)}
+                        onGif={setGif}
+                      />
                       <textarea
                         value={composerValue}
                         onChange={(e) => {
@@ -1032,7 +1051,7 @@ export default function VolunteerChatPage() {
                         }}
                         onKeyDown={(e) => {
                           if (e.key !== 'Enter' || e.shiftKey) return
-                          if (sending || !composerValue.trim()) return
+                          if (sending || (!composerValue.trim() && !gif)) return
                           e.preventDefault()
                           void handleSend()
                         }}
@@ -1043,7 +1062,7 @@ export default function VolunteerChatPage() {
                       />
                       <button
                         onClick={handleSend}
-                        disabled={sending || !composerValue.trim()}
+                        disabled={sending || (!composerValue.trim() && !gif)}
                         className="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700 disabled:bg-gray-400"
                       >
                         {sending ? 'Sending...' : 'Send'}

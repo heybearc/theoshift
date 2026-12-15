@@ -9,6 +9,7 @@ import { isReleaseGateChatProbe } from '@/lib/chatReleaseGate'
 import { sendWebPush } from '@/lib/webPush'
 import { buildPhoneAlert, isExpoPushToken, sendExpoPushes, type PhoneAlertMessage } from '@/lib/expoPush'
 import { countUnreadChat } from '@/lib/chatUnreadCount'
+import { gifFileUrl } from '@/lib/gifSearch'
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const { id: eventId, channelId } = req.query
@@ -47,6 +48,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       select: {
         id: true,
         body: true,
+        attachmentUrl: true,
         kind: true,
         createdAt: true,
         editedAt: true,
@@ -100,6 +102,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             select: {
               id: true,
               body: true,
+              attachmentUrl: true,
               kind: true,
               createdAt: true,
               editedAt: true,
@@ -125,7 +128,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   if (req.method === 'POST') {
     const body = typeof req.body?.body === 'string' ? req.body.body.trim() : ''
-    if (!body) {
+    const rawAttachment = typeof req.body?.attachmentUrl === 'string' ? req.body.attachmentUrl.trim() : ''
+    const attachmentUrl = rawAttachment ? gifFileUrl(rawAttachment) : null
+    if (rawAttachment && !attachmentUrl) {
+      return res.status(400).json({ success: false, error: 'Choose a GIF from the search results' })
+    }
+    if (!body && !attachmentUrl) {
       return res.status(400).json({ success: false, error: 'Message body is required' })
     }
     if (body.length > 2000) {
@@ -196,6 +204,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       data: {
         channelId,
         body,
+        attachmentUrl,
         kind: 'TEXT',
         ...(channelRow.type === 'VOLUNTEER_DM' && dmVolunteerSenderId
           ? { senderVolunteerId: dmVolunteerSenderId }
@@ -206,6 +215,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       select: {
         id: true,
         body: true,
+        attachmentUrl: true,
         kind: true,
         createdAt: true,
         editedAt: true,
@@ -345,11 +355,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           channelId,
           channelName: channel.name,
           messageId: message.id,
-          bodyPreview: message.body.slice(0, 140)
+          bodyPreview: (message.body || 'Sent a GIF').slice(0, 140)
         }
 
         const title = eventRow?.name ? `${eventRow.name}` : 'TheoShift'
-        const bodyText = message.body.slice(0, 140)
+        const bodyText = (message.body || 'Sent a GIF').slice(0, 140)
         const webSubs = subs.filter((s) => !isExpoPushToken(s.endpoint))
         const phoneSubs = subs.filter((s) => isExpoPushToken(s.endpoint))
 

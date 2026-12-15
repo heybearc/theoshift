@@ -21,6 +21,10 @@ export default function EventChatHelpPage({ userRole }: Props) {
 
         <div className="bg-white border border-gray-200 rounded-lg p-6 space-y-6">
           <section>
+            <h2 className="text-lg font-semibold text-gray-900 mb-2">Messages</h2>
+            <p className="text-gray-700 text-sm">
+              Use the smiley to add an emoji, or GIF to search for a picture. The GIF appears in the conversation on the website and in the phone app.
+            </p>
             <h2 className="text-lg font-semibold text-gray-900 mb-2">Where to find chat</h2>
             <div className="space-y-2 text-gray-700 text-sm">
               <p>

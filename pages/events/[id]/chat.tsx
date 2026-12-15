@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '../../api/auth/[...nextauth]'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import EventPageWrapper from '../../../components/EventPageWrapper'
+import { ChatAttachment, ChatComposerTools } from '../../../components/chat/ChatComposerTools'
 import { notifyAlert, toast } from '../../../lib/ui/toast'
 import { appConfirm, appConfirmMessage } from '../../../lib/ui/confirm'
 import { appPrompt } from '../../../lib/ui/prompt'
@@ -33,6 +34,7 @@ interface ChatChannel {
 interface ChatMessage {
   id: string
   body: string
+  attachmentUrl?: string | null
   kind: 'TEXT' | 'SYSTEM'
   createdAt: string
   editedAt?: string | null
@@ -76,6 +78,7 @@ export default function EventStaffChatPage({
   const [selectedChannelId, setSelectedChannelId] = useState<string | null>(null)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [composer, setComposer] = useState('')
+  const [gif, setGif] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [pinnedMessageId, setPinnedMessageId] = useState<string | null>(null)
@@ -491,11 +494,11 @@ export default function EventStaffChatPage({
   }
 
   const sendMessage = async () => {
-    if (!selectedChannelId || !composer.trim()) return
+    if (!selectedChannelId || (!composer.trim() && !gif)) return
     const res = await fetch(`/api/events/${event.id}/chat/channels/${selectedChannelId}/messages`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ body: composer.trim() })
+      body: JSON.stringify({ body: composer.trim(), attachmentUrl: gif })
     })
     const data = await res.json()
     if (!res.ok || !data.success) {
@@ -503,6 +506,7 @@ export default function EventStaffChatPage({
       return
     }
     setComposer('')
+    setGif(null)
     setMessages((prev) => [...prev, data.data])
     try {
       sendTyping(false)
@@ -1078,7 +1082,8 @@ export default function EventStaffChatPage({
                             <p className="text-xs text-amber-700">
                               {senderName(pinnedMessage)} · {new Date(pinnedMessage.createdAt).toLocaleTimeString()}
                             </p>
-                            <p className="text-sm text-amber-900 mt-1 whitespace-pre-wrap">{pinnedMessage.body}</p>
+                            {pinnedMessage.body ? <p className="text-sm text-amber-900 mt-1 whitespace-pre-wrap">{pinnedMessage.body}</p> : null}
+                            <ChatAttachment url={pinnedMessage.attachmentUrl} />
                           </div>
                         ) : (
                           <p className="text-xs text-amber-700">Pinned message is not available.</p>
@@ -1092,7 +1097,8 @@ export default function EventStaffChatPage({
                             <p className="text-xs text-gray-500">
                               {senderName(m)} · {new Date(m.createdAt).toLocaleTimeString()}
                             </p>
-                            <p className="text-sm text-gray-900 mt-1 whitespace-pre-wrap">{m.body}</p>
+                            {m.body ? <p className="text-sm text-gray-900 mt-1 whitespace-pre-wrap">{m.body}</p> : null}
+                            <ChatAttachment url={m.attachmentUrl} />
                           </div>
                           <div className="flex flex-col items-end gap-1">
                             <button
@@ -1123,7 +1129,20 @@ export default function EventStaffChatPage({
                       {typingActors.map((a) => a.label).join(', ')} typing…
                     </p>
                   )}
-                  <div className="flex gap-2">
+                  {gif ? (
+                    <p className="text-xs text-gray-600 mb-1">
+                      GIF ready to send.{' '}
+                      <button type="button" className="text-blue-700 underline" onClick={() => setGif(null)}>
+                        Remove
+                      </button>
+                    </p>
+                  ) : null}
+                  <div className="flex gap-2 items-end">
+                    <ChatComposerTools
+                      disabled={false}
+                      onEmoji={(emoji) => setComposer((current) => `${current}${emoji}`)}
+                      onGif={setGif}
+                    />
                     <textarea
                       value={composer}
                       onChange={(e) => {
@@ -1142,7 +1161,7 @@ export default function EventStaffChatPage({
                       }}
                       onKeyDown={(e) => {
                         if (e.key !== 'Enter' || e.shiftKey) return
-                        if (!composer.trim()) return
+                        if (!composer.trim() && !gif) return
                         e.preventDefault()
                         void sendMessage()
                       }}
@@ -1153,7 +1172,7 @@ export default function EventStaffChatPage({
                     />
                     <button
                       onClick={sendMessage}
-                      disabled={!composer.trim()}
+                      disabled={!composer.trim() && !gif}
                       className="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700 disabled:bg-gray-400"
                     >
                       Send
