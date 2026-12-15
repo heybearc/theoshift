@@ -278,6 +278,7 @@ For issues or questions:
 4. Contact the project maintainer for deployment access
 
 ## 📝 Version History
+- **v4.48.0** (2026-12-15) - Event chat can send an emoji or a GIF, and the phone opens event sections from Menu
 - **v4.47.1** (2026-12-14) - Oversight opens an event from the list, and the phone keeps one bar at the bottom
 - **v4.47.0** (2026-12-14) - Oversight on the phone uses Events, Volunteers, Positions, and Help, the same places as the website
 - **v4.46.1** (2026-12-14) - Signing in on the phone stays signed in after the Face ID prompt

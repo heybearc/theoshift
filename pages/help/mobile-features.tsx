@@ -105,8 +105,8 @@ export default function MobileFeaturesHelp() {
 
         <h3>Event sections (Overview, Positions, Volunteers, …)</h3>
         <p>
-          On a narrow screen, the row of event tabs is replaced by the current <strong>Section</strong> name and a <strong>More</strong> button.
-          Tap <strong>More</strong> to open a list of every section (Overview, Positions, Volunteers, IVS Module, and so on) and jump without swiping sideways.
+          On a narrow screen, and inside the phone app, the event page shows the section you are in and a <strong>Menu</strong> button.
+          Tap <strong>Menu</strong> for Overview, Positions, Volunteers, and the other sections, plus the event QR code, Settings, and view-as.
           Event <strong>Settings</strong> uses the same pattern for its own sub-sections.
         </p>
 
