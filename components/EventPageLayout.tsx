@@ -51,8 +51,9 @@ export default function EventPageLayout({
   const moduleConfig = useModuleConfig()
   const router = useRouter()
   const [showMoreMenu, setShowMoreMenu] = useState(false)
-  const [showTabMoreMenu, setShowTabMoreMenu] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [isSmallScreen, setIsSmallScreen] = useState(false)
+  const [legacyApp, setLegacyApp] = useState(false)
   const { data: session } = useSession()
   const [viewAsVolunteerId, setViewAsVolunteerIdState] = useState<string | null>(null)
   const [viewAsSelection, setViewAsSelection] = useState('')
@@ -86,6 +87,8 @@ export default function EventPageLayout({
     const sync = () => setIsSmallScreen(mq.matches)
     sync()
     mq.addEventListener?.('change', sync)
+    const root = document.documentElement
+    setLegacyApp(root.classList.contains('theoshift-app') && !root.classList.contains('theoshift-app-menu'))
     return () => mq.removeEventListener?.('change', sync)
   }, [])
 
@@ -193,6 +196,26 @@ export default function EventPageLayout({
           </div>
         )}
 
+        <div className="theoshift-phone-bar border-b border-gray-200 pb-2">
+          <div className="min-w-0">
+            <div className="text-xs text-gray-500">This event</div>
+            <div className="text-sm font-semibold text-gray-900 truncate">
+              {eventTabs.find((tab) => tab.id === currentPage)?.menuLabel || 'Section'}
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-label="Event menu"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex items-center justify-center gap-2 px-3 py-2 min-h-[44px] bg-white border border-gray-300 rounded-lg text-sm font-semibold text-gray-800 touch-manipulation"
+          >
+            <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+
+        <div className={`theoshift-event-chrome space-y-3 ${menuOpen ? 'is-open' : ''}`}>
         {/* Action Toolbar */}
         <div className="theoshift-event-toolbar flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-start">
           <div className="flex flex-wrap items-center gap-2">
@@ -229,7 +252,7 @@ export default function EventPageLayout({
           </div>
 
           {['ADMIN', 'OVERSEER', 'ASSISTANT_OVERSEER'].includes(session?.user?.role || '') && (
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto lg:max-w-xl min-w-0">
+            <div className="theoshift-view-as flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto lg:max-w-xl min-w-0">
               <select
                 value={viewAsSelection}
                 onChange={(e) => setViewAsSelection(e.target.value)}
@@ -310,7 +333,7 @@ export default function EventPageLayout({
         </div>
 
         {/* Tab Navigation - Workflow Order */}
-        {!isSmallScreen ? (
+        {!(isSmallScreen || legacyApp) ? (
           <div className="theoshift-section-nav -mx-3 sm:mx-0 border-b border-gray-200 overflow-x-auto theoshift-x-scroll">
             <nav className="flex gap-1 min-w-max px-3 sm:px-0 pb-0.5" aria-label="Event sections">
               <Link
@@ -419,48 +442,22 @@ export default function EventPageLayout({
             </nav>
           </div>
         ) : (
-          <div className="theoshift-section-nav -mx-3 sm:mx-0 border-b border-gray-200 px-3 sm:px-0 py-2 flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <div className="text-xs text-gray-500">Section</div>
-              <div className="text-sm font-semibold text-gray-900 truncate">
-                {eventTabs.find((t) => t.id === currentPage)?.label || 'Section'}
-              </div>
-            </div>
-            <div className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() => setShowTabMoreMenu((v) => !v)}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2 min-h-[44px] bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors touch-manipulation"
+          <nav className="theoshift-section-nav flex flex-col" aria-label="Event sections">
+            {eventTabs.map((tab) => (
+              <Link
+                key={tab.id}
+                href={tab.href}
+                onClick={() => setMenuOpen(false)}
+                className={`px-3 py-3 min-h-[44px] text-sm border-b border-gray-100 touch-manipulation ${
+                  currentPage === tab.id ? 'text-blue-700 font-semibold bg-blue-50' : 'text-gray-700'
+                }`}
               >
-                More
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {showTabMoreMenu && (
-                <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-lg border border-gray-200 z-20">
-                  {eventTabs.map((tab) => (
-                    <Link
-                      key={tab.id}
-                      href={tab.href}
-                      onClick={() => setShowTabMoreMenu(false)}
-                      className={`block w-full text-left px-4 py-3 min-h-[44px] text-sm hover:bg-gray-50 flex items-center justify-between touch-manipulation ${
-                        currentPage === tab.id ? 'text-blue-700 font-semibold' : 'text-gray-700'
-                      }`}
-                    >
-                      <span className="min-w-0 truncate">{tab.label}</span>
-                      {currentPage === tab.id && (
-                        <svg className="h-4 w-4 shrink-0 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+                {tab.menuLabel}
+              </Link>
+            ))}
+          </nav>
         )}
+        </div>
 
         {/* Page Content */}
         {children}

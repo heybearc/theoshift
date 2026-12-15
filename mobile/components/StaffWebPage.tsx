@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 import {
   ActivityIndicator,
   Modal,
@@ -24,6 +24,7 @@ const hideSiteChrome = `
   (function () {
     document.documentElement.classList.add('theoshift-app', 'theoshift-app-menu')
     document.cookie = 'theoshift_app=1; path=/; SameSite=Lax'
+    document.cookie = 'theoshift_app_menu=1; path=/; SameSite=Lax'
   })()
   true
 `
@@ -134,8 +135,7 @@ export default function StaffWebPage({ path }: { path: string }) {
     }
   }
 
-  const menuBody = useMemo(
-    () => (
+  const menuBody = (
       <ScrollView style={styles.menuScroll} contentContainerStyle={styles.menuContent}>
         <Text style={styles.menuHeading}>This event</Text>
         {shown.items.map((item) => {
@@ -156,8 +156,6 @@ export default function StaffWebPage({ path }: { path: string }) {
           <Text style={styles.menuLabel}>Help</Text>
         </Pressable>
       </ScrollView>
-    ),
-    [shown]
   )
 
   return (
@@ -193,7 +191,9 @@ export default function StaffWebPage({ path }: { path: string }) {
               domStorageEnabled
               setSupportMultipleWindows={false}
               originWhitelist={['https://*', 'http://*']}
+              injectedJavaScriptBeforeContentLoaded={hideSiteChrome}
               injectedJavaScript={hideSiteChrome}
+              onLoadEnd={() => webRef.current?.injectJavaScript(hideSiteChrome)}
               onMessage={(event: { nativeEvent: { data: string } }) => {
                 try {
                   const data = JSON.parse(event.nativeEvent.data) as EventMenu & { type?: string }

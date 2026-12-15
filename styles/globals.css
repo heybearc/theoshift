@@ -42,13 +42,75 @@ html.theoshift-app main {
   padding-bottom: 12px !important;
 }
 
-html.theoshift-app-menu .theoshift-event-toolbar,
-html.theoshift-app-menu .theoshift-section-nav {
+/* Narrow pages, and the installed phone app, keep one Menu row until it is opened. */
+.theoshift-phone-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 1023px) {
+  .theoshift-phone-bar {
+    display: flex;
+  }
+
+  .theoshift-event-chrome:not(.is-open) {
+    display: none;
+  }
+}
+
+html.theoshift-app:not(.theoshift-app-menu) .theoshift-phone-bar {
+  display: flex !important;
+}
+
+html.theoshift-app:not(.theoshift-app-menu) .theoshift-event-chrome:not(.is-open) {
   display: none !important;
 }
 
-html.theoshift-app-menu.theoshift-show-tools .theoshift-event-toolbar {
+html.theoshift-app:not(.theoshift-app-menu) .theoshift-event-chrome.is-open {
   display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The newer phone app draws this menu itself. View-as stays a single row. */
+html.theoshift-app-menu .theoshift-phone-bar,
+html.theoshift-app-menu .theoshift-event-chrome {
+  display: none !important;
+}
+
+html.theoshift-app-menu.theoshift-show-tools .theoshift-event-chrome {
+  display: flex !important;
+  flex-direction: column;
+}
+
+html.theoshift-app-menu.theoshift-show-tools .theoshift-event-toolbar > :not(.theoshift-view-as),
+html.theoshift-app-menu.theoshift-show-tools .theoshift-section-nav {
+  display: none !important;
+}
+
+@media print {
+  body.theoshift-print-qr * {
+    visibility: hidden;
+  }
+
+  body.theoshift-print-qr .theoshift-qr-sheet,
+  body.theoshift-print-qr .theoshift-qr-sheet * {
+    visibility: visible;
+  }
+
+  body.theoshift-print-qr .theoshift-qr-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  body.theoshift-print-qr .theoshift-qr-actions {
+    display: none !important;
+  }
 }
 
 :root {

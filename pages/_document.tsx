@@ -7,7 +7,7 @@ export default function Document() {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(document.cookie.indexOf('theoshift_app=1')!==-1)document.documentElement.classList.add('theoshift-app')}catch(e){}",
+              "try{var c=document.cookie;if(c.indexOf('theoshift_app=1')!==-1)document.documentElement.classList.add('theoshift-app');if(c.indexOf('theoshift_app_menu=1')!==-1)document.documentElement.classList.add('theoshift-app','theoshift-app-menu')}catch(e){}",
           }}
         />
       </Head>

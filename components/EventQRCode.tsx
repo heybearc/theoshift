@@ -40,13 +40,31 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
 
   const handlePrint = () => {
     const printWindow = window.open('', '_blank')
-    if (!printWindow) return
+    if (!printWindow) {
+      document.body.classList.add('theoshift-print-qr')
+      const done = () => {
+        document.body.classList.remove('theoshift-print-qr')
+        window.removeEventListener('afterprint', done)
+      }
+      window.addEventListener('afterprint', done)
+      window.print()
+      return
+    }
+
+    const safeName = eventName.replace(/[&<>"']/g, (character) => {
+      const escaped: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+      return escaped[character] || character
+    })
+    const safeId = eventId.replace(/[&<>"']/g, (character) => {
+      const escaped: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+      return escaped[character] || character
+    })
 
     printWindow.document.write(`
       <!DOCTYPE html>
       <html>
         <head>
-          <title>QR Code - ${eventName}</title>
+          <title>QR Code - ${safeName}</title>
           <style>
             body {
               display: flex;
@@ -77,11 +95,11 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
         </head>
         <body>
           <div class="qr-container">
-            <h1>${eventName}</h1>
+            <h1>${safeName}</h1>
             <div id="qr-code"></div>
             <div class="instructions">
               <p>Scan this QR code to access the event</p>
-              <p style="font-size: 12px; margin-top: 10px;">Event ID: ${eventId}</p>
+              <p style="font-size: 12px; margin-top: 10px;">Event ID: ${safeId}</p>
             </div>
           </div>
           <script>
@@ -133,7 +151,7 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
             />
 
             {/* Modal */}
-            <div className="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+            <div className="theoshift-qr-sheet inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-medium text-gray-900">
@@ -168,7 +186,7 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
                   </p>
 
                   {/* Actions */}
-                  <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="theoshift-qr-actions flex flex-col sm:flex-row gap-2">
                     <button
                       onClick={handleDownload}
                       className="flex-1 inline-flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
