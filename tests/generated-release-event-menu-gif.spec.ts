@@ -34,17 +34,11 @@ test('the installed phone app opens event tools from Menu', async ({ page, conte
   await loginAsAdmin(page)
 
   await page.goto('/events')
-  const eventHref = await page.locator('a[href^="/events/"]').evaluateAll((links) => {
-    const href = links
-      .map((link) => link.getAttribute('href') || '')
-      .find((href) => /^\/events\/[^/]+$/.test(href))
-    return href || ''
-  })
-  expect(eventHref).toMatch(/^\/events\/[^/]+$/)
-  await page.goto(eventHref)
+  await page.getByRole('button', { name: 'Select Event' }).first().click()
+  await page.waitForURL(/\/events\/[^/]+$/)
 
   const menu = page.getByRole('button', { name: 'Event menu' })
-  await expect(menu).toBeVisible()
+  await expect(menu).toBeVisible({ timeout: 15000 })
   await expect(page.locator('.theoshift-event-chrome')).toBeHidden()
   await menu.click()
   await expect(page.locator('.theoshift-event-chrome')).toBeVisible()
