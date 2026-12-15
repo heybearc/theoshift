@@ -1,30 +1,29 @@
 ---
-date: 2026-12-14
+date: 2026-12-15
 purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ---
 
 ## Today
 
 ### Focus
-- Shipped v4.46.1. Phone sign-in stays signed in after the Face ID prompt.
+- Event menu and Slack-style chat (emoji and GIF) are on STANDBY. LIVE stays v4.47.1.
 
 ### Discoveries / Notes
-- LIVE is BLUE `10.92.3.24`, STANDBY is GREEN `10.92.3.22`. Both are v4.46.1. Switch #123.
-- iOS build 15 is in TestFlight. Android version code 9 is on the Play internal track. Version codes 7 and 8 were not uploaded.
-- The release gate passed on https://blue.theoshift.com before the switch.
-- The green sync deploy reported a health-check failure while the server was restarting. Green then served 4.46.1.
-- Agent Android builds need Android Studio's JBR as `JAVA_HOME` and `ANDROID_HOME=~/Library/Android/sdk`.
+- LIVE is BLUE `10.92.3.24` v4.47.1 (`9bf56906`). STANDBY is GREEN `10.92.3.22` at `2e6f4a6a`. Switch #125.
+- iOS build 17 and Android version code 11 are the v4.47.1 store builds. Do not upload them again.
+- Hide the in-page section switcher only under `theoshift-app-menu`. Build 17 only sets `theoshift-app`.
+- GIF search is GifJif. The message stores the HTTPS URL. `/api/chat/gifs/file` proxies the bytes.
+- qa-01 dirties `package-lock.json` when `package.json` and the lockfile version fields disagree.
 
 ### Decisions to Promote
-- D-TS-060: oversight phone tabs are Events, Volunteers, Positions, and Help. Chat alerts use a volunteer session only.
+- D-TS-061 and D-TS-062 recorded in this checkpoint.
 
 ### Blockers / Risks
 - FB-036 still blocked on age format, visibility, and photo storage.
-- Do not upload iOS build 15 or Android version code 9 again.
-- Oversight navigation (`5ab17a8a`) is on STANDBY GREEN only. The phone still needs a new store build before those tabs appear.
-- Face ID was not tried on a device yet.
+- QR print stays blocked inside the phone web view.
+- Installed store builds do not show the hamburger or the phone GIF composer until the next `/ship`.
 
 ### Links / Commands
 - LIVE: https://theoshift.com
 - STANDBY: https://green.theoshift.com
-- Release: https://github.com/heybearc/theoshift/releases/tag/v4.46.1 
+- Release: https://github.com/heybearc/theoshift/releases/tag/v4.47.1

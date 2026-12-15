@@ -1,8 +1,8 @@
 # TheoShift Plan
 
-**Last updated:** 2026-12-14  
+**Last updated:** 2026-12-15  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE BLUE** `10.92.3.24` is **v4.46.1**. **STANDBY GREEN** `10.92.3.22` is **v4.46.1** plus oversight navigation (`5ab17a8a`). Switch #123 (2026-12-14). `main` is `5ab17a8a`.
+**Status:** **LIVE BLUE** `10.92.3.24` is **v4.47.1**. **STANDBY GREEN** `10.92.3.22` has the event menu (`912e639f`) and chat emoji/GIF (`2e6f4a6a`). Switch #125 (2026-12-14). `main` is `2e6f4a6a`.
 
 ---
 
@@ -23,10 +23,14 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — v4.46.1 is live. iOS build 15 and Android version code 9 are uploaded. Oversight tabs (Events, Volunteers, Positions, Help) are on STANDBY only (`5ab17a8a`) and need the next store build. Do not upload 15 or version code 9 again.
+- **Volunteer phone app** — v4.47.1 is live. iOS build 17 and Android version code 11 are uploaded. The event menu and chat emoji/GIF are on STANDBY only (`2e6f4a6a`) and need the next `/ship` plus store build. Do not upload 17 or version code 11 again.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
 - **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
 - **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
+
+### Recently Completed (2026-12-15)
+- ✅ **Chat emoji and GIF** — On STANDBY GREEN (`2e6f4a6a`). Nullable `attachment_url`. Not on LIVE.
+- ✅ **Event menu** — On STANDBY GREEN (`912e639f`). Not on LIVE.
 
 ### Recently Completed (2026-12-14)
 - ✅ **v4.46.1** — Phone sign-in stays signed in after Face ID. Shipped + synced (`70cd9b7d`, switch #123).
@@ -327,7 +331,7 @@ Feedback **FB-036** closed as deferred; all scope lives in this section until an
 ## Known Issues
 
 ### Current
-- **STANDBY BLUE down** — On 2026-12-06 `https://blue.theoshift.com` returned 502 and the health check failed. LIVE GREEN is healthy. Do not deploy or run the release gate until BLUE answers.
+- **QR print in the phone web view** — `window.open` is blocked because the web view does not allow extra windows. The hamburger can still open the QR on screen.
 - **qa-01 standby URL** — `detect-standby.sh` cannot read HAProxy and uses `.env.test`. After switch #121, STANDBY is BLUE. `STANDBY_URL` must be `https://blue.theoshift.com` once that node is healthy, or the next gate hits LIVE.
 - **Volunteer Login via Node IP** — Cannot test volunteer login on STANDBY via node IP (http://10.92.3.24:3001)
   - Root cause: NEXTAUTH_URL=https://theoshift.com forces Secure cookies (HTTPS only)
