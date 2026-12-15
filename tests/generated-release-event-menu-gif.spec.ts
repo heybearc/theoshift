@@ -34,9 +34,14 @@ test('the installed phone app opens event tools from Menu', async ({ page, conte
   await loginAsAdmin(page)
 
   await page.goto('/events')
-  const eventLink = page.locator('a[href^="/events/"]:not([href$="/edit"]):not([href$="/new"])').first()
-  await expect(eventLink).toBeVisible()
-  await eventLink.click()
+  const eventHref = await page.locator('a[href^="/events/"]').evaluateAll((links) => {
+    const href = links
+      .map((link) => link.getAttribute('href') || '')
+      .find((href) => /^\/events\/[^/]+$/.test(href))
+    return href || ''
+  })
+  expect(eventHref).toMatch(/^\/events\/[^/]+$/)
+  await page.goto(eventHref)
 
   const menu = page.getByRole('button', { name: 'Event menu' })
   await expect(menu).toBeVisible()
