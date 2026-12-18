@@ -727,6 +727,11 @@ This document tracks significant technical decisions made during development.
 **Decision:** The classic Positions list and grid are retired. `/events/[id]/positions` and `/positions-old` open the day board. On a phone, event toolbars use short labels or one Actions control, and the app hides the website’s “back to event” links.  
 **Consequences:** Help text no longer mentions Use classic layout.
 
+### D-TS-066: The phone shows its own copy of the event QR
+**Date:** 2026-12-18  
+**Decision:** The website QR sheet stays inside the event chrome, which the phone menu hides. The phone copies that sheet into its own layer and removes the copy on Close. Do not move the React node. Event list dates use the calendar day, not the local timezone. The event screen waits until the event list has loaded.  
+**Consequences:** On STANDBY (`1b55cc94`). The installed store builds do not include this until a later upload.
+
 ---
 
 ## Shared Decisions

@@ -20,9 +20,13 @@ purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 - iOS build 18 and Android version code 12 are uploaded. Do not upload them again.
 - The installed app that sets only `theoshift-app` gets the on-page Menu. D-TS-063.
 - Feedback query failed: Postgres at `10.92.3.21` refused the connection.
+- The phone event QR is a copy the phone closes itself (`1b55cc94`). Moving the website’s React node crashed the page. D-TS-066.
+- Event list dates use the calendar day. UTC midnight was showing the previous day in US time zones.
+- The event screen waits until the event list has loaded before sending someone home.
+- STANDBY BLUE has `1b55cc94`. LIVE is still v4.48.0. Switch was not made.
 
 ### Decisions to Promote
-- D-TS-063 recorded in this checkpoint. D-TS-061 and D-TS-062 consequences updated for the ship.
+- D-TS-066 recorded. The phone keeps its own QR copy. Do not move the React QR node.
 
 ### Blockers / Risks
 - FB-036 still blocked on age format, visibility, and photo storage.
