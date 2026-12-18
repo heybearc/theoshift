@@ -24,6 +24,7 @@ type StaffEventsValue = {
   error: string
   setEventId: (id: string) => void
   reload: () => void
+  ready: boolean
 }
 
 const StaffEventsContext = createContext<StaffEventsValue | null>(null)
@@ -42,6 +43,7 @@ export function StaffEventsProvider({ children }: { children: React.ReactNode })
   const [events, setEvents] = useState<StaffEvent[]>([])
   const [eventId, setEventIdState] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
 
@@ -50,6 +52,7 @@ export function StaffEventsProvider({ children }: { children: React.ReactNode })
       setEvents([])
       setEventIdState(null)
       setLoading(false)
+      setReady(true)
       return
     }
     let cancelled = false
@@ -68,7 +71,10 @@ export function StaffEventsProvider({ children }: { children: React.ReactNode })
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : 'Could not load events')
       } finally {
-        if (!cancelled) setLoading(false)
+        if (!cancelled) {
+          setLoading(false)
+          setReady(true)
+        }
       }
     })()
     return () => {
@@ -93,6 +99,7 @@ export function StaffEventsProvider({ children }: { children: React.ReactNode })
         error,
         setEventId,
         reload: () => setReloadKey((value) => value + 1),
+        ready,
       }}
     >
       {children}

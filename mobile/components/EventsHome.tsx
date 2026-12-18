@@ -10,14 +10,24 @@ const GROUPS = [
   { status: 'COMPLETED', title: 'Completed' },
 ] as const
 
+function calendarLabel(value: string) {
+  const key = value.match(/^(\d{4}-\d{2}-\d{2})/)?.[1]
+  if (!key) return ''
+  return new Date(`${key}T12:00:00Z`).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
 function formatRange(event: StaffEvent) {
   const start = event.startDate ? new Date(event.startDate) : null
-  const end = event.endDate ? new Date(event.endDate) : null
-  if (!start || Number.isNaN(start.getTime())) return ''
-  const startLabel = start.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-  if (!end || Number.isNaN(end.getTime())) return startLabel
-  const endLabel = end.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-  return startLabel === endLabel ? startLabel : `${startLabel} – ${endLabel}`
+  if (!start || Number.isNaN(start.getTime()) || !event.startDate) return ''
+  const startLabel = calendarLabel(event.startDate)
+  if (!startLabel) return ''
+  const endLabel = event.endDate ? calendarLabel(event.endDate) : ''
+  return !endLabel || startLabel === endLabel ? startLabel : `${startLabel} – ${endLabel}`
 }
 
 export default function EventsHome() {

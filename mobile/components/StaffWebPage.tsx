@@ -128,7 +128,37 @@ export default function StaffWebPage({ path }: { path: string }) {
       return
     }
     if (item.action === 'qr') {
-      run(`document.querySelector('[data-app-action="qr"]')?.click()`)
+      run(`(function(){
+        var btn=document.querySelector('[data-app-action="qr"]');
+        var chrome=document.querySelector('.theoshift-event-chrome');
+        if(btn)btn.click();
+        setTimeout(function(){
+          var sheet=document.querySelector('.theoshift-qr-sheet');
+          if(!sheet||!chrome||!chrome.contains(sheet))return;
+          var host=document.getElementById('theoshift-phone-qr');
+          if(host)host.remove();
+          host=document.createElement('div');
+          host.id='theoshift-phone-qr';
+          host.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(107,114,128,.75);display:flex;align-items:center;justify-content:center;padding:16px;';
+          var copy=sheet.cloneNode(true);
+          copy.style.position='relative';
+          copy.style.zIndex='1';
+          copy.style.maxHeight='90vh';
+          copy.style.overflow='auto';
+          host.appendChild(copy);
+          document.body.appendChild(host);
+          host.addEventListener('click',function(event){
+            var button=event.target.closest?event.target.closest('button'):null;
+            var label=button?String(button.textContent||'').trim():'';
+            if(!copy.contains(event.target)||/close|×/i.test(label)){host.remove();return;}
+            if(button){
+              Array.prototype.forEach.call(sheet.querySelectorAll('button'),function(original){
+                if(String(original.textContent||'').trim()===label)original.click();
+              });
+            }
+          });
+        },400);
+      })()`)
       return
     }
     if (item.action === 'view-as') {

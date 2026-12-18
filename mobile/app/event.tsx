@@ -1,4 +1,3 @@
-import { Text } from 'react-native'
 import { Redirect, useLocalSearchParams } from 'expo-router'
 import StaffWebPage from '@/components/StaffWebPage'
 import { useAuth } from '@/lib/auth'
@@ -13,9 +12,10 @@ function eventPath(eventId: string, section?: string) {
 
 export default function EventScreen() {
   const { staff } = useAuth()
-  const { eventId } = useStaffEvents()
+  const { eventId, ready } = useStaffEvents()
   const { section } = useLocalSearchParams<{ section?: string }>()
   if (!staff || !isOversightRole(staff.role)) return <Redirect href="/" />
+  if (!ready) return null
   if (!eventId) return <Redirect href="/" />
   return <StaffWebPage path={eventPath(eventId, typeof section === 'string' ? section : undefined)} />
 }

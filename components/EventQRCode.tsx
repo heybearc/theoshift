@@ -1,5 +1,6 @@
 import { QRCodeSVG } from 'qrcode.react'
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 
 interface EventQRCodeProps {
   eventId: string
@@ -140,8 +141,8 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
         <span>Event QR Code</span>
       </button>
 
-      {/* QR Code Modal */}
-      {showModal && (
+      {/* QR Code Modal. Portal to body so the phone menu can hide the event chrome without hiding this sheet. */}
+      {showModal && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
             {/* Backdrop */}
@@ -151,7 +152,7 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
             />
 
             {/* Modal */}
-            <div className="theoshift-qr-sheet inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+            <div className="theoshift-qr-sheet relative z-10 inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-medium text-gray-900">
@@ -212,7 +213,8 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   )
