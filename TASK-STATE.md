@@ -1,34 +1,37 @@
 # TheoShift Task State
 
 **Last updated:** 2026-12-18  
-**Branch:** `main` (`5fd58348`)  
-**Production:** **LIVE** **GREEN** `10.92.3.22` healthy, version **4.48.0**. **STANDBY** **BLUE** `10.92.3.24` healthy, version **4.48.0**. Switch #126 (2026-12-15). HAProxy `use_backend theoshift_green if is_theoshift`.
+**Branch:** `main` (`0176d6aa`)  
+**Production:** **LIVE** **GREEN** `10.92.3.22` healthy, version **4.48.0**. **STANDBY** **BLUE** `10.92.3.24` has `0176d6aa` (not a version bump). Switch #126 (2026-12-15). HAProxy `use_backend theoshift_green if is_theoshift`.
 
 ---
 
 ## Current Task
 
-v4.48.0 is live and synced. Event chat can send an emoji or a GIF. A phone session shows one Menu for the event sections, QR code, Settings, and view-as. iOS build 18 is in TestFlight. Android version code 12 is on the Play internal track. Neither was submitted for review. FB-036 still blocked. Urgent feedback was not rechecked (database query failed).
+Oversight on the phone starts on the event list. Inside an event, the bar is Overview, Positions, Volunteers, and More. Classic Positions is retired. Event toolbars on a phone use short labels or one Actions menu. Both changes are on STANDBY. LIVE is still v4.48.0. iOS build 18 and Android version code 12 do not include the new home bar. FB-036 still blocked. Urgent feedback was not rechecked (database query failed).
 
 ### What I'm doing right now
 
-Checkpoint after v4.48.0.
+Checkpoint after the phone event flow and the Positions cleanup.
 
 ### Recent completions
 
-- ✅ **v4.48.0** — Emoji, GIFs, and one event menu. Shipped and synced (`018d8a7f`, 2026-12-15). Switch #126. LIVE GREEN, STANDBY BLUE. Both nodes report 4.48.0.
+- ✅ **Phone event flow** — Oversight home is Events and Help. Opening an event shows Overview, Positions, Volunteers, and More. On STANDBY (`ed3cc03c`). D-TS-064.
+- ✅ **Classic Positions retired** — Day board only. Phone toolbars shortened. On STANDBY (`0176d6aa`). D-TS-065.
+- ✅ **v4.48.0** — Emoji, GIFs, and one event menu. Shipped and synced (`018d8a7f`, 2026-12-15). Switch #126. LIVE GREEN.
 - ✅ **Store builds** — iOS build 18 in TestFlight. Android version code 12 on the Play internal track. Neither was submitted for review. Do not upload 18 or 12 again.
 - ✅ **QR print** — Printing stays on the current page when the phone web view blocks a new window.
 - ✅ **v4.47.1** — One phone bar. Open an event from the event list. Shipped and synced (`9bf56906`, 2026-12-14). Switch #125.
 
 ### Next steps
 
-1. Install iOS build 18 or Android version code 12 to get the native event header and the phone GIF composer. Do not upload those numbers again.
-2. FB-036 stays blocked until age format, visibility, and photo storage are chosen.
+1. Try the event pages on STANDBY at https://blue.theoshift.com (the raw standby IP fails sign-in because the site URL is the public host).
+2. A new phone build is required for the Events/Help home bar. Do not upload iOS build 18 or Android version code 12 again.
+3. FB-036 stays blocked until age format, visibility, and photo storage are chosen.
 
 ## Exact next command
 
-Install the TestFlight or Play internal build. Do not upload iOS build 18 or Android version code 12 again.
+Open https://blue.theoshift.com, sign in as oversight, open an event, and check Positions, Volunteers, count times, lanyards, and chat on a phone.
 
 ---
 

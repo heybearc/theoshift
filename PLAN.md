@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-18  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE GREEN** `10.92.3.22` and **STANDBY BLUE** `10.92.3.24` are **v4.48.0**. Switch #126 (2026-12-15). `main` is `5fd58348`.
+**Status:** **LIVE GREEN** `10.92.3.22` is **v4.48.0**. **STANDBY BLUE** `10.92.3.24` has `0176d6aa` (phone event flow and day-board-only Positions). Switch #126 (2026-12-15).
 
 ---
 
@@ -23,10 +23,14 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — v4.48.0 is live and synced. iOS build 18 and Android version code 12 are uploaded. Do not upload those numbers again.
+- **Volunteer phone app** — STANDBY has the event-first oversight bar and shorter event toolbars (`0176d6aa`). LIVE is still v4.48.0. iOS build 18 and Android version code 12 do not include the new bar. Do not upload those numbers again.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
 - **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
 - **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
+
+### Recently Completed (2026-12-18)
+- ✅ **Phone event flow** — Events and Help at home. Inside an event: Overview, Positions, Volunteers, More. On STANDBY (`ed3cc03c`).
+- ✅ **Classic Positions retired** — Day board only. Phone toolbars use short labels or Actions. On STANDBY (`0176d6aa`).
 
 ### Recently Completed (2026-12-15)
 - ✅ **v4.48.0** — Emoji, GIFs, and one event menu. QR print stays on the current page. Shipped + synced (`018d8a7f`, switch #126). iOS build 18 and Android version code 12 uploaded.
@@ -158,7 +162,7 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 
 ### High Priority
 - **Positions page redesign (out-of-band)** — Rebuild Positions UX/logic for multi-body shifts, rotating per-shift overseers, and regional multi-day stations without overloading the current page. Ship Option C first on the live page; redesign in a parallel branch/surface and publish when ready (do not break events using today’s layout).
-  - Status: Published as default (**v4.32.2** `/positions-next`); classic fallback remains
+  - Status: Day board only (`0176d6aa`). `/positions` redirects to `/positions-next`. Classic list and grid are retired.
   - Effort: XL (cutover done; further UX polish optional)
   - Constraint: Current page remains source of truth until redesigned page is explicitly published
   - Drivers: 4+ volunteers per shift; different overseer per shift; 3-day regionals; auto-assign + position oversight mismatch
