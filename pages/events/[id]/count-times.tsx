@@ -354,24 +354,24 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="mb-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Count Times</h1>
+                <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Count Times</h1>
                 <p className="text-gray-600">Manage attendance counting sessions for this event</p>
               </div>
-              <div className="flex space-x-3">
+              <div className="flex flex-wrap gap-2">
                 <Link
                   href={`/events/${eventId}`}
-                  className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded transition-colors"
+                  className="theoshift-leave-event inline-flex min-h-[44px] items-center justify-center rounded bg-gray-500 px-3 py-2 text-center font-bold text-white hover:bg-gray-700"
                 >
-                  ← Back to Event
+                  Back to Event
                 </Link>
               {canManageContent && (
                 <button
                   onClick={() => setShowCreateModal(true)}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded bg-blue-600 px-3 py-2 text-center font-bold text-white hover:bg-blue-700"
                 >
-                  ➕ New Count Session
+                  New count session
                 </button>
               )}
             </div>

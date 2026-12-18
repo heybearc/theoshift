@@ -733,24 +733,24 @@ export default function EventStaffChatPage({
               <h1 className="text-2xl font-bold text-gray-900">Staff Chat</h1>
               <p className="text-gray-600">Moderate and coordinate event communication channels.</p>
             </div>
-            <div className="flex flex-shrink-0 flex-wrap items-center gap-2">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
               {canNotifyChatLaunch && (
                 <>
                   <button
                     type="button"
                     onClick={handleNotifyChatLaunch}
                     disabled={notifySending}
-                    className="text-sm px-3 py-2 rounded-md border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-indigo-200 bg-indigo-50 px-3 py-2 text-center text-sm text-indigo-800 hover:bg-indigo-100 disabled:opacity-60"
                   >
-                    {notifySending ? 'Queued…' : '💬 Notify chat launch'}
+                    {notifySending ? 'Queued…' : 'Notify launch'}
                   </button>
                   {notifySending && (
                     <button
                       type="button"
                       onClick={handleAbortChatNotify}
-                      className="text-sm px-3 py-2 rounded-md border border-red-200 bg-red-50 text-red-800 hover:bg-red-100"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-red-200 bg-red-50 px-3 py-2 text-center text-sm text-red-800 hover:bg-red-100"
                     >
-                      Abort email send
+                      Stop send
                     </button>
                   )}
                 </>
@@ -772,17 +772,17 @@ export default function EventStaffChatPage({
                   }
                 }}
                 disabled={pushNotificationsToggleSaving}
-                className="text-sm px-3 py-2 rounded-md border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-center text-sm hover:bg-gray-50 disabled:opacity-60"
               >
-                {pushNotificationsEnabledForEvent ? 'Disable event notifications' : 'Enable event notifications'}
+                {pushNotificationsEnabledForEvent ? 'Event alerts off' : 'Event alerts on'}
               </button>
 
               {pushNotificationsEnabledForEvent && pushStatus !== 'unsupported' && (
                 <button
                   onClick={() => (pushStatus === 'enabled' ? disablePush() : enablePush())}
-                  className="text-sm px-3 py-2 rounded-md border border-gray-300 bg-white hover:bg-gray-50"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-center text-sm hover:bg-gray-50"
                 >
-                  {pushStatus === 'enabled' ? 'Disable my notifications' : 'Enable my notifications'}
+                  {pushStatus === 'enabled' ? 'My alerts off' : 'My alerts on'}
                 </button>
               )}
             </div>

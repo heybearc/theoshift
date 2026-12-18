@@ -257,25 +257,25 @@ export default function EventAssignments({ eventId, event, assignments, attendan
               <span className="text-gray-900">Assignments</span>
             </nav>
 
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h1 className="text-3xl font-bold text-gray-900">Event Assignments</h1>
+                <h1 className="text-xl font-bold text-gray-900 sm:text-3xl">Event Assignments</h1>
                 <p className="text-gray-600 mt-2">
                   Manage assignments for {event?.name}
                 </p>
               </div>
-              <div className="flex space-x-3">
+              <div className="flex flex-wrap gap-2">
                 <Link
                   href={`/events/${eventId}`}
-                  className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors"
+                  className="theoshift-leave-event inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gray-100 px-3 py-2 text-center font-medium text-gray-700 hover:bg-gray-200"
                 >
-                  ← Back to Event
+                  Back to Event
                 </Link>
                 <button
                   onClick={() => setShowCreateModal(true)}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-center font-medium text-white hover:bg-blue-700"
                 >
-                  + Create Assignment
+                  Create assignment
                 </button>
               </div>
             </div>
@@ -376,7 +376,7 @@ export default function EventAssignments({ eventId, event, assignments, attendan
                         <div className="flex flex-col items-center">
                           <span className="text-4xl mb-2">📋</span>
                           <p className="text-lg font-medium">No assignments created</p>
-                          <p className="text-sm">Click "Create Assignment" to get started</p>
+                          <p className="text-sm">Click "Create assignment" to get started</p>
                         </div>
                       </td>
                     </tr>

@@ -41,23 +41,15 @@ export default function PositionsDayBoardHelp() {
             <p className="leading-relaxed text-gray-700">
               Positions organizes stations by event day. You can assign
               volunteers, set overseers, edit shift times, and run setup tools
-              from the day board. Classic Positions remains available from{' '}
-              <strong> Use classic layout</strong> if you need the older list/grid.
+              from the day board.
             </p>
           </section>
 
           <section>
             <h2 className="mb-4 text-xl font-bold text-gray-900">How to open it</h2>
             <ol className="list-decimal space-y-2 pl-5 text-gray-700">
-              <li>Open an event and go to <strong>Positions</strong> (day board is the default).</li>
-              <li>
-                Use day tabs (or the coverage chips above them on multi-day
-                events) to switch days.
-              </li>
-              <li>
-                Choose <strong>Use classic layout</strong> only if you need the
-                older Positions page.
-              </li>
+              <li>Open an event and go to <strong>Positions</strong>.</li>
+              <li>Use the day tabs to switch days.</li>
             </ol>
           </section>
 

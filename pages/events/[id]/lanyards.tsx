@@ -589,43 +589,40 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
 
       <div className="max-w-7xl mx-auto">
         <div className="mb-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Event Lanyards</h1>
+              <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Event Lanyards</h1>
               <p className="mt-1 text-sm text-gray-600">
                 Manage lanyards for {event?.name}
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               <Link
                 href={`/events/${eventId}`}
-                className="px-4 py-3 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors min-h-[44px] touch-manipulation text-center flex items-center justify-center"
+                className="theoshift-leave-event col-span-2 inline-flex min-h-[44px] items-center justify-center rounded-md border border-gray-300 px-3 py-2 text-center text-gray-700 hover:bg-gray-50 sm:col-span-1"
               >
-                ← Back to Event
+                Back to Event
               </Link>
               <button
                 type="button"
                 onClick={() => setShowCreateForm(true)}
-                className="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors min-h-[44px] touch-manipulation"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-blue-600 px-3 py-2 text-center text-white hover:bg-blue-700"
               >
-                + Add Lanyard
+                Add lanyard
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  console.log('Bulk Create clicked')
-                  setShowBulkForm(true)
-                }}
-                className="px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors min-h-[44px] touch-manipulation"
+                onClick={() => setShowBulkForm(true)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-green-600 px-3 py-2 text-center text-white hover:bg-green-700"
               >
-                📦 Bulk Create
+                Bulk create
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-md transition-colors"
+                className="col-span-2 inline-flex min-h-[44px] items-center justify-center rounded-md bg-purple-600 px-3 py-2 text-center text-white hover:bg-purple-700 sm:col-span-1"
               >
-                📄 Export to PDF
+                Export PDF
               </button>
             </div>
           </div>

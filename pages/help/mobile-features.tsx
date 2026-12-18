@@ -108,6 +108,7 @@ export default function MobileFeaturesHelp() {
           On a narrow website screen, the event page shows the section you are in and a <strong>Menu</strong> button.
           Tap <strong>Menu</strong> for Overview, Positions, Volunteers, and the other sections, plus the event QR code, Settings, and view-as.
           In the phone app, those same sections sit on the bar at the bottom of the event, and <strong>More</strong> holds the rest.
+          Positions is the day board. The older list and grid layout is gone.
           Event <strong>Settings</strong> uses the same pattern for its own sub-sections.
         </p>
 

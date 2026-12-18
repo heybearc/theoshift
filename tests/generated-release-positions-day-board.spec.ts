@@ -1,6 +1,6 @@
 /**
  * Generated release tests for Positions day board (default Positions tab).
- * Covers BASE_REV v4.32.1..HEAD: day board is default; classic remains available.
+ * Positions opens the day board. The older layout redirects there.
  */
 import { test, expect } from '@playwright/test'
 import { loginAsAdmin } from './login-helper'
@@ -35,20 +35,14 @@ test.describe('Generated release — Positions day board', () => {
     await positionsTab.click()
     await expect(page).toHaveURL(new RegExp(`/events/${eventId}/positions-next`))
     await expect(page.getByText(/Stations by day/i).first()).toBeVisible({ timeout: 15000 })
-    await expect(page.getByRole('link', { name: /Use classic layout/i })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Use classic layout/i })).toHaveCount(0)
   })
 
-  test('classic Positions remains available with a return to the day board', async ({ page }) => {
+  test('the older Positions address opens the day board', async ({ page }) => {
     const eventId = await getEventId(page)
     await page.goto(`${BASE_URL}/events/${eventId}/positions`)
-    await page.waitForLoadState('domcontentloaded')
-
-    const useDayBoard = page.getByRole('link', { name: /Use day board/i })
-    await expect(useDayBoard).toBeVisible({ timeout: 15000 })
-    await expect(useDayBoard).toHaveAttribute(
-      'href',
-      new RegExp(`/events/${eventId}/positions-next`)
-    )
+    await page.waitForURL(new RegExp(`/events/${eventId}/positions-next`))
+    await expect(page.getByText(/Stations by day/i).first()).toBeVisible({ timeout: 15000 })
   })
 
   test('day board exposes underfilled filter and expand controls when stations exist', async ({

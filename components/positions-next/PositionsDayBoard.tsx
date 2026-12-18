@@ -927,7 +927,7 @@ export default function PositionsDayBoard({
       )}
 
       {eventDateKeys.length > 1 && (
-        <div className="flex flex-wrap gap-2 text-sm">
+        <div className="hidden flex-wrap gap-2 text-sm sm:flex">
           {eventDaySummaries.map(({ day, filled, needed, open }) => (
             <button
               key={day}
@@ -960,7 +960,7 @@ export default function PositionsDayBoard({
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-2 overflow-x-auto">
           {dayTabs.map((day) => (
             <button
               key={day}
@@ -969,7 +969,7 @@ export default function PositionsDayBoard({
                 setActiveDay(day)
                 setSelectedUndated(new Set())
               }}
-              className={`px-3 py-2 min-h-[44px] rounded-md text-sm font-medium touch-manipulation ${
+              className={`shrink-0 whitespace-nowrap px-3 py-2 min-h-[44px] rounded-md text-sm font-medium touch-manipulation ${
                 activeDay === day
                   ? 'bg-blue-600 text-white'
                   : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'

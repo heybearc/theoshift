@@ -722,6 +722,11 @@ This document tracks significant technical decisions made during development.
 **Decision:** Oversight on the phone starts on the event list, with Help beside it. Volunteers and Positions stay off the home bar until an event is open. Opening an event follows the website: Overview first, then Overview, Positions, and Volunteers on the in-event bar, with More for the other sections and tools. Events returns to the list.  
 **Consequences:** This replaces the home tabs from D-TS-060. The installed store builds keep the old bar until a later upload.
 
+### D-TS-065: Positions is the day board only
+**Date:** 2026-12-18  
+**Decision:** The classic Positions list and grid are retired. `/events/[id]/positions` and `/positions-old` open the day board. On a phone, event toolbars use short labels or one Actions control, and the app hides the website’s “back to event” links.  
+**Consequences:** Help text no longer mentions Use classic layout.
+
 ---
 
 ## Shared Decisions

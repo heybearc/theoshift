@@ -173,14 +173,18 @@ export default function StaffWebPage({ path }: { path: string }) {
         <Text style={styles.crumbTitle} numberOfLines={1}>
           {event?.name || 'Event'}
         </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Event menu"
-          onPress={() => setMenuOpen((open) => !open)}
-          style={styles.menuButton}
-        >
-          <Text style={styles.menuIcon}>{menuOpen && !sidebar ? '✕' : '☰'}</Text>
-        </Pressable>
+        {tablet ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Event menu"
+            onPress={() => setMenuOpen((open) => !open)}
+            style={styles.menuButton}
+          >
+            <Text style={styles.menuIcon}>{menuOpen ? '✕' : '☰'}</Text>
+          </Pressable>
+        ) : (
+          <View style={styles.menuButton} />
+        )}
       </View>
       <View style={styles.body}>
         {sidebar && menuOpen ? <View style={styles.sidebar}>{menuBody}</View> : null}
@@ -255,7 +259,14 @@ export default function StaffWebPage({ path }: { path: string }) {
                 onPress={() => choose(item)}
                 style={styles.eventTab}
               >
-                <Text style={[styles.eventTabLabel, active && styles.eventTabLabelOn]}>{item.label}</Text>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}
+                  style={[styles.eventTabLabel, active && styles.eventTabLabelOn]}
+                >
+                  {item.label}
+                </Text>
               </Pressable>
             )
           })}
@@ -265,7 +276,14 @@ export default function StaffWebPage({ path }: { path: string }) {
             onPress={() => setMenuOpen(true)}
             style={styles.eventTab}
           >
-            <Text style={[styles.eventTabLabel, menuOpen && styles.eventTabLabelOn]}>More</Text>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+              style={[styles.eventTabLabel, menuOpen && styles.eventTabLabelOn]}
+            >
+              More
+            </Text>
           </Pressable>
         </View>
       ) : null}

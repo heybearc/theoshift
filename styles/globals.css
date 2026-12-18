@@ -38,8 +38,46 @@ html.theoshift-app .theoshift-fab {
 }
 
 html.theoshift-app main {
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Phone pages: labels stay inside the control, and toolbars stack. */
+@media (max-width: 639px) {
+  main button,
+  main a[class*="rounded"],
+  main select {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.25;
+    height: auto;
+    max-width: 100%;
+  }
+
+  main .flex.space-x-2,
+  main .flex.space-x-3,
+  main .flex.space-x-4 {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  main .flex.space-x-2 > *,
+  main .flex.space-x-3 > *,
+  main .flex.space-x-4 > * {
+    margin-left: 0 !important;
+  }
+}
+
+html.theoshift-app .theoshift-page-intro,
+html.theoshift-app .theoshift-leave-event {
+  display: none !important;
+}
+
+@media (max-width: 639px) {
+  .theoshift-page-intro {
+    display: none;
+  }
 }
 
 /* Narrow pages, and the installed phone app, keep one Menu row until it is opened. */

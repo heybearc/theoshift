@@ -1,4 +1,4 @@
-/** Default Positions page (day board). Classic remains at `/positions`. */
+/** Positions page (day board). `/positions` redirects here. */
 export function eventPositionsHref(eventId: string): string {
   return `/events/${eventId}/positions-next`
 }
@@ -11,5 +11,5 @@ export function eventStationHref(eventId: string, positionId: string, day?: stri
 }
 
 export function eventPositionsClassicHref(eventId: string): string {
-  return `/events/${eventId}/positions`
+  return eventPositionsHref(eventId)
 }

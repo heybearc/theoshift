@@ -1373,7 +1373,7 @@ Bob,Johnson,bob.johnson@example.com,,South Congregation,"Regular Pioneer",,true`
     >
       <div className="max-w-7xl mx-auto">
         {/* Volunteer Login Information Banner */}
-        <div className="mb-6 bg-gradient-to-r from-blue-50 to-purple-50 border-l-4 border-blue-500 rounded-lg p-4 shadow-sm">
+        <div className="theoshift-page-intro mb-6 bg-gradient-to-r from-blue-50 to-purple-50 border-l-4 border-blue-500 rounded-lg p-4 shadow-sm">
           <div className="flex items-start">
             <div className="flex-shrink-0">
               <svg className="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1442,9 +1442,33 @@ Bob,Johnson,bob.johnson@example.com,,South Congregation,"Regular Pioneer",,true`
               </div>
             </div>
             
+            {canManageContent && (
+              <select
+                defaultValue=""
+                aria-label="Volunteer actions"
+                disabled={loading}
+                onChange={(e) => {
+                  const action = e.target.value
+                  e.target.value = ''
+                  if (action === 'add') handleAddAttendant()
+                  if (action === 'import') handleImportAttendants()
+                  if (action === 'export') exportFilteredVolunteers()
+                  if (action === 'email') openBroadcastEmailModal('all_active')
+                  if (action === 'abort') handleAbortBulkEmail()
+                }}
+                className="w-full min-h-[44px] rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 sm:hidden"
+              >
+                <option value="">Actions…</option>
+                <option value="add">Add</option>
+                <option value="import">Import</option>
+                <option value="export" disabled={filteredAttendants.length === 0}>Export list</option>
+                <option value="email" disabled={activeVolunteersWithEmailCount === 0}>Email volunteers</option>
+                {bulkEmailJobKind ? <option value="abort">Stop send</option> : null}
+              </select>
+            )}
             {/* Action Buttons */}
             {canManageContent && (
-              <div className="flex flex-wrap gap-2">
+              <div className="hidden flex-wrap gap-2 sm:flex">
                 <button 
                   onClick={handleAddAttendant}
                   disabled={loading}
