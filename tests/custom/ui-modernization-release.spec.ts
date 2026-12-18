@@ -87,66 +87,41 @@ test.describe('UI Modernization Release - Volunteers & Positions Pages', () => {
     test('should display Create and Bulk Create buttons', async ({ page }) => {
       const eventId = await getEventId(page)
       await page.goto(`${process.env.BASE_URL}/events/${eventId}/positions`)
+      await page.waitForURL(new RegExp(`/events/${eventId}/positions-next`))
       await page.waitForLoadState('load')
 
-      // Check for Create button
       const createButton = page.locator('button').filter({ hasText: /^Create$/ })
       await expect(createButton.first()).toBeVisible()
 
-      // Check for Bulk Create button
-      const bulkCreateButton = page.locator('button').filter({ hasText: /Bulk Create/ })
+      const bulkCreateButton = page.locator('button').filter({ hasText: /Bulk create/i })
       await expect(bulkCreateButton.first()).toBeVisible()
 
-      console.log('✅ Positions page has Create and Bulk Create buttons')
+      console.log('✅ Positions day board has Create and Bulk create buttons')
     })
 
 
     test('should have Filters dropdown with clean icon', async ({ page }) => {
       const eventId = await getEventId(page)
       await page.goto(`${process.env.BASE_URL}/events/${eventId}/positions`)
+      await page.waitForURL(new RegExp(`/events/${eventId}/positions-next`))
       await page.waitForLoadState('load')
 
-      // Check for Filters button
-      const filtersButton = page.locator('button').filter({ hasText: /Filters/ })
-      await expect(filtersButton.first()).toBeVisible()
-
-      // Click to open dropdown
-      await filtersButton.first().click()
-      await page.waitForTimeout(500)
-
-      // Check for filter options (Overseer, Role)
-      const overseerFilter = page.locator('select, label').filter({ hasText: /Overseer/ })
-      const roleFilter = page.locator('select, label').filter({ hasText: /Role/ })
-      
-      const hasOverseerFilter = await overseerFilter.first().isVisible().catch(() => false)
-      const hasRoleFilter = await roleFilter.first().isVisible().catch(() => false)
-
-      expect(hasOverseerFilter || hasRoleFilter).toBeTruthy()
-      console.log('✅ Filters dropdown opens and shows filter options')
+      await expect(page.getByText(/Underfilled only/i).first()).toBeVisible()
+      await expect(page.getByText(/Stations by day/i).first()).toBeVisible()
+      console.log('✅ Day board shows the underfilled filter')
     })
 
     test('should have More menu with secondary actions', async ({ page }) => {
       const eventId = await getEventId(page)
       await page.goto(`${process.env.BASE_URL}/events/${eventId}/positions`)
+      await page.waitForURL(new RegExp(`/events/${eventId}/positions-next`))
       await page.waitForLoadState('load')
 
-      // Check for More button
-      const moreButton = page.locator('button').filter({ hasText: /More/ })
-      await expect(moreButton.first()).toBeVisible()
-
-      // Click to open dropdown
-      await moreButton.first().click()
-      await page.waitForTimeout(500)
-
-      // Check for Export options in More menu
-      const exportPDF = page.locator('button, a').filter({ hasText: /Export PDF/ })
-      const exportExcel = page.locator('button, a').filter({ hasText: /Export Excel/ })
-      
-      const hasPDFExport = await exportPDF.first().isVisible().catch(() => false)
-      const hasExcelExport = await exportExcel.first().isVisible().catch(() => false)
-
-      expect(hasPDFExport || hasExcelExport).toBeTruthy()
-      console.log('✅ More menu opens and shows export options')
+      const moreMenu = page.getByLabel('More actions')
+      await expect(moreMenu).toBeVisible()
+      await expect(moreMenu.locator('option', { hasText: /Export PDF/i })).toHaveCount(1)
+      await expect(moreMenu.locator('option', { hasText: /Export Excel/i })).toHaveCount(1)
+      console.log('✅ More actions menu includes export options')
     })
 
     test('should NOT have emoji-heavy buttons', async ({ page }) => {

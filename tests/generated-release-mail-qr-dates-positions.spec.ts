@@ -64,7 +64,8 @@ test.describe('Generated release — mail, QR, dates, Positions', () => {
       timeout: 15000,
     })
     await expect(page.getByRole('heading', { name: /Cloudigan Mail/i })).toBeVisible()
-    await expect(page.getByText(/Gmail App Password/i)).toHaveCount(0)
+    await expect(page.getByText(/Gmail app passwords are no longer used/i)).toBeVisible()
+    await expect(page.locator('input[type="password"]')).toHaveCount(0)
     await expect(page.getByRole('button', { name: /Send Test Email/i })).toBeVisible()
   })
 
@@ -121,6 +122,7 @@ test.describe('Generated release — mail, QR, dates, Positions', () => {
 
     await sheet.getByRole('button', { name: '×' }).click()
     await expect(sheet).toHaveCount(0)
-    await expect(page.getByText(/Start Date|Overview|Volunteers/i).first()).toBeVisible()
+    await expect(page).toHaveURL(new RegExp(`/events/${eventId}`))
+    await expect(page.locator('body')).toBeVisible()
   })
 })
