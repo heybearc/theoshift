@@ -1,15 +1,4 @@
-import nodemailer from 'nodemailer';
-import { prisma } from '@/lib/prisma';
-
-interface EmailConfig {
-  host: string;
-  port: number;
-  secure: boolean;
-  auth: {
-    user: string;
-    pass: string;
-  };
-}
+import { mailGatewayConfigured, sendViaMailGateway } from '@/lib/mail-gateway';
 
 interface EmailOptions {
   to: string;
@@ -27,104 +16,9 @@ interface InvitationEmailData {
   loginUrl: string;
 }
 
-// Get email configuration from environment variables or database
-async function getEmailConfig(): Promise<EmailConfig | null> {
-  // Try environment variables first
-  let smtpUser = process.env.SMTP_USER;
-  let smtpPassword = process.env.SMTP_PASSWORD;
-  let smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
-  let smtpPort = parseInt(process.env.SMTP_PORT || '587');
-  let smtpSecure = process.env.SMTP_SECURE === 'true';
-
-  // If not in env, try database
-  if (!smtpUser || !smtpPassword) {
-    try {
-      const configRecord = await prisma.system_settings.findFirst({
-        where: { key: 'email_config' }
-      });
-      
-      if (configRecord && configRecord.value) {
-        const emailConfig = JSON.parse(configRecord.value as string);
-        
-        // Handle nested config structure from admin panel
-        if (emailConfig.authType === 'gmail' && emailConfig.config) {
-          smtpUser = emailConfig.config.gmailEmail;
-          smtpPassword = emailConfig.config.gmailAppPassword;
-          smtpHost = emailConfig.config.smtpServer || smtpHost;
-          smtpPort = parseInt(emailConfig.config.smtpPort) || smtpPort;
-          smtpSecure = emailConfig.config.smtpSecure !== undefined ? emailConfig.config.smtpSecure : smtpSecure;
-        } else if (emailConfig.authType === 'smtp' && emailConfig.config) {
-          smtpUser = emailConfig.config.smtpUser;
-          smtpPassword = emailConfig.config.smtpPassword;
-          smtpHost = emailConfig.config.smtpServer || smtpHost;
-          smtpPort = parseInt(emailConfig.config.smtpPort) || smtpPort;
-          smtpSecure = emailConfig.config.smtpSecure !== undefined ? emailConfig.config.smtpSecure : smtpSecure;
-        } else {
-          // Fallback to flat structure
-          smtpUser = emailConfig.smtpUser;
-          smtpPassword = emailConfig.smtpPassword;
-          smtpHost = emailConfig.smtpHost || smtpHost;
-          smtpPort = emailConfig.smtpPort || smtpPort;
-          smtpSecure = emailConfig.smtpSecure || smtpSecure;
-        }
-      }
-    } catch (error) {
-      console.error('Error loading email config from database:', error);
-    }
-  }
-
-  if (!smtpUser || !smtpPassword) {
-    console.warn('Email configuration not found. SMTP credentials required.');
-    return null;
-  }
-
-  // Port 587 = STARTTLS (secure must be false), port 465 = SSL (secure must be true)
-  // Override stored value to prevent misconfiguration causing SSL handshake errors
-  if (smtpPort === 587) smtpSecure = false;
-  if (smtpPort === 465) smtpSecure = true;
-
-  return {
-    host: smtpHost,
-    port: smtpPort,
-    secure: smtpSecure,
-    auth: {
-      user: smtpUser,
-      pass: smtpPassword
-    }
-  };
-}
-
-// Create email transporter
-export async function createEmailTransporter() {
-  const config = await getEmailConfig();
-  if (!config) {
-    throw new Error('Email configuration not available');
-  }
-
-  return nodemailer.createTransport(config);
-}
-
 // Send email utility
 export async function sendEmail(options: EmailOptions): Promise<void> {
-  const config = await getEmailConfig();
-  if (!config) {
-    throw new Error('Email configuration not available');
-  }
-  const transporter = nodemailer.createTransport(config);
-
-  const fromName = process.env.EMAIL_FROM_NAME || 'TheoShift Team';
-  const fromEmail =
-    process.env.EMAIL_FROM || process.env.SMTP_USER || config.auth.user;
-
-  const mailOptions = {
-    from: `${fromName} <${fromEmail}>`,
-    to: options.to,
-    subject: options.subject,
-    html: options.html,
-    text: options.text
-  };
-
-  await transporter.sendMail(mailOptions);
+  await sendViaMailGateway(options);
 }
 
 // Generate invitation email HTML template
@@ -514,33 +408,5 @@ export async function sendFeedbackNotificationEmail(data: { adminEmail: string; 
 
 // Check if email is configured
 export async function isEmailConfigured(): Promise<boolean> {
-  // Check environment variables first
-  if (process.env.SMTP_USER && process.env.SMTP_PASSWORD) {
-    return true;
-  }
-  
-  // Check database configuration
-  try {
-    const configRecord = await prisma.system_settings.findFirst({
-      where: { key: 'email_config' }
-    });
-    
-    if (configRecord && configRecord.value) {
-      const emailConfig = JSON.parse(configRecord.value as string);
-      
-      // Handle nested config structure from admin panel
-      if (emailConfig.authType === 'gmail' && emailConfig.config) {
-        return !!(emailConfig.config.gmailEmail && emailConfig.config.gmailAppPassword);
-      } else if (emailConfig.authType === 'smtp' && emailConfig.config) {
-        return !!(emailConfig.config.smtpUser && emailConfig.config.smtpPassword);
-      } else {
-        // Fallback to flat structure
-        return !!(emailConfig.smtpUser && emailConfig.smtpPassword);
-      }
-    }
-  } catch (error) {
-    console.error('Error checking email config from database:', error);
-  }
-  
-  return false;
+  return mailGatewayConfigured();
 }

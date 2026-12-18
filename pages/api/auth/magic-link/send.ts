@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { prisma } from '../../../../src/lib/prisma'
 import { findVolunteerByEmailCaseInsensitive } from '@/lib/volunteerEmailLookup'
-import nodemailer from 'nodemailer'
+import { sendEmail } from '@/lib/email'
 import crypto from 'crypto'
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -36,41 +36,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       },
     })
 
-    const emailConfig = await prisma.system_settings.findFirst({
-      where: { key: 'email_config' },
-    })
-
-    if (!emailConfig) {
-      throw new Error('Email configuration not found')
-    }
-
-    const { authType, config } = JSON.parse(emailConfig.value as string)
-
-    let transporter
-    if (authType === 'gmail') {
-      transporter = nodemailer.createTransport({
-        host: 'smtp.gmail.com',
-        port: 587,
-        secure: false,
-        requireTLS: true,
-        auth: {
-          user: config.gmailEmail,
-          pass: config.gmailAppPassword,
-        },
-      })
-    } else {
-      transporter = nodemailer.createTransport({
-        host: config.smtpServer,
-        port: parseInt(config.smtpPort || '587'),
-        secure: config.smtpSecure || false,
-        requireTLS: !config.smtpSecure,
-        auth: {
-          user: config.smtpUser,
-          pass: config.smtpPassword,
-        },
-      })
-    }
-
     const envBase = process.env.NEXTAUTH_URL?.replace(/\/$/, '')
     const xfProto = req.headers['x-forwarded-proto']
     const proto = typeof xfProto === 'string' ? xfProto.split(',')[0].trim().toLowerCase() : ''
@@ -83,18 +48,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       ? `${baseUrl}/auth/open-app?token=${token}&email=${encodeURIComponent(email)}`
       : `${baseUrl}/api/auth/magic-link/verify?token=${token}&email=${encodeURIComponent(email)}`
 
-    const fromEmail =
-      config.fromEmail || config.gmailEmail || config.smtpUser || process.env.EMAIL_FROM || process.env.SMTP_USER
-    if (!fromEmail || typeof fromEmail !== 'string') {
-      throw new Error('Email "from" address not configured (fromEmail / gmailEmail / smtpUser)')
-    }
-
     const intro = forMobileApp
       ? 'You requested to sign in to the TheoShift app. Open the link on your phone and TheoShift will finish signing you in.'
       : 'You requested to sign in to your TheoShift volunteer dashboard. Click the button below to continue.'
 
-    await transporter.sendMail({
-      from: `"TheoShift Team" <${fromEmail}>`,
+    await sendEmail({
       to: email,
       subject: 'Sign in to TheoShift',
       html: `

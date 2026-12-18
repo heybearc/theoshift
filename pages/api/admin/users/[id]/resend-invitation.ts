@@ -2,8 +2,8 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '../../../auth/[...nextauth]'
 import { prisma } from '../../../../../src/lib/prisma'
-import * as nodemailer from 'nodemailer'
 import crypto from 'crypto'
+import { sendEmail } from '@/lib/email'
 import { handleApiError } from '@/lib/apiError'
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -80,45 +80,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 }
 
 async function sendInvitationEmail(email: string, firstName: string, invitationUrl: string) {
-  // Get email configuration from database
-  const emailConfig = await prisma.system_settings.findFirst({
-    where: { key: 'email_config' }
-  })
-
-  if (!emailConfig) {
-    throw new Error('Email configuration not found')
-  }
-
-  const { authType, config } = JSON.parse(emailConfig.value)
-
-  // Create transporter
-  let transporter
-  
-  if (authType === 'gmail') {
-    transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 587,
-      secure: false,
-      auth: {
-        user: config.gmailEmail,
-        pass: config.gmailAppPassword
-      }
-    })
-  } else {
-    transporter = nodemailer.createTransport({
-      host: config.smtpServer,
-      port: parseInt(config.smtpPort || '587'),
-      secure: config.smtpSecure || false,
-      auth: {
-        user: config.smtpUser,
-        pass: config.smtpPassword
-      }
-    })
-  }
-
-  // Send invitation email
-  await transporter.sendMail({
-    from: `"${config.fromName}" <${config.fromEmail}>`,
+  await sendEmail({
     to: email,
     subject: 'You\'re Invited to Theocratic Shift Scheduler',
     html: `
