@@ -60,7 +60,7 @@ export function PickEvent() {
   return (
     <View style={styles.empty}>
       <Text style={styles.emptyTitle}>Choose an event</Text>
-      <Text style={styles.emptyBody}>Volunteers and Positions follow the event you pick on the Events tab.</Text>
+      <Text style={styles.emptyBody}>Open an event from the list. Overview, Positions, Volunteers, and the other sections belong to that event.</Text>
       <Pressable onPress={() => router.navigate('/')} style={styles.button}>
         <Text style={styles.buttonText}>Open Events</Text>
       </Pressable>
@@ -82,6 +82,7 @@ export default function StaffWebPage({ path }: { path: string }) {
 
   const shown = menu && menu.items.length > 0 ? menu : fallbackMenu(path)
   const sidebar = tablet && shown.items.length > 0
+  const sectionTabs = shown.items.filter((item) => item.id === 'overview' || item.id === 'positions' || item.id === 'volunteers')
 
   useEffect(() => {
     setMenu(null)
@@ -163,17 +164,22 @@ export default function StaffWebPage({ path }: { path: string }) {
       <View style={[styles.crumb, { paddingTop: insets.top }]}>
         <Pressable
           accessibilityRole="button"
+          onPress={() => (router.canGoBack() ? router.back() : router.navigate('/'))}
+          hitSlop={8}
+          style={styles.backButton}
+        >
+          <Text style={styles.crumbLink}>Events</Text>
+        </Pressable>
+        <Text style={styles.crumbTitle} numberOfLines={1}>
+          {event?.name || 'Event'}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
           accessibilityLabel="Event menu"
           onPress={() => setMenuOpen((open) => !open)}
           style={styles.menuButton}
         >
           <Text style={styles.menuIcon}>{menuOpen && !sidebar ? '✕' : '☰'}</Text>
-        </Pressable>
-        <Text style={styles.crumbTitle} numberOfLines={1}>
-          {event?.name || 'Event'}
-        </Text>
-        <Pressable accessibilityRole="button" onPress={() => router.navigate('/')} hitSlop={8}>
-          <Text style={styles.crumbLink}>Events</Text>
         </Pressable>
       </View>
       <View style={styles.body}>
@@ -237,6 +243,32 @@ export default function StaffWebPage({ path }: { path: string }) {
           ) : null}
         </View>
       </View>
+      {!sidebar && sectionTabs.length > 0 ? (
+        <View style={[styles.eventTabs, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+          {sectionTabs.map((item) => {
+            const active = item.id === shown.current
+            return (
+              <Pressable
+                key={item.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                onPress={() => choose(item)}
+                style={styles.eventTab}
+              >
+                <Text style={[styles.eventTabLabel, active && styles.eventTabLabelOn]}>{item.label}</Text>
+              </Pressable>
+            )
+          })}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="More event sections"
+            onPress={() => setMenuOpen(true)}
+            style={styles.eventTab}
+          >
+            <Text style={[styles.eventTabLabel, menuOpen && styles.eventTabLabelOn]}>More</Text>
+          </Pressable>
+        </View>
+      ) : null}
       <Modal visible={!sidebar && menuOpen} animationType="fade" transparent onRequestClose={() => setMenuOpen(false)}>
         <View style={styles.modal}>
           <Pressable style={styles.backdrop} onPress={() => setMenuOpen(false)} />
@@ -259,6 +291,7 @@ const styles = StyleSheet.create({
     borderBottomColor: theme.line,
     backgroundColor: '#fff',
   },
+  backButton: { minHeight: 44, justifyContent: 'center' },
   menuButton: {
     width: 44,
     height: 44,
@@ -268,6 +301,16 @@ const styles = StyleSheet.create({
   menuIcon: { fontSize: 22, color: theme.navy, fontWeight: '700' },
   crumbLink: { color: theme.navy, fontWeight: '700', fontSize: 16, paddingHorizontal: 8 },
   crumbTitle: { flex: 1, color: theme.ink, fontSize: 17, fontWeight: '700' },
+  eventTabs: {
+    flexDirection: 'row',
+    borderTopWidth: 1,
+    borderTopColor: theme.line,
+    backgroundColor: '#fff',
+    paddingTop: 6,
+  },
+  eventTab: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  eventTabLabel: { color: '#64748b', fontWeight: '600', fontSize: 12 },
+  eventTabLabelOn: { color: theme.navy, fontWeight: '700' },
   body: { flex: 1, flexDirection: 'row' },
   sidebar: { width: 280, borderRightWidth: 1, borderRightColor: theme.line, backgroundColor: '#f8fafc' },
   webWrap: { flex: 1 },

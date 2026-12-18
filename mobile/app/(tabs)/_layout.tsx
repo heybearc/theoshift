@@ -5,18 +5,11 @@ import { Tabs } from 'expo-router'
 import { theme } from '@/constants/theme'
 import { apiRequest } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
-import { EventProvider, useVolunteerEvents } from '@/lib/events'
+import { useVolunteerEvents } from '@/lib/events'
 import { isOversightRole } from '@/lib/roles'
-import { StaffEventsProvider } from '@/lib/staffEvents'
 
 export default function TabLayout() {
-  return (
-    <EventProvider>
-      <StaffEventsProvider>
-        <AppTabs />
-      </StaffEventsProvider>
-    </EventProvider>
-  )
+  return <AppTabs />
 }
 
 function AppTabs() {
@@ -63,10 +56,8 @@ function AppTabs() {
           options={{
             title: 'Volunteers',
             headerShown: false,
-            href: oversight ? undefined : null,
-            tabBarIcon: ({ color }) => (
-              <SymbolView name={{ ios: 'person.2', android: 'group', web: 'group' }} tintColor={color} size={24} />
-            ),
+            href: null,
+            tabBarStyle: { display: 'none' },
           }}
         />
         <Tabs.Screen
@@ -74,14 +65,8 @@ function AppTabs() {
           options={{
             title: 'Positions',
             headerShown: false,
-            href: oversight ? undefined : null,
-            tabBarIcon: ({ color }) => (
-              <SymbolView
-                name={{ ios: 'square.grid.2x2', android: 'grid_view', web: 'grid_view' }}
-                tintColor={color}
-                size={24}
-              />
-            ),
+            href: null,
+            tabBarStyle: { display: 'none' },
           }}
         />
         <Tabs.Screen

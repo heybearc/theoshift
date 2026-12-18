@@ -7,6 +7,8 @@ import 'react-native-reanimated'
 import BiometricLock from '@/components/BiometricLock'
 import { theme } from '@/constants/theme'
 import { AuthProvider, useAuth } from '@/lib/auth'
+import { EventProvider } from '@/lib/events'
+import { StaffEventsProvider } from '@/lib/staffEvents'
 import { biometricPreference, canUseBiometrics, maybeOfferBiometric } from '@/lib/biometrics'
 import { clearAppBadge, startPhoneAlerts } from '@/lib/push'
 
@@ -111,6 +113,8 @@ function RootNavigator() {
   if (locked) return <BiometricLock onUnlock={() => setLocked(false)} onSignOut={() => void signOut()} />
 
   return (
+    <EventProvider>
+    <StaffEventsProvider>
     <Stack
       screenOptions={{
         headerStyle: { backgroundColor: '#fff' },
@@ -125,6 +129,9 @@ function RootNavigator() {
       <Stack.Screen name="count" options={{ title: 'Attendance count', headerBackTitle: 'Back' }} />
       <Stack.Screen name="staff-sign-in" options={{ title: 'Oversight sign-in', headerBackTitle: 'Back' }} />
       <Stack.Screen name="site" options={{ title: 'TheoShift', headerBackTitle: 'Back' }} />
+      <Stack.Screen name="event" options={{ headerShown: false }} />
     </Stack>
+    </StaffEventsProvider>
+    </EventProvider>
   )
 }

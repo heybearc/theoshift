@@ -32,7 +32,7 @@ export default function EventsHome() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <Text style={styles.lead}>Tap an event to open it. Events at the top of the next page brings you back.</Text>
+      <Text style={styles.lead}>Tap an event to open it. Overview, Positions, Volunteers, and the rest of that event come next.</Text>
       <TextInput
         value={query}
         onChangeText={setQuery}
@@ -64,14 +64,14 @@ export default function EventsHome() {
                   key={event.id}
                   onPress={() => {
                     setEventId(event.id)
-                    router.navigate('/volunteers')
+                    router.push('/event')
                   }}
                   style={[styles.card, selected && styles.cardOn]}
                 >
                   <Text style={styles.name}>{event.name}</Text>
                   {formatRange(event) ? <Text style={styles.meta}>{formatRange(event)}</Text> : null}
                   {event.location ? <Text style={styles.meta}>{event.location}</Text> : null}
-                  <Text style={styles.selected}>{selected ? 'Open again' : 'Open'}</Text>
+                  <Text style={styles.selected}>{selected ? 'Open again' : 'Open event'}</Text>
                 </Pressable>
               )
             })}

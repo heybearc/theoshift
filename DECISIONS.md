@@ -717,6 +717,11 @@ This document tracks significant technical decisions made during development.
 **Decision:** A session that sets only `theoshift-app`, and any narrow browser, shows the current event section and a Menu button. Menu holds the sections, the QR code, Settings, and view-as. The newer app sets `theoshift-app-menu` and draws that menu itself. Printing the QR code stays on the current page when a new window is blocked.  
 **Consequences:** Shipped in v4.48.0 (`018d8a7f`, switch #126). LIVE is GREEN. iOS build 18 and Android version code 12 are uploaded and must not be uploaded again.
 
+### D-TS-064: Oversight picks an event, then uses that event’s sections
+**Date:** 2026-12-18  
+**Decision:** Oversight on the phone starts on the event list, with Help beside it. Volunteers and Positions stay off the home bar until an event is open. Opening an event follows the website: Overview first, then Overview, Positions, and Volunteers on the in-event bar, with More for the other sections and tools. Events returns to the list.  
+**Consequences:** This replaces the home tabs from D-TS-060. The installed store builds keep the old bar until a later upload.
+
 ---
 
 ## Shared Decisions
