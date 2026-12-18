@@ -60,9 +60,9 @@ Theocratic Shift Scheduler is a comprehensive web application designed to manage
 - **Oversight Reporting** - Track oversight responsibilities
 
 ### Communication
-- **Email System** - Gmail App Password integration
+- **Email System** - Cloudigan Mail for invitations, sign-in links, and notices
 - **Email Templates** - Invitations, notifications, reminders
-- **Admin Configuration** - Email settings management
+- **Admin Configuration** - Shared mailbox status and a test send
 
 ### Import/Export
 - **CSV Import** - Bulk volunteer data import
@@ -259,7 +259,7 @@ Internal deployment documentation and infrastructure details are available in th
 - **Password Hashing:** bcrypt for secure password storage
 - **Role-Based Access:** Admin, Overseer, Assistant Overseer, Keyman, Attendant roles
 - **Session Management:** Secure session handling via NextAuth
-- **Email Security:** Gmail App Passwords (no OAuth2 complexity)
+- **Email Security:** Cloudigan Mail shared mailbox (no Gmail app passwords)
 
 ## 🤝 Contributing
 
@@ -278,6 +278,7 @@ For issues or questions:
 4. Contact the project maintainer for deployment access
 
 ## 📝 Version History
+- **v4.49.0** (2026-12-18) - Mail goes through Cloudigan Mail, Positions opens the day board, and the phone shows the event QR code and the real event date
 - **v4.48.0** (2026-12-15) - Event chat can send an emoji or a GIF, and the phone opens event sections from Menu
 - **v4.47.1** (2026-12-14) - Oversight opens an event from the list, and the phone keeps one bar at the bottom
 - **v4.47.0** (2026-12-14) - Oversight on the phone uses Events, Volunteers, Positions, and Help, the same places as the website
