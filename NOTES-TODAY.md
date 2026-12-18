@@ -1,29 +1,29 @@
 ---
-date: 2026-12-15
+date: 2026-12-18
 purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ---
 
 ## Today
 
 ### Focus
-- Event menu and Slack-style chat (emoji and GIF) are on STANDBY. LIVE stays v4.47.1.
+- v4.48.0 is live and synced. Install iOS build 18 or Android version code 12 for the native event header.
 
 ### Discoveries / Notes
-- LIVE is BLUE `10.92.3.24` v4.47.1 (`9bf56906`). STANDBY is GREEN `10.92.3.22` at `2e6f4a6a`. Switch #125.
-- iOS build 17 and Android version code 11 are the v4.47.1 store builds. Do not upload them again.
-- Hide the in-page section switcher only under `theoshift-app-menu`. Build 17 only sets `theoshift-app`.
-- GIF search is GifJif. The message stores the HTTPS URL. `/api/chat/gifs/file` proxies the bytes.
-- qa-01 dirties `package-lock.json` when `package.json` and the lockfile version fields disagree.
+- LIVE is GREEN `10.92.3.22` and STANDBY is BLUE `10.92.3.24`, both v4.48.0. Switch #126. `main` is `5fd58348`.
+- Production HAProxy routes `theoshift.com` to green. MCP `haproxy.backend` reported `error` on this checkpoint.
+- `ssh prox "pct exec 136"` does not reach HAProxy. Use `ssh haproxy`.
+- iOS build 18 and Android version code 12 are uploaded. Do not upload them again.
+- The installed app that sets only `theoshift-app` gets the on-page Menu. D-TS-063.
+- Feedback query failed: Postgres at `10.92.3.21` refused the connection.
 
 ### Decisions to Promote
-- D-TS-061 and D-TS-062 recorded in this checkpoint.
+- D-TS-063 recorded in this checkpoint. D-TS-061 and D-TS-062 consequences updated for the ship.
 
 ### Blockers / Risks
 - FB-036 still blocked on age format, visibility, and photo storage.
-- QR print stays blocked inside the phone web view.
-- Installed store builds do not show the hamburger or the phone GIF composer until the next `/ship`.
+- Urgent feedback was not rechecked because the database query failed.
 
 ### Links / Commands
 - LIVE: https://theoshift.com
-- STANDBY: https://green.theoshift.com
-- Release: https://github.com/heybearc/theoshift/releases/tag/v4.47.1
+- STANDBY: https://blue.theoshift.com
+- Release: https://github.com/heybearc/theoshift/releases/tag/v4.48.0

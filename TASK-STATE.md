@@ -1,36 +1,34 @@
 # TheoShift Task State
 
-**Last updated:** 2026-12-15  
-**Branch:** `main` (`2e6f4a6a`)  
-**Production:** **LIVE** **BLUE** `10.92.3.24` healthy, version **4.47.1** (`9bf56906`). **STANDBY** **GREEN** `10.92.3.22` healthy, with the event menu (`912e639f`) and chat emoji/GIF (`2e6f4a6a`). Switch #125 (2026-12-14).
+**Last updated:** 2026-12-18  
+**Branch:** `main` (`5fd58348`)  
+**Production:** **LIVE** **GREEN** `10.92.3.22` healthy, version **4.48.0**. **STANDBY** **BLUE** `10.92.3.24` healthy, version **4.48.0**. Switch #126 (2026-12-15). HAProxy `use_backend theoshift_green if is_theoshift`.
 
 ---
 
 ## Current Task
 
-Event chat on the website and phone can send an emoji or a GifJif picture. That code is on STANDBY GREEN. LIVE is still v4.47.1. The installed apps are iOS build 17 and Android version code 11 and do not include the hamburger or the phone GIF composer. FB-036 still blocked. Urgent feedback: 0 (not rechecked this session).
+v4.48.0 is live and synced. Event chat can send an emoji or a GIF. A phone session shows one Menu for the event sections, QR code, Settings, and view-as. iOS build 18 is in TestFlight. Android version code 12 is on the Play internal track. Neither was submitted for review. FB-036 still blocked. Urgent feedback was not rechecked (database query failed).
 
 ### What I'm doing right now
 
-Checkpoint after emoji and GIF chat.
+Checkpoint after v4.48.0.
 
 ### Recent completions
 
-- ✅ **Chat emoji and GIF** — Staff chat, volunteer chat, and the phone channel. GIF stored as a URL and shown through a signed-in proxy. Deployed to STANDBY GREEN (`2e6f4a6a`, migration applied). Not on LIVE. Not in a store build.
-- ✅ **Event menu** — Hamburger follows the page. Events returns to the list. iPad uses a sidebar. Website chrome hides in the app. Deployed to STANDBY GREEN (`912e639f`). Not on LIVE.
-- ✅ **v4.47.1** — One phone bar. Open an event from the event list. Shipped and synced (`9bf56906`, 2026-12-14). Switch #125. LIVE BLUE, STANDBY was GREEN.
-- ✅ **v4.47.0** — Oversight phone navigation matches the website. Shipped and synced (`637a8dfc`).
-- ✅ **Store builds** — iOS build 17 in TestFlight. Android version code 11 on the Play internal track. Neither was submitted for review. Do not upload 17 or 11 again.
+- ✅ **v4.48.0** — Emoji, GIFs, and one event menu. Shipped and synced (`018d8a7f`, 2026-12-15). Switch #126. LIVE GREEN, STANDBY BLUE. Both nodes report 4.48.0.
+- ✅ **Store builds** — iOS build 18 in TestFlight. Android version code 12 on the Play internal track. Neither was submitted for review. Do not upload 18 or 12 again.
+- ✅ **QR print** — Printing stays on the current page when the phone web view blocks a new window.
+- ✅ **v4.47.1** — One phone bar. Open an event from the event list. Shipped and synced (`9bf56906`, 2026-12-14). Switch #125.
 
 ### Next steps
 
-1. On the next `/ship`, release the menu and chat from `2e6f4a6a`, then upload the next iOS and Android builds. Do not upload build 17 or version code 11 again.
+1. Install iOS build 18 or Android version code 12 to get the native event header and the phone GIF composer. Do not upload those numbers again.
 2. FB-036 stays blocked until age format, visibility, and photo storage are chosen.
-3. QR print still calls `window.open` and stays blocked inside the phone web view.
 
 ## Exact next command
 
-`/ship` when the menu and chat on https://green.theoshift.com are accepted. Do not upload iOS build 17 or Android version code 11 again.
+Install the TestFlight or Play internal build. Do not upload iOS build 18 or Android version code 12 again.
 
 ---
 
@@ -38,13 +36,14 @@ Checkpoint after emoji and GIF chat.
 
 **Current**
 
-- New production feedback: 0. Urgent: 0 (not rechecked 2026-12-15).
-- QR print inside the phone web view is blocked (`window.open`, multiple windows off).
+- Urgent feedback was not rechecked on 2026-12-18. The production database query failed (`10.92.3.21` refused the connection).
+- FB-036 stays blocked on age format, visibility, and photo storage.
 
 **Infrastructure**
 
 - Blue-green via HAProxy; do not assume container color without `get_deployment_status`.
-- If MCP `haproxy.backend` is `error`, read `use_backend … if is_theoshift` before `/release` (D-TS-047).
-- Color hostnames must stay on their node: `blue.theoshift.com` → BLUE, `green.theoshift.com` → GREEN (D-TS-048). After switch #125, qa-01 `STANDBY_URL` should be `https://green.theoshift.com`.
+- If MCP `haproxy.backend` is `error`, read `use_backend … if is_theoshift` before `/release` (D-TS-047). On 2026-12-18 MCP reported `error`; production HAProxy still routes `theoshift.com` to green.
+- Color hostnames must stay on their node: `blue.theoshift.com` → BLUE, `green.theoshift.com` → GREEN (D-TS-048). After switch #126, qa-01 `STANDBY_URL` should be `https://blue.theoshift.com`.
 - Agent Android uploads need `JAVA_HOME` from Android Studio's JBR and `ANDROID_HOME=~/Library/Android/sdk`. The lane bumps the version code before Gradle runs.
 - qa-01 clone can be left dirty on `package-lock.json` after `npm install`. `git checkout -- package-lock.json` before the gate if the script reports a dirty tree. Keep `package.json` and both lockfile version fields together.
+- `ssh prox "pct exec 136"` fails. HAProxy is not CT 136 on that node. Production routing is `ssh haproxy`.

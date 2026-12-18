@@ -705,12 +705,17 @@ This document tracks significant technical decisions made during development.
 ### D-TS-061: One phone bar, and event sections follow the page
 **Date:** 2026-12-15  
 **Decision:** Oversight on the phone has one native tab bar. The website header, footer, bottom bar, and floating button hide when the app sets `theoshift-app`. The in-page section switcher hides only when the app also sets `theoshift-app-menu`, so the current store build keeps Section and More. Event sections live in a hamburger that follows the page. Events returns to the event list. An iPad (width at least 768) uses a sidebar.  
-**Consequences:** v4.47.1 (`9bf56906`, switch #125) is LIVE on BLUE. iOS build 17 and Android version code 11 are uploaded and must not be uploaded again. The menu (`912e639f`) is on STANDBY GREEN only. Print from the QR window stays blocked inside the web view.
+**Consequences:** The native hamburger shipped with the later store builds. The installed app's on-page Menu, and printing the QR code on the current page, are D-TS-063.
 
 ### D-TS-062: Chat emoji and GIFs use a stored link
 **Date:** 2026-12-15  
 **Decision:** Emoji inserts into the draft. A GIF is chosen from GifJif and stored as an HTTPS URL on `event_chat_messages.attachment_url`. The picture is shown through `/api/chat/gifs/file` for a signed-in session. A message may be a GIF with no text. Threads and reactions are out of scope.  
-**Consequences:** On STANDBY GREEN (`2e6f4a6a`) with the nullable column applied. Staff chat, volunteer chat, and the phone channel send and show them. The installed store builds do not include the phone composer until the next store release.
+**Consequences:** Shipped in v4.48.0 (switch #126). The nullable `attachment_url` column is applied. iOS build 18 and Android version code 12 include the phone composer and must not be uploaded again.
+
+### D-TS-063: The installed phone app opens event tools from Menu
+**Date:** 2026-12-15  
+**Decision:** A session that sets only `theoshift-app`, and any narrow browser, shows the current event section and a Menu button. Menu holds the sections, the QR code, Settings, and view-as. The newer app sets `theoshift-app-menu` and draws that menu itself. Printing the QR code stays on the current page when a new window is blocked.  
+**Consequences:** Shipped in v4.48.0 (`018d8a7f`, switch #126). LIVE is GREEN. iOS build 18 and Android version code 12 are uploaded and must not be uploaded again.
 
 ---
 

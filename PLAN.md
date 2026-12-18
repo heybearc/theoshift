@@ -1,8 +1,8 @@
 # TheoShift Plan
 
-**Last updated:** 2026-12-15  
+**Last updated:** 2026-12-18  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE BLUE** `10.92.3.24` is **v4.47.1**. **STANDBY GREEN** `10.92.3.22` has the event menu (`912e639f`) and chat emoji/GIF (`2e6f4a6a`). Switch #125 (2026-12-14). `main` is `2e6f4a6a`.
+**Status:** **LIVE GREEN** `10.92.3.22` and **STANDBY BLUE** `10.92.3.24` are **v4.48.0**. Switch #126 (2026-12-15). `main` is `5fd58348`.
 
 ---
 
@@ -23,14 +23,13 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — v4.47.1 is live. iOS build 17 and Android version code 11 are uploaded. The event menu and chat emoji/GIF are on STANDBY only (`2e6f4a6a`) and need the next `/ship` plus store build. Do not upload 17 or version code 11 again.
+- **Volunteer phone app** — v4.48.0 is live and synced. iOS build 18 and Android version code 12 are uploaded. Do not upload those numbers again.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
 - **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
 - **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
 
 ### Recently Completed (2026-12-15)
-- ✅ **Chat emoji and GIF** — On STANDBY GREEN (`2e6f4a6a`). Nullable `attachment_url`. Not on LIVE.
-- ✅ **Event menu** — On STANDBY GREEN (`912e639f`). Not on LIVE.
+- ✅ **v4.48.0** — Emoji, GIFs, and one event menu. QR print stays on the current page. Shipped + synced (`018d8a7f`, switch #126). iOS build 18 and Android version code 12 uploaded.
 
 ### Recently Completed (2026-12-14)
 - ✅ **v4.46.1** — Phone sign-in stays signed in after Face ID. Shipped + synced (`70cd9b7d`, switch #123).
