@@ -288,21 +288,17 @@ export default function EventDocumentsPage({ eventId, event, documents, canEdit,
         terminology={terminology}
       >
           <div className="max-w-7xl mx-auto">
-            <div className="mb-6">
-              <div className="flex items-center justify-between">
-                <p className="mt-1 text-sm text-gray-600">
-                  Upload and publish documents to volunteers for {event?.name}
-                </p>
-              </div>
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setShowUploadForm(true)}
-                  className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-md transition-colors"
-                >
-                  📤 Upload Document
-                </button>
-              </div>
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="theoshift-page-intro mt-1 text-sm text-gray-600">
+                Upload and publish documents to volunteers for {event?.name}
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowUploadForm(true)}
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-orange-600 px-4 py-2 text-white transition-colors hover:bg-orange-700 sm:w-auto"
+              >
+                Upload
+              </button>
             </div>
           </div>
 
@@ -344,7 +340,7 @@ export default function EventDocumentsPage({ eventId, event, documents, canEdit,
                   type="button"
                   disabled={diagramSaving || diagramChoice === savedDiagramId}
                   onClick={() => void saveDiagram(diagramChoice)}
-                  className="px-4 py-2 min-h-[44px] bg-blue-700 hover:bg-blue-800 text-white rounded-md text-sm disabled:opacity-50"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-blue-700 px-4 py-2 text-sm text-white hover:bg-blue-800 disabled:opacity-50"
                 >
                   {diagramSaving ? 'Saving…' : 'Save'}
                 </button>
@@ -439,59 +435,59 @@ export default function EventDocumentsPage({ eventId, event, documents, canEdit,
                 </p>
                 <button
                   onClick={() => setShowUploadForm(true)}
-                  className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-md transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-orange-600 px-4 py-2 text-white transition-colors hover:bg-orange-700"
                 >
-                  📤 Upload Document
+                  Upload
                 </button>
               </div>
             ) : (
               <div className="divide-y divide-gray-200">
                 {documents.map((document) => (
-                  <div key={document.id} className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-start space-x-4">
+                  <div key={document.id} className="p-4 sm:p-6">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex min-w-0 items-start gap-3">
                         <div className="text-3xl">{getFileIcon(document.fileType)}</div>
-                        <div className="flex-1">
-                          <h4 className="text-lg font-medium text-gray-900">{document.title}</h4>
+                        <div className="min-w-0 flex-1">
+                          <h4 className="text-lg font-medium text-gray-900 break-words">{document.title}</h4>
                           {document.description && (
-                            <p className="text-sm text-gray-600 mt-1">{document.description}</p>
+                            <p className="text-sm text-gray-600 mt-1 break-words">{document.description}</p>
                           )}
-                          <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
-                            <span>📁 {document.fileName}</span>
+                          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-gray-500">
+                            <span className="break-all">📁 {document.fileName}</span>
                             <span>📏 {formatFileSize(document.fileSize)}</span>
                             <span>📅 {new Date(document.uploadedAt).toLocaleDateString()}</span>
                             <span>👤 {document.uploadedBy}</span>
                           </div>
-                          <div className="flex items-center space-x-2 mt-2">
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
                             {document.publishedTo === 'all' ? (
                               <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
-                                📢 Published to All Roster Volunteers
+                                Published to all
                               </span>
                             ) : document.publishedCount > 0 ? (
                               <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
-                                📤 Published to {document.publishedCount} Volunteers
+                                Published to {document.publishedCount}
                               </span>
                             ) : (
                               <span className="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">
-                                📝 Not Published
+                                Not published
                               </span>
                             )}
                           </div>
                         </div>
                       </div>
-                      <div className="flex items-center space-x-2">
+                      <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                         {document.fileOnDisk ? (
                           <a
                             href={`/api/events/${eventId}/documents/${document.id}/file`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded transition-colors"
+                            className="inline-flex min-h-[44px] items-center rounded bg-blue-600 px-3 py-2 text-sm text-white transition-colors hover:bg-blue-700"
                           >
-                            👁️ View
+                            View
                           </a>
                         ) : (
                           <span
-                            className="px-3 py-1 bg-gray-300 text-gray-700 text-sm rounded cursor-not-allowed"
+                            className="inline-flex min-h-[44px] items-center rounded bg-gray-300 px-3 py-2 text-sm text-gray-700 cursor-not-allowed"
                             title="No file on server for this record — delete and upload again."
                           >
                             File missing
@@ -500,9 +496,9 @@ export default function EventDocumentsPage({ eventId, event, documents, canEdit,
                         {(document.publishedCount > 0 || document.publishedTo !== 'none') ? (
                           <button
                             onClick={() => handleUnpublishDocument(document.id)}
-                            className="px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white text-sm rounded transition-colors"
+                            className="inline-flex min-h-[44px] items-center rounded bg-yellow-600 px-3 py-2 text-sm text-white transition-colors hover:bg-yellow-700"
                           >
-                            📥 Unpublish
+                            Unpublish
                           </button>
                         ) : (
                           <button
@@ -510,16 +506,16 @@ export default function EventDocumentsPage({ eventId, event, documents, canEdit,
                               setSelectedDocument(document)
                               setShowPublishModal(true)
                             }}
-                            className="px-3 py-1 bg-orange-600 hover:bg-orange-700 text-white text-sm rounded transition-colors"
+                            className="inline-flex min-h-[44px] items-center rounded bg-orange-600 px-3 py-2 text-sm text-white transition-colors hover:bg-orange-700"
                           >
-                            📤 Publish
+                            Publish
                           </button>
                         )}
                         <button
                           onClick={() => handleDeleteDocument(document.id)}
-                          className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-sm rounded transition-colors"
+                          className="inline-flex min-h-[44px] items-center rounded bg-red-600 px-3 py-2 text-sm text-white transition-colors hover:bg-red-700"
                         >
-                          🗑️ Delete
+                          Delete
                         </button>
                       </div>
                     </div>

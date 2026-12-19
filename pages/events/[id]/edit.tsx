@@ -601,6 +601,7 @@ export default function EditEventPage({ event }: EditEventPageProps) {
   return (
     <EventLayout 
       title="Edit Event"
+      hideTitle
       breadcrumbs={[
         { label: 'Events', href: '/events' },
         { label: event?.name || '', href: `/events/${eventId}` },
@@ -617,7 +618,7 @@ export default function EditEventPage({ event }: EditEventPageProps) {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Edit Event</h1>
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="theoshift-page-intro mt-2 text-sm text-gray-600">
                 Update event information and settings
               </p>
             </div>
@@ -1248,17 +1249,17 @@ export default function EditEventPage({ event }: EditEventPageProps) {
           </div>
 
           {/* Submit Buttons */}
-          <div className="flex justify-end space-x-3">
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Link
               href={`/events/${eventId}`}
-              className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50 transition-colors"
             >
               Cancel
             </Link>
             <button
               type="submit"
               disabled={submitting}
-              className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-blue-600 px-6 py-2 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {submitting ? (
                 <>
@@ -1277,8 +1278,8 @@ export default function EditEventPage({ event }: EditEventPageProps) {
           <h3 className="text-lg font-medium text-red-900 mb-4">Danger Zone</h3>
           <div className="space-y-4">
             {/* Clone Event */}
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div>
+            <div className="flex flex-col gap-3 rounded-lg bg-gray-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
                 <h4 className="text-sm font-medium text-gray-900">Clone This Event</h4>
                 <p className="text-sm text-gray-600 mt-1">
                   Create a duplicate with granular control over what to clone
@@ -1287,31 +1288,31 @@ export default function EditEventPage({ event }: EditEventPageProps) {
               <button
                 type="button"
                 onClick={() => setShowCloneConfirm(true)}
-                className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-50 transition-colors"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                📋 Clone Event
+                Clone
               </button>
             </div>
 
             {/* Delete Event */}
-            <div className="flex items-center justify-between p-4 bg-red-50 rounded-lg">
-              <div>
+            <div className="flex flex-col gap-3 rounded-lg bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
                 <h4 className="text-sm font-medium text-red-900">Delete This Event</h4>
                 <p className="text-sm text-red-700 mt-1">
                   Permanently delete this event and all associated data. This action cannot be undone.
                 </p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={handleDeleteEvent}
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                     showDeleteConfirm
                       ? 'bg-red-700 text-white hover:bg-red-800'
                       : 'bg-white border border-red-300 text-red-700 hover:bg-red-50'
                   }`}
                 >
-                  {showDeleteConfirm ? 'Confirm Delete' : '🗑️ Delete Event'}
+                  {showDeleteConfirm ? 'Confirm delete' : 'Delete'}
                 </button>
                 {showDeleteConfirm && (
                   <button

@@ -234,7 +234,7 @@ export default function EventPermissionsPage() {
         canManagePermissions={canManage}
       >
         <div className="mb-6">
-          <p className="text-gray-600">
+          <p className="theoshift-page-intro text-gray-600">
             Manage who has access to this event and what they can do
           </p>
         </div>
@@ -294,10 +294,10 @@ export default function EventPermissionsPage() {
                   <option value="ADMIN">Admin - Full control + event settings</option>
                 </select>
               </div>
-              <div className="flex space-x-3">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-purple-600 px-4 py-2 text-white hover:bg-purple-700"
                   disabled={!selectedUserId}
                 >
                   Grant Permission
@@ -305,7 +305,7 @@ export default function EventPermissionsPage() {
                 <button
                   type="button"
                   onClick={() => setShowInviteForm(false)}
-                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300"
                 >
                   Cancel
                 </button>
@@ -315,14 +315,14 @@ export default function EventPermissionsPage() {
         )}
 
         <div className="bg-white shadow rounded-lg overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+          <div className="flex flex-col gap-3 border-b border-gray-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <h2 className="text-lg font-semibold text-gray-900">Current Permissions</h2>
             {!showInviteForm && (
               <button
                 onClick={() => setShowInviteForm(true)}
-                className="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 text-sm"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-purple-600 px-4 py-2 text-sm text-white hover:bg-purple-700"
               >
-                + Add User
+                Add User
               </button>
             )}
           </div>
@@ -334,15 +334,15 @@ export default function EventPermissionsPage() {
               </div>
             ) : (
               permissions.map((permission) => (
-                <div key={permission.id} className="px-6 py-4 flex items-center justify-between">
-                  <div className="flex-1">
-                    <div className="font-medium text-gray-900">
+                <div key={permission.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                  <div className="min-w-0 flex-1">
+                    <div className="font-medium text-gray-900 break-words">
                       {permission.users.firstName} {permission.users.lastName}
                     </div>
-                    <div className="text-sm text-gray-500">{permission.users.email}</div>
+                    <div className="text-sm text-gray-500 break-all">{permission.users.email}</div>
                   </div>
                   
-                  <div className="flex items-center space-x-3">
+                  <div className="flex flex-wrap items-center gap-2">
                     {editingUser === permission.userId ? (
                       <div className="flex items-center space-x-2">
                         <select
@@ -388,7 +388,7 @@ export default function EventPermissionsPage() {
                               setEditingUser(permission.userId)
                               setNewRole(permission.role)
                             }}
-                            className="px-3 py-1 text-sm text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-md transition-colors"
+                            className="inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-800"
                             title="Edit role"
                           >
                             Edit
@@ -396,7 +396,7 @@ export default function EventPermissionsPage() {
                         )}
                         <button
                           onClick={() => handleRemovePermission(permission.userId)}
-                          className="px-3 py-1 text-sm text-red-600 hover:text-red-800 hover:bg-red-50 rounded-md transition-colors"
+                          className="inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm text-red-600 transition-colors hover:bg-red-50 hover:text-red-800"
                           title="Remove access"
                         >
                           Remove

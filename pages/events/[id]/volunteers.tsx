@@ -1877,8 +1877,8 @@ Bob,Johnson,bob.johnson@example.com,,South Congregation,"Regular Pioneer",,true`
           </div>
         </div>
 
-        {/* Stats Cards - Quick Filters */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        {/* Stats Cards - Quick Filters. Phone already has the All/Active/Inactive pills. */}
+        <div className="mb-6 hidden gap-6 md:grid md:grid-cols-3">
           <button
             onClick={() => setFilters({ ...filters, isActive: 'all' })}
             className={`bg-white overflow-hidden shadow rounded-lg hover:shadow-lg transition-shadow text-left ${filters.isActive === 'all' ? 'ring-2 ring-blue-500' : ''}`}

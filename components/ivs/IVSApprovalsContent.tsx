@@ -531,12 +531,31 @@ export default function IVSApprovalsContent({ event, canEdit }: IVSApprovalsCont
     <>
       {/* Action Buttons */}
       <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:flex-wrap sm:items-center">
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+        <select
+          defaultValue=""
+          aria-label="IVS actions"
+          onChange={(e) => {
+            const action = e.target.value
+            e.target.value = ''
+            if (action === 'add') setShowAddModal(true)
+            if (action === 'import') setShowImportModal(true)
+            if (action === 'export') setShowExportModal(true)
+            if (action === 'clear') handleClearAll()
+          }}
+          className="w-full min-h-[44px] rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 sm:hidden"
+        >
+          <option value="">Actions…</option>
+          {canEdit ? <option value="add">Add</option> : null}
+          {canEdit ? <option value="import">Import</option> : null}
+          <option value="export">Export</option>
+          {canEdit && volunteers.length > 0 ? <option value="clear">Clear all</option> : null}
+        </select>
+        <div className="hidden flex-wrap gap-2 sm:flex">
           {canEdit && (
             <button
               type="button"
               onClick={() => setShowAddModal(true)}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 text-base font-medium"
+              className="min-h-[44px] px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 text-sm font-medium"
             >
               Add volunteer
             </button>
@@ -545,7 +564,7 @@ export default function IVSApprovalsContent({ event, canEdit }: IVSApprovalsCont
           <button
             type="button"
             onClick={() => setShowImportModal(true)}
-            className="w-full sm:w-auto min-h-[44px] px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-base font-medium"
+            className="min-h-[44px] px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm font-medium"
           >
             Import Volunteers
           </button>
@@ -553,7 +572,7 @@ export default function IVSApprovalsContent({ event, canEdit }: IVSApprovalsCont
           <button
             type="button"
             onClick={() => setShowExportModal(true)}
-            className="w-full sm:w-auto min-h-[44px] px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-base font-medium"
+            className="min-h-[44px] px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-sm font-medium"
           >
             Export List
           </button>
@@ -561,7 +580,7 @@ export default function IVSApprovalsContent({ event, canEdit }: IVSApprovalsCont
             <button
               type="button"
               onClick={handleClearAll}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 text-base font-medium"
+              className="min-h-[44px] px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 text-sm font-medium"
             >
               Clear All
             </button>

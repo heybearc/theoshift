@@ -445,21 +445,21 @@ export default function CountSessionDetailPage() {
         </div>
 
         {/* Export/Print Actions */}
-        <div className="mt-6 flex justify-end space-x-3">
+        <div className="mt-6 flex flex-wrap justify-end gap-2">
           <button
             onClick={() => window.print()}
-            className="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded transition-colors"
+            className="inline-flex min-h-[44px] items-center rounded bg-gray-600 px-4 py-2 font-bold text-white hover:bg-gray-700"
           >
-            🖨️ Print Report
+            Print
           </button>
           <button
             onClick={() => {
               const csv = generateCSV()
               downloadCSV(csv, `count-session-${countSession.sessionName}.csv`)
             }}
-            className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition-colors"
+            className="inline-flex min-h-[44px] items-center rounded bg-green-600 px-4 py-2 font-bold text-white hover:bg-green-700"
           >
-            📥 Export CSV
+            Export
           </button>
         </div>
       </div>

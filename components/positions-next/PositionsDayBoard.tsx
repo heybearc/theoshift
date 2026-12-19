@@ -1198,8 +1198,7 @@ export default function PositionsDayBoard({
             onClick={() => setShowAvailable(true)}
             className="mt-2 inline-flex min-h-[44px] items-center text-sm font-medium text-purple-800 underline touch-manipulation"
           >
-            {availableVolunteers.length} available volunteer
-            {availableVolunteers.length === 1 ? '' : 's'}
+            Available ({availableVolunteers.length})
           </button>
         )}
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-100">
@@ -1279,16 +1278,18 @@ export default function PositionsDayBoard({
             <button
               type="button"
               onClick={expandAllStations}
+              aria-label="Expand all"
               className="inline-flex min-h-[44px] items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 touch-manipulation"
             >
-              Expand all
+              Expand
             </button>
             <button
               type="button"
               onClick={collapseFilledStations}
+              aria-label="Collapse filled"
               className="inline-flex min-h-[44px] items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 touch-manipulation"
             >
-              Collapse filled
+              Collapse
             </button>
             {canManageContent && (
               <>
@@ -1297,14 +1298,14 @@ export default function PositionsDayBoard({
                   onClick={selectVisibleStations}
                   className="inline-flex min-h-[44px] items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 touch-manipulation"
                 >
-                  Select stations
+                  Stations
                 </button>
                 <button
                   type="button"
                   onClick={selectAllUndatedVisible}
                   className="inline-flex min-h-[44px] items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 touch-manipulation"
                 >
-                  Select shifts
+                  Shifts
                 </button>
                 <button
                   type="button"
@@ -1314,7 +1315,7 @@ export default function PositionsDayBoard({
                   }}
                   className="inline-flex min-h-[44px] items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 touch-manipulation"
                 >
-                  Clear selection
+                  Clear
                 </button>
               </>
             )}

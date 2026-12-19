@@ -69,7 +69,7 @@ export default function IVSModulePage({ event, canEdit }: IVSModulePageProps) {
                     : 'border-transparent text-gray-600 hover:text-gray-900'
                 }`}
               >
-                ⏰ Early Check-In
+                Early Check-In
               </button>
             </div>
           </div>

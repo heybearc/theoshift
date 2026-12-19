@@ -110,6 +110,7 @@ export default function MobileFeaturesHelp() {
           In the phone app, those same sections sit on the bar at the bottom of the event, and <strong>More</strong> holds the rest.
           Positions is the day board. The older list and grid layout is gone.
           Event <strong>Settings</strong> uses the same pattern for its own sub-sections.
+          On a phone, crowded pages keep one <strong>Actions</strong> control instead of a stack of long buttons. Lanyards shows each badge as a card, and the tracking sheet stays behind <strong>Tracking sheet</strong> until you open it.
         </p>
 
         <h3>Hamburger Menu</h3>

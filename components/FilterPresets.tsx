@@ -90,19 +90,18 @@ export default function FilterPresets({ currentFilters, onApplyPreset, eventId }
 
   return (
     <div className="mb-4">
-      <div className="flex items-center gap-2 mb-2">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
         <button
           onClick={() => setShowPresets(!showPresets)}
-          className="text-sm font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1"
+          className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-800 touch-manipulation"
         >
-          <span>⭐</span>
-          {showPresets ? 'Hide' : 'Show'} Filter Presets ({presets.length})
+          {showPresets ? 'Hide' : 'Show'} presets ({presets.length})
         </button>
         <button
           onClick={() => setShowSaveModal(true)}
-          className="text-sm text-gray-600 hover:text-gray-800"
+          className="inline-flex min-h-[44px] items-center text-sm text-gray-600 hover:text-gray-800 touch-manipulation"
         >
-          💾 Save Current Filters
+          Save filters
         </button>
       </div>
 

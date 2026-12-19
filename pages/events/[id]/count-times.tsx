@@ -357,7 +357,7 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Count Times</h1>
-                <p className="text-gray-600">Manage attendance counting sessions for this event</p>
+                <p className="theoshift-page-intro text-gray-600">Manage attendance counting sessions for this event</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Link
@@ -390,7 +390,7 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
                   onClick={() => setShowCreateModal(true)}
                   className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
                 >
-                  Create First Count Session
+                  Create session
                 </button>
               )}
             </div>
@@ -405,15 +405,15 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
             )}
             {liveSessions.map((session) => (
               <div key={session.id} className="bg-white shadow rounded-lg overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200">
-                  <div className="flex items-center justify-between mb-3">
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900">{session.sessionName}</h3>
+                <div className="px-4 py-4 border-b border-gray-200 sm:px-6">
+                  <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-semibold text-gray-900 break-words">{session.sessionName}</h3>
                       <p className="text-sm text-gray-600">
                         Count Time: <ClientDate isoString={session.countTime} />
                       </p>
                     </div>
-                    <div className="flex items-center space-x-2 flex-wrap gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className={`px-3 py-1 text-sm rounded-full ${
                         session.isActive 
                           ? 'bg-green-100 text-green-800'
@@ -432,32 +432,32 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
                             }`}
                             title={session.isActive ? 'Deactivate session' : 'Activate session'}
                           >
-                            {session.isActive ? '⏸️ Deactivate' : '▶️ Activate'}
+                            {session.isActive ? 'Pause' : 'Activate'}
                           </button>
                           <button
                             onClick={() => setEditingSession(session)}
                             className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm transition-colors"
                           >
-                            ✏️ Edit
+                            Edit
                           </button>
                           <Link
                             href={`/events/${eventId}/count-times/${session.id}/enter-count`}
                             className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm transition-colors"
                           >
-                            📝 Enter Counts
+                            Enter
                           </Link>
                           <button
                             onClick={() => openAssignmentManager(session.id)}
                             className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded text-sm transition-colors"
                           >
-                            👥 Assign Counters
+                            Assign
                           </button>
                           <button
                             onClick={() => deleteCountSession(session.id, session.sessionName)}
                             className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-colors"
                             title="Delete count session"
                           >
-                            🗑️ Delete
+                            Delete
                           </button>
                         </>
                       )}
@@ -465,7 +465,7 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
                         href={`/events/${eventId}/count-times/${session.id}`}
                         className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm transition-colors"
                       >
-                        View Details
+                        Details
                       </Link>
                     </div>
                   </div>
@@ -489,10 +489,10 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
                       </div>
                     )}
                     <div className="flex flex-wrap gap-2 items-center">
-                      <button onClick={applySuggestions} className="px-3 py-1 bg-blue-600 text-white rounded text-sm">Apply Suggestions</button>
-                      <button onClick={clearAssignments} className="px-3 py-1 bg-gray-500 text-white rounded text-sm">Clear Assignments</button>
-                      <button onClick={saveAssignments} disabled={savingAssignments} className="px-3 py-1 bg-green-600 text-white rounded text-sm disabled:opacity-60">
-                        {savingAssignments ? 'Saving...' : 'Save Assignments'}
+                      <button onClick={applySuggestions} className="min-h-[44px] px-3 py-2 bg-blue-600 text-white rounded text-sm">Suggest</button>
+                      <button onClick={clearAssignments} className="min-h-[44px] px-3 py-2 bg-gray-500 text-white rounded text-sm">Clear</button>
+                      <button onClick={saveAssignments} disabled={savingAssignments} className="min-h-[44px] px-3 py-2 bg-green-600 text-white rounded text-sm disabled:opacity-60">
+                        {savingAssignments ? 'Saving...' : 'Save'}
                       </button>
                       <button onClick={() => setAssignmentSessionId(null)} className="px-3 py-1 bg-white border border-gray-300 rounded text-sm">Close</button>
                     </div>
@@ -526,7 +526,7 @@ export default function CountTimesPage({ eventId, event, countSessions, canManag
                         }}
                         className="px-3 py-2 bg-indigo-600 text-white rounded text-sm"
                       >
-                        Assign volunteer to selected stations
+                        Assign
                         {selectedBulkPositions.size > 0 ? ` (${selectedBulkPositions.size})` : ''}
                       </button>
                     </div>

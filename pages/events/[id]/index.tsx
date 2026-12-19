@@ -181,7 +181,7 @@ function CountTimesSummary({ event }: { event: Event }) {
           href={`/events/${event.id}/count-times`}
           className="inline-flex items-center justify-center w-full sm:w-auto px-4 py-3 min-h-[44px] bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors touch-manipulation"
         >
-          📊 View Detailed Count Reports →
+          Count reports
         </Link>
       </div>
     </div>
@@ -206,6 +206,8 @@ export default function EventDetailsPage({ event, canEdit, canDelete, canManageC
     const typeLabels = {
       ASSEMBLY: 'Assembly',
       CONVENTION: 'Convention',
+      CIRCUIT_ASSEMBLY: 'Circuit Assembly',
+      REGIONAL_CONVENTION: 'Regional Convention',
       CIRCUIT_OVERSEER_VISIT: 'Circuit Overseer Visit',
       SPECIAL_EVENT: 'Special Event',
       MEETING: 'Meeting',
@@ -411,7 +413,7 @@ export default function EventDetailsPage({ event, canEdit, canDelete, canManageC
                   Event Command Center
                 </h3>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 gap-3 sm:gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-500">Event Type</label>
                   <p className="mt-1 text-sm font-semibold text-gray-900">{getEventTypeLabel(event.eventType)}</p>
@@ -708,7 +710,7 @@ export default function EventDetailsPage({ event, canEdit, canDelete, canManageC
                     href={`/events/${event.id}/edit`}
                     className="text-xs text-yellow-700 hover:text-yellow-800 font-medium"
                   >
-                    ⚙️ Manage Oversight →
+                    Manage oversight
                   </Link>
                 </div>
               )}

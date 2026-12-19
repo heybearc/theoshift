@@ -731,7 +731,7 @@ export default function EventStaffChatPage({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 flex-1">
               <h1 className="text-2xl font-bold text-gray-900">Staff Chat</h1>
-              <p className="text-gray-600">Moderate and coordinate event communication channels.</p>
+              <p className="theoshift-page-intro text-gray-600">Moderate and coordinate event communication channels.</p>
             </div>
             <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
               {canNotifyChatLaunch && (
@@ -742,7 +742,7 @@ export default function EventStaffChatPage({
                     disabled={notifySending}
                     className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-indigo-200 bg-indigo-50 px-3 py-2 text-center text-sm text-indigo-800 hover:bg-indigo-100 disabled:opacity-60"
                   >
-                    {notifySending ? 'Queued…' : 'Notify launch'}
+                    {notifySending ? 'Queued…' : 'Notify'}
                   </button>
                   {notifySending && (
                     <button
@@ -774,7 +774,7 @@ export default function EventStaffChatPage({
                 disabled={pushNotificationsToggleSaving}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-center text-sm hover:bg-gray-50 disabled:opacity-60"
               >
-                {pushNotificationsEnabledForEvent ? 'Event alerts off' : 'Event alerts on'}
+                {pushNotificationsEnabledForEvent ? 'Alerts off' : 'Alerts on'}
               </button>
 
               {pushNotificationsEnabledForEvent && pushStatus !== 'unsupported' && (
@@ -782,7 +782,7 @@ export default function EventStaffChatPage({
                   onClick={() => (pushStatus === 'enabled' ? disablePush() : enablePush())}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-center text-sm hover:bg-gray-50"
                 >
-                  {pushStatus === 'enabled' ? 'My alerts off' : 'My alerts on'}
+                  {pushStatus === 'enabled' ? 'Mine off' : 'Mine on'}
                 </button>
               )}
             </div>
@@ -962,7 +962,7 @@ export default function EventStaffChatPage({
                 <button
                   type="button"
                   onClick={() => setNewChatMenuOpen((o) => !o)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
                 >
                   <span className="text-lg leading-none">+</span>
                   New message
@@ -1030,10 +1030,9 @@ export default function EventStaffChatPage({
                       : 'border-gray-300 bg-white hover:bg-gray-50 text-gray-700'
                   }`}
                 >
-                  <span className="font-medium">Browse position channels</span>
+                  <span className="font-medium">Position channels</span>
                   <span className="block text-xs text-gray-500 mt-0.5">
-                    {positionSidebarChannels.length} channel{positionSidebarChannels.length === 1 ? '' : 's'} · search
-                    and open
+                    {positionSidebarChannels.length} · search and open
                   </span>
                 </button>
                 {selectedChannel?.type === 'POSITION' && (

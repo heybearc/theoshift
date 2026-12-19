@@ -143,6 +143,7 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
   const [showBulkForm, setShowBulkForm] = useState(false)
   const [editingLanyard, setEditingLanyard] = useState<Lanyard | null>(null)
   const [badgeLookup, setBadgeLookup] = useState('')
+  const [showTrackingSheet, setShowTrackingSheet] = useState(false)
   
   // PDF Export Header Fields
   const [exportInfo, setExportInfo] = useState({
@@ -497,7 +498,14 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
       >
         {/* Export Information Form - Visible on screen and in print */}
       <div className="max-w-7xl mx-auto mb-6">
-        <div className="bg-white shadow rounded-lg p-6 print:shadow-none print:border-0 print:p-8">
+        <button
+          type="button"
+          onClick={() => setShowTrackingSheet((open) => !open)}
+          className="mb-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 lg:hidden print:hidden"
+        >
+          {showTrackingSheet ? 'Hide tracking sheet' : 'Tracking sheet'}
+        </button>
+        <div className={`${showTrackingSheet ? 'block' : 'hidden'} bg-white shadow rounded-lg p-4 sm:p-6 lg:block print:block print:shadow-none print:border-0 print:p-8`}>
           <h2 className="text-xl font-bold text-center mb-8 print:text-3xl print:underline print:mb-12">Attendant Lanyard Tracking</h2>
           
           {/* Print layout matches image exactly */}
@@ -592,7 +600,7 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Event Lanyards</h1>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="theoshift-page-intro mt-1 text-sm text-gray-600">
                 Manage lanyards for {event?.name}
               </p>
             </div>
@@ -910,7 +918,68 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
               </div>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="divide-y divide-gray-200 md:hidden">
+              {lanyards.map((lanyard) => (
+                <div key={lanyard.id} className="space-y-3 p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="font-medium text-gray-900">{lanyard.badgeNumber}</div>
+                      <div className="mt-1 text-sm text-gray-600">
+                        {lanyard.isCheckedOut ? (lanyard.checkedOutTo || 'Checked out') : 'Available'}
+                      </div>
+                      {lanyard.notes ? <div className="text-xs text-gray-500">{lanyard.notes}</div> : null}
+                    </div>
+                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusBadge(lanyard.status)}`}>
+                      {lanyard.status}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBadgeLookup(lanyard.badgeNumber)
+                        document.getElementById('badge-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }}
+                      className="inline-flex min-h-[44px] items-center rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-700"
+                    >
+                      History
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleEditLanyard(lanyard)}
+                      className="inline-flex min-h-[44px] items-center rounded-md border border-gray-300 px-3 py-2 text-sm text-blue-700"
+                    >
+                      Edit
+                    </button>
+                    {!lanyard.isCheckedOut ? (
+                      <button
+                        type="button"
+                        onClick={() => handleCheckOut(lanyard.id)}
+                        className="inline-flex min-h-[44px] items-center rounded-md bg-green-600 px-3 py-2 text-sm text-white"
+                      >
+                        Out
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleCheckIn(lanyard.id)}
+                        className="inline-flex min-h-[44px] items-center rounded-md bg-orange-600 px-3 py-2 text-sm text-white"
+                      >
+                        In
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteLanyard(lanyard.id)}
+                      className="inline-flex min-h-[44px] items-center rounded-md border border-red-200 px-3 py-2 text-sm text-red-700"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
