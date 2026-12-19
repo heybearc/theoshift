@@ -918,6 +918,7 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
               </div>
             </div>
           ) : (
+            <>
             <div className="divide-y divide-gray-200 md:hidden">
               {lanyards.map((lanyard) => (
                 <div key={lanyard.id} className="space-y-3 p-4">
@@ -1086,6 +1087,7 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
       </div>
