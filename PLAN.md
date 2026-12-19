@@ -1,8 +1,8 @@
 # TheoShift Plan
 
-**Last updated:** 2026-12-18  
+**Last updated:** 2026-12-19  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE GREEN** `10.92.3.22` is **v4.48.0**. **STANDBY BLUE** `10.92.3.24` has `1b55cc94` (phone QR copy, calendar-day event dates, and the event-load gate). Switch #126 (2026-12-15).
+**Status:** **LIVE BLUE** `10.92.3.24` is **v4.49.0**. **STANDBY GREEN** `10.92.3.22` is **v4.49.0**. Switch #127 (2026-12-18).
 
 ---
 
@@ -23,15 +23,16 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — STANDBY has the event-first bar, the phone-owned event QR, calendar-day dates, and the event-load gate (`1b55cc94`). LIVE is still v4.48.0. iOS build 18 and Android version code 12 do not include this. Do not upload those numbers again.
+- **Volunteer phone app** — v4.49.0 is live with the event-first bar, the phone-owned event QR, calendar-day dates, and the event-load gate. Install iOS build 19 or Android version code 14. Do not upload those numbers again.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
 - **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
 - **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
 
 ### Recently Completed (2026-12-18)
-- ✅ **Phone QR, dates, and event load** — QR is a phone-owned copy. Dates use the calendar day. The event screen waits for the list. On STANDBY (`1b55cc94`). D-TS-066.
-- ✅ **Phone event flow** — Events and Help at home. Inside an event: Overview, Positions, Volunteers, More. On STANDBY (`ed3cc03c`).
-- ✅ **Classic Positions retired** — Day board only. Phone toolbars use short labels or Actions. On STANDBY (`0176d6aa`).
+- ✅ **v4.49.0** — Cloudigan Mail, day board Positions, phone event QR and calendar-day dates. Shipped + synced (`24e8b902`, switch #127). iOS build 19 and Android version code 14 uploaded.
+- ✅ **Phone QR, dates, and event load** — QR is a phone-owned copy. Dates use the calendar day. The event screen waits for the list. D-TS-066.
+- ✅ **Phone event flow** — Events and Help at home. Inside an event: Overview, Positions, Volunteers, More. D-TS-064.
+- ✅ **Classic Positions retired** — Day board only. Phone toolbars use short labels or Actions. D-TS-065.
 
 ### Recently Completed (2026-12-15)
 - ✅ **v4.48.0** — Emoji, GIFs, and one event menu. QR print stays on the current page. Shipped + synced (`018d8a7f`, switch #126). iOS build 18 and Android version code 12 uploaded.

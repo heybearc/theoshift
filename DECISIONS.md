@@ -720,17 +720,22 @@ This document tracks significant technical decisions made during development.
 ### D-TS-064: Oversight picks an event, then uses that event’s sections
 **Date:** 2026-12-18  
 **Decision:** Oversight on the phone starts on the event list, with Help beside it. Volunteers and Positions stay off the home bar until an event is open. Opening an event follows the website: Overview first, then Overview, Positions, and Volunteers on the in-event bar, with More for the other sections and tools. Events returns to the list.  
-**Consequences:** This replaces the home tabs from D-TS-060. The installed store builds keep the old bar until a later upload.
+**Consequences:** This replaces the home tabs from D-TS-060. Shipped in v4.49.0. iOS build 19 and Android version code 14 include this bar.
 
 ### D-TS-065: Positions is the day board only
 **Date:** 2026-12-18  
 **Decision:** The classic Positions list and grid are retired. `/events/[id]/positions` and `/positions-old` open the day board. On a phone, event toolbars use short labels or one Actions control, and the app hides the website’s “back to event” links.  
-**Consequences:** Help text no longer mentions Use classic layout.
+**Consequences:** Help text no longer mentions Use classic layout. Shipped in v4.49.0.
 
 ### D-TS-066: The phone shows its own copy of the event QR
 **Date:** 2026-12-18  
 **Decision:** The website QR sheet stays inside the event chrome, which the phone menu hides. The phone copies that sheet into its own layer and removes the copy on Close. Do not move the React node. Event list dates use the calendar day, not the local timezone. The event screen waits until the event list has loaded.  
-**Consequences:** On STANDBY (`1b55cc94`). The installed store builds do not include this until a later upload.
+**Consequences:** Shipped in v4.49.0 (`24e8b902`, switch #127). iOS build 19 and Android version code 14 include this.
+
+### D-TS-067: TheoShift mail goes through Cloudigan Mail
+**Date:** 2026-12-18  
+**Decision:** Invitations, sign-in links, and assignment notices send through Cloudigan Mail. Administrators see mailbox status and can send a test message. Gmail app passwords are not used. The shared mailbox is set on the server.  
+**Consequences:** Shipped in v4.49.0. LIVE is BLUE after switch #127.
 
 ---
 
