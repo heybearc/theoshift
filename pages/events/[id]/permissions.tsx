@@ -381,7 +381,7 @@ export default function EventPermissionsPage() {
                       </>
                     )}
                     {canManage && (
-                      <div className="flex space-x-2">
+                      <div className="flex flex-wrap gap-2">
                         {editingUser !== permission.userId && (
                           <button
                             onClick={() => {

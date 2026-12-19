@@ -919,7 +919,7 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
             </div>
           ) : (
             <>
-            <div className="divide-y divide-gray-200 md:hidden">
+            <div className="divide-y divide-gray-200 lg:hidden">
               {lanyards.map((lanyard) => (
                 <div key={lanyard.id} className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-3">
@@ -980,7 +980,7 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
                 </div>
               ))}
             </div>
-            <div className="hidden overflow-x-auto md:block">
+            <div className="hidden overflow-x-auto lg:block">
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
@@ -1042,7 +1042,7 @@ export default function EventLanyardsPage({ eventId, event, lanyards, attendants
                         {lanyard.notes || '-'}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <div className="flex space-x-2">
+                        <div className="flex flex-wrap gap-2">
                           <button
                             type="button"
                             onClick={() => {
