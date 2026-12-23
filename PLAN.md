@@ -1,8 +1,8 @@
 # TheoShift Plan
 
-**Last updated:** 2026-12-19  
+**Last updated:** 2026-12-23  
 **Current phase:** Feature Development + Platform Infrastructure  
-**Status:** **LIVE BLUE** `10.92.3.24` is **v4.49.0**. **STANDBY GREEN** `10.92.3.22` is **v4.49.0**. Switch #127 (2026-12-18).
+**Status:** **LIVE GREEN** `10.92.3.22` is **v4.49.0** at `9fae4508`. **STANDBY BLUE** `10.92.3.24` is **v4.49.0** at `7f3020f2`. Verify color with HAProxy and `get_deployment_status`.
 
 ---
 
@@ -23,10 +23,14 @@ This follows the usual small-team pattern: **one system of record in the app**, 
 ## Current Phase
 
 ### Active Work
-- **Volunteer phone app** — v4.49.0 is live with the event-first bar, the phone-owned event QR, calendar-day dates, and the event-load gate. Install iOS build 19 or Android version code 14. Do not upload those numbers again.
+- **Volunteer phone app** — v4.49.0 is live with the event-first bar, the phone-owned event QR, calendar-day dates, and the event-load gate. Compact event pages are on LIVE GREEN. Install iOS build 19 or Android version code 14. Do not upload those numbers again.
 - **Event clone** — The clone window asks for the new dates and moves shifts with the start date. A failed clone stays open.
-- **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-11-30.
-- **Mobile readiness across TheoShift** — Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
+- **FB-036 (age and photo) still blocked.** Count locking and the phone count screen shipped in v4.42.0. No new feedback rows on 2026-12-23.
+- **Mobile readiness across TheoShift** — Event menu pages compacted for phone and tablet (D-TS-068). Users, Locations, and Feedback phone layouts shipped in v4.33.10. Positions and Volunteers shipped in v4.33.9. Early Check-In volunteer path done through **v4.29.7**.
+
+### Recently Completed (2026-12-23)
+- ✅ **Compact event pages** — Short labels or Actions on a phone; lanyard cards below `lg`. LIVE GREEN (`9fae4508`). D-TS-068.
+- ✅ **Short release gate** — Wider gate and archived generated specs on STANDBY BLUE (`7f3020f2`). Not switched.
 
 ### Recently Completed (2026-12-18)
 - ✅ **v4.49.0** — Cloudigan Mail, day board Positions, phone event QR and calendar-day dates. Shipped + synced (`24e8b902`, switch #127). iOS build 19 and Android version code 14 uploaded.
@@ -337,7 +341,7 @@ Feedback **FB-036** closed as deferred; all scope lives in this section until an
 
 ### Current
 - **QR print in the phone web view** — `window.open` is blocked because the web view does not allow extra windows. The hamburger can still open the QR on screen.
-- **qa-01 standby URL** — `detect-standby.sh` cannot read HAProxy and uses `.env.test`. After switch #121, STANDBY is BLUE. `STANDBY_URL` must be `https://blue.theoshift.com` once that node is healthy, or the next gate hits LIVE.
+- **qa-01 standby URL** — `detect-standby.sh` cannot read HAProxy and uses `.env.test`. STANDBY is BLUE. `STANDBY_URL` must be `https://blue.theoshift.com` once that node is healthy, or the next gate hits LIVE.
 - **Volunteer Login via Node IP** — Cannot test volunteer login on STANDBY via node IP (http://10.92.3.24:3001)
   - Root cause: NEXTAUTH_URL=https://theoshift.com forces Secure cookies (HTTPS only)
   - Browser rejects secure cookies over HTTP connection to node IP
@@ -457,7 +461,7 @@ Feedback **FB-036** closed as deferred; all scope lives in this section until an
 
 - **Test Suite:** 131 passed, 25 skipped (intentional), 0 failed
 - **Deployment:** Blue-green via MCP tools (`deploy_to_standby`, `/release`, `/sync`).
-- **Environments:** Do not trust static LIVE/STANDBY labels in git — verify with **`get_deployment_status`** (app: `theoshift`) or HAProxy (D-008). Example snapshot from TASK-STATE: LIVE BLUE `10.92.3.24`, STANDBY GREEN `10.92.3.22` (may differ after a release).
+- **Environments:** Do not trust static LIVE/STANDBY labels in git — verify with **`get_deployment_status`** (app: `theoshift`) or HAProxy (D-008). Example snapshot from TASK-STATE: LIVE GREEN `10.92.3.22`, STANDBY BLUE `10.92.3.24` (may differ after a release).
 - **Database:** PostgreSQL on CT131 (10.92.3.21)
 - **Monitoring:** Prometheus + Grafana
 - **Backups:** Automated daily backups

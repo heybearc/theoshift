@@ -1,30 +1,28 @@
 ---
-date: 2026-12-19
+date: 2026-12-23
 purpose: Scratchpad for today's discoveries (promote on /checkpoint)
 ---
 
 ## Today
 
 ### Focus
-- v4.49.0 is live and synced. Install iOS build 19 or Android version code 14 for the phone event flow, QR copy, and date fix.
+- Compact event pages are on LIVE GREEN. Install iOS build 19 or Android version code 14 and check each event menu page on a phone and tablet.
 
 ### Discoveries / Notes
-- LIVE is BLUE `10.92.3.24` at v4.49.0. STANDBY is GREEN `10.92.3.22` at v4.49.0. Switch #127.
-- Mail goes through Cloudigan Mail. D-TS-067.
-- qa-01 full suite ran because magic-link send changed: 190 passed, 30 skipped. Generated tests 9/9.
-- iOS build 19 and Android version code 14 are uploaded. Do not upload them again.
-- Agent Android uploads need Homebrew OpenJDK 17 as `JAVA_HOME` and `ANDROID_HOME=~/Library/Android/sdk`. A failed Gradle run can leave the version code already incremented.
-- qa-01 release gate needs the baseline as a commit SHA. Tag `v4.48.0` was missing until `git fetch --tags`.
-- After switch #127, qa-01 STANDBY is https://green.theoshift.com.
-- New feedback rows: 0. Urgent feedback rows: 3.
+- LIVE is GREEN `10.92.3.22` at `9fae4508`, v4.49.0. STANDBY is BLUE `10.92.3.24` at `7f3020f2`. HAProxy `use_backend theoshift_green if is_theoshift`.
+- MCP lastSwitch still lists 2026-12-18 switch #127. Trust HAProxy and `get_deployment_status` for color.
+- Compact event pages: short labels or Actions on a phone; lanyard cards below `lg`. D-TS-068.
+- STANDBY BLUE has the wider short release gate (`7f3020f2`). Local `main` is `b3ada256` (submodule sync).
+- qa-01 STANDBY URL should be https://blue.theoshift.com while BLUE is standby.
+- New feedback rows: 0. Urgent feedback rows: 0.
 
 ### Decisions to Promote
-- D-TS-067 recorded. TheoShift mail goes through Cloudigan Mail.
+- D-TS-068 recorded. Event pages stay compact on a phone and tablet.
 
 ### Blockers / Risks
 - FB-036 still blocked on age format, visibility, and photo storage.
 
 ### Links / Commands
 - LIVE: https://theoshift.com
-- STANDBY: https://green.theoshift.com
-- Release: https://github.com/heybearc/theoshift/releases/tag/v4.49.0
+- STANDBY: https://blue.theoshift.com
+- Color check: `get_deployment_status` app `theoshift`

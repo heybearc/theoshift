@@ -737,6 +737,11 @@ This document tracks significant technical decisions made during development.
 **Decision:** Invitations, sign-in links, and assignment notices send through Cloudigan Mail. Administrators see mailbox status and can send a test message. Gmail app passwords are not used. The shared mailbox is set on the server.  
 **Consequences:** Shipped in v4.49.0. LIVE is BLUE after switch #127.
 
+### D-TS-068: Event pages stay compact on a phone and tablet
+**Date:** 2026-12-23  
+**Decision:** Every event menu page uses short labels or one Actions control below the `sm` breakpoint. Lanyards use cards below `lg`. Tablet tables keep action buttons readable. Desktop labels used by tests stay in the markup.  
+**Consequences:** LIVE GREEN is `9fae4508`. Phone and tablet Playwright passed on STANDBY before the later color change. Extends the phone toolbar rule in D-TS-065.
+
 ---
 
 ## Shared Decisions
