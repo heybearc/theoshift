@@ -6,7 +6,7 @@
 # Usage:
 #   RELEASE_BASE_URL=https://green.theoshift.com bash scripts/release-test.sh gate
 #   BASE_REV=<sha> bash scripts/release-test.sh detect
-# Areas: gate positions volunteers auth full
+# Areas: gate positions volunteers chat events admin auth full
 
 set -euo pipefail
 
@@ -39,12 +39,25 @@ tests/generated-release-skip-changeme-availability.spec.ts
 tests/generated-release-shift-click-checkbox.spec.ts
 EOF
       ;;
+    chat)
+      echo tests/generated-release-chat-event-name.spec.ts
+      ;;
+    events)
+      cat <<'EOF'
+tests/generated-release-event-clone.spec.ts
+tests/generated-release-clone-date-guard.spec.ts
+tests/event-management.spec.ts
+EOF
+      ;;
+    admin)
+      echo tests/user-management.spec.ts
+      ;;
     auth)
       echo tests/generated-release-overseer-login-case.spec.ts
       ;;
     *)
       echo "Unknown area: $1" >&2
-      echo "Areas: gate positions volunteers auth full" >&2
+      echo "Areas: gate positions volunteers chat events admin auth full" >&2
       exit 2
       ;;
   esac
@@ -68,6 +81,15 @@ detect_areas() {
   if printf '%s\n' "$files" | grep -Eq 'pages/events/\[id\]/volunteers|pages/api/events/\[id\]/availability|src/lib/placeholderEmail|pages/api/volunteer/'; then
     areas+=(volunteers)
   fi
+  if printf '%s\n' "$files" | grep -Eq 'chat|pages/volunteer/chat|generated-release-chat'; then
+    areas+=(chat)
+  fi
+  if printf '%s\n' "$files" | grep -Eq 'pages/events/|pages/api/events/|event-management'; then
+    areas+=(events)
+  fi
+  if printf '%s\n' "$files" | grep -Eq 'pages/admin/|pages/api/admin/'; then
+    areas+=(admin)
+  fi
   if [ "${#areas[@]}" -eq 0 ]; then
     echo gate
   else
@@ -81,7 +103,7 @@ if [ "${1:-}" = "detect" ]; then
 fi
 
 if [ "$#" -eq 0 ]; then
-  echo "Usage: scripts/release-test.sh <gate|positions|volunteers|auth|full|detect>" >&2
+  echo "Usage: scripts/release-test.sh <gate|positions|volunteers|chat|events|admin|auth|full|detect>" >&2
   exit 2
 fi
 

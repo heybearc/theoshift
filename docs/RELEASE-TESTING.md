@@ -11,6 +11,9 @@ A fixed gate, plus the area the change touched, plus the generated test for that
 | `gate` | Pin a chat message, and assign or clear a keyman on Volunteers |
 | `positions` | Day board, shift select, shift bulk edit, event overseer and keyman lists, and assignment conflicts |
 | `volunteers` | Volunteer list filters, shift-click selection, CSV import, and skipping changeme addresses on availability email |
+| `chat` | Event chat name on a generated check |
+| `events` | Event clone, clone date guard, and event management |
+| `admin` | User management |
 | `auth` | Overseer login when the email capitalization differs |
 | `full` | The complete Playwright suite |
 

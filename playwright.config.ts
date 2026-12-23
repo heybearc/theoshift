@@ -5,7 +5,7 @@ dotenv.config({ path: '.env.test' });
 
 export default defineConfig({
   testDir: './tests',
-  testIgnore: '**/archived-diagnostic-tests/**',
+  testIgnore: ['**/archived-diagnostic-tests/**', '**/archive/**'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
