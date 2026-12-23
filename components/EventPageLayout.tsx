@@ -6,8 +6,9 @@ import { useModuleConfig } from '../contexts/TemplateContext'
 import { VolunteerText } from './DynamicText'
 import dynamic from 'next/dynamic'
 import { useSession } from 'next-auth/react'
-import { getViewAsVolunteerId, setViewAsVolunteerId } from '@/lib/viewAsClient'
+import { canSimulateVolunteerRole, getViewAsVolunteerId, setViewAsVolunteerId } from '@/lib/viewAsClient'
 import { eventPositionsHref } from '../lib/eventPositionsHref'
+import { appPrompt } from '../lib/ui/prompt'
 
 const EventQRCode = dynamic(() => import('./EventQRCode'), { ssr: false })
 
@@ -36,6 +37,7 @@ interface EventPageLayoutProps {
   canManagePermissions?: boolean
   onStatusChange?: (status: string) => void
   onExport?: () => void
+  onDelete?: () => void
 }
 
 export default function EventPageLayout({
@@ -46,7 +48,8 @@ export default function EventPageLayout({
   canDelete = false,
   canManagePermissions = false,
   onStatusChange,
-  onExport
+  onExport,
+  onDelete
 }: EventPageLayoutProps) {
   const moduleConfig = useModuleConfig()
   const router = useRouter()
@@ -57,7 +60,10 @@ export default function EventPageLayout({
   const { data: session } = useSession()
   const [viewAsVolunteerId, setViewAsVolunteerIdState] = useState<string | null>(null)
   const [viewAsSelection, setViewAsSelection] = useState('')
+  const [viewAsError, setViewAsError] = useState('')
+  const [viewAsStarting, setViewAsStarting] = useState(false)
   const [eventVolunteers, setEventVolunteers] = useState<Array<{ id: string; name: string }>>([])
+  const canViewAs = canSimulateVolunteerRole(session?.user?.role)
 
   const isCountTimesEnabled = moduleConfig?.countTimes === true
   const isLanyardsEnabled = moduleConfig?.lanyards === true
@@ -93,17 +99,19 @@ export default function EventPageLayout({
   }, [])
 
   useEffect(() => {
-    const canViewAs = ['ADMIN', 'OVERSEER', 'ASSISTANT_OVERSEER'].includes(session?.user?.role || '')
     if (!canViewAs) return
     fetch(`/api/events/${event.id}/volunteers`)
       .then((response) => response.json())
       .then((data) => {
         if (data.success) {
-          setEventVolunteers((data.volunteers || []).map((v: any) => ({ id: v.id, name: v.name })))
+          setEventVolunteers((data.volunteers || []).map((v: { id: string; name?: string; firstName?: string; lastName?: string }) => ({
+            id: v.id,
+            name: v.name || `${v.firstName || ''} ${v.lastName || ''}`.trim() || 'Volunteer',
+          })))
         }
       })
       .catch(() => undefined)
-  }, [event.id, session?.user?.role])
+  }, [canViewAs, event.id])
 
   const eventTabs: Array<{ id: EventPageLayoutProps['currentPage']; label: ReactNode; menuLabel: string; href: string }> = [
     { id: 'overview', label: 'Overview', menuLabel: 'Overview', href: `/events/${event.id}` },
@@ -139,11 +147,11 @@ export default function EventPageLayout({
   useEffect(() => {
     const bridge = (window as Window & { ReactNativeWebView?: { postMessage: (body: string) => void } }).ReactNativeWebView
     if (!bridge) return
-    const canViewAs = ['ADMIN', 'OVERSEER', 'ASSISTANT_OVERSEER'].includes(session?.user?.role || '')
     const actions = [
       ...(canEdit ? [{ id: 'settings', label: 'Settings', href: `/events/${event.id}/edit` }] : []),
       { id: 'qr', label: 'Event QR code', action: 'qr' },
       ...(canViewAs ? [{ id: 'view-as', label: 'View as a volunteer', action: 'view-as' }] : []),
+      ...(canDelete ? [{ id: 'delete', label: 'Delete event', action: 'delete' }] : []),
     ]
     bridge.postMessage(
       JSON.stringify({
@@ -158,7 +166,8 @@ export default function EventPageLayout({
     currentPage,
     canEdit,
     canManagePermissions,
-    session?.user?.role,
+    canViewAs,
+    canDelete,
     isPositionsEnabled,
     isCountTimesEnabled,
     isLanyardsEnabled,
@@ -177,6 +186,70 @@ export default function EventPageLayout({
       }}
     >
       <div className="space-y-6">
+        {canViewAs && (
+          <div className="theoshift-view-as flex flex-col gap-2 w-full min-w-0">
+            <label className="text-sm font-medium text-gray-700" htmlFor="theoshift-view-as-select">
+              View as volunteer
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <select
+              id="theoshift-view-as-select"
+              value={viewAsSelection}
+              onChange={(e) => {
+                setViewAsSelection(e.target.value)
+                setViewAsError('')
+              }}
+              className="w-full sm:flex-1 min-w-0 px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white"
+            >
+              <option value="">Choose a volunteer...</option>
+              {eventVolunteers.map((volunteer) => (
+                <option key={volunteer.id} value={volunteer.id}>
+                  {volunteer.name}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              disabled={!viewAsSelection || viewAsStarting}
+              onClick={async () => {
+                if (!viewAsSelection) {
+                  setViewAsError('Choose a volunteer first.')
+                  return
+                }
+                setViewAsStarting(true)
+                setViewAsError('')
+                try {
+                  const response = await fetch('/api/admin/view-as', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ volunteerId: viewAsSelection, eventId: event.id })
+                  })
+                  const data = await response.json().catch(() => null)
+                  if (response.ok && data?.success) {
+                    setViewAsVolunteerId(viewAsSelection)
+                    setViewAsVolunteerIdState(viewAsSelection)
+                    router.push(`/volunteer/dashboard?eventId=${event.id}&viewAsVolunteerId=${viewAsSelection}`)
+                    return
+                  }
+                  setViewAsError(data?.error || 'Could not start view-as.')
+                } catch {
+                  setViewAsError('Could not start view-as.')
+                } finally {
+                  setViewAsStarting(false)
+                }
+              }}
+              className="w-full sm:w-auto shrink-0 px-3 py-2 min-h-[44px] bg-amber-600 hover:bg-amber-700 disabled:bg-amber-300 text-white rounded-lg text-sm font-semibold touch-manipulation"
+            >
+              {viewAsStarting ? 'Starting…' : 'Start View-As'}
+            </button>
+            </div>
+            {eventVolunteers.length === 0 ? (
+              <p className="text-sm text-gray-600">No volunteers are linked to this event yet.</p>
+            ) : null}
+            {viewAsError ? <p className="text-sm text-red-700">{viewAsError}</p> : null}
+          </div>
+        )}
+
         {viewAsVolunteerId && (
           <div className="bg-amber-100 border border-amber-300 rounded-lg p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-amber-900 font-medium min-w-0">
@@ -250,43 +323,6 @@ export default function EventPageLayout({
             </Link>
           )}
           </div>
-
-          {['ADMIN', 'OVERSEER', 'ASSISTANT_OVERSEER'].includes(session?.user?.role || '') && (
-            <div className="theoshift-view-as flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto lg:max-w-xl min-w-0">
-              <select
-                value={viewAsSelection}
-                onChange={(e) => setViewAsSelection(e.target.value)}
-                className="w-full sm:w-auto min-w-0 flex-1 sm:flex-initial px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm"
-              >
-                <option value="">View as volunteer...</option>
-                {eventVolunteers.map((volunteer) => (
-                  <option key={volunteer.id} value={volunteer.id}>
-                    {volunteer.name}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                onClick={async () => {
-                  if (!viewAsSelection) return
-                  const response = await fetch('/api/admin/view-as', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ volunteerId: viewAsSelection, eventId: event.id })
-                  })
-                  const data = await response.json()
-                  if (response.ok && data.success) {
-                    setViewAsVolunteerId(viewAsSelection)
-                    setViewAsVolunteerIdState(viewAsSelection)
-                    router.push(`/volunteer/dashboard?eventId=${event.id}&viewAsVolunteerId=${viewAsSelection}`)
-                  }
-                }}
-                className="w-full sm:w-auto shrink-0 px-3 py-2 min-h-[44px] bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-sm touch-manipulation"
-              >
-                Start View-As
-              </button>
-            </div>
-          )}
 
           {/* More Actions Dropdown - Only show if there are actions available */}
           {(onExport || (event.status === 'COMPLETED' && onStatusChange)) && (
@@ -461,6 +497,45 @@ export default function EventPageLayout({
 
         {/* Page Content */}
         {children}
+
+        {canDelete ? (
+          <div className="pt-2">
+            <button
+              type="button"
+              data-app-action="delete"
+              onClick={async () => {
+                if (onDelete) {
+                  onDelete()
+                  return
+                }
+                const userInput = await appPrompt({
+                  title: 'Delete event permanently?',
+                  message: `This will permanently delete "${event.name}" and all related data. This action cannot be undone.`,
+                  requiredValue: 'DELETE',
+                  inputLabel: 'Type DELETE to confirm',
+                  confirmLabel: 'Delete event',
+                  tone: 'danger',
+                })
+                if (userInput !== 'DELETE') return
+                const response = await fetch(`/api/events/${event.id}`, {
+                  method: 'DELETE',
+                  credentials: 'include',
+                })
+                const data = await response.json().catch(() => null)
+                if (response.ok && data?.success) {
+                  const bridge = (window as Window & { ReactNativeWebView?: { postMessage: (body: string) => void } }).ReactNativeWebView
+                  bridge?.postMessage(JSON.stringify({ type: 'event-deleted' }))
+                  router.push('/events')
+                  return
+                }
+                window.alert(data?.error || 'Failed to delete event')
+              }}
+              className="w-full min-h-[48px] px-4 py-3 rounded-lg border border-red-300 bg-red-50 text-red-700 text-base font-semibold touch-manipulation"
+            >
+              Delete event
+            </button>
+          </div>
+        ) : null}
       </div>
     </EventLayout>
   )

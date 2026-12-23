@@ -284,6 +284,8 @@ export default function EventDetailsPage({ event, canEdit, canDelete, canManageC
 
       if (response.ok && data.success) {
         notifyAlert('Event deleted successfully')
+        const bridge = (window as Window & { ReactNativeWebView?: { postMessage: (body: string) => void } }).ReactNativeWebView
+        bridge?.postMessage(JSON.stringify({ type: 'event-deleted' }))
         router.push('/events')
       } else {
         notifyAlert(data.error || 'Failed to delete event')
@@ -396,6 +398,7 @@ export default function EventDetailsPage({ event, canEdit, canDelete, canManageC
         canDelete={canDelete}
         canManagePermissions={canManagePermissions}
         onStatusChange={handleStatusChange}
+        onDelete={handleDeleteEvent}
       >
 
 

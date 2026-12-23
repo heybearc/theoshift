@@ -186,11 +186,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         })
       }
 
+      // count_sessions currently restrict event deletes, so remove those rows first.
+      // Session children cascade from count_sessions.
+      await prisma.count_sessions.deleteMany({
+        where: { eventId: id }
+      })
+
       // Delete the event
       // Database has ON DELETE CASCADE configured for:
       // - positions (and their position_assignments, position_counts, position_oversight_assignments)
       // - event_volunteers
-      // - count_sessions (and their position_counts)
       // - event_permissions
       // - announcements
       // - and other related records

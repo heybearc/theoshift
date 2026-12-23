@@ -162,7 +162,17 @@ export default function StaffWebPage({ path }: { path: string }) {
       return
     }
     if (item.action === 'view-as') {
-      run(`document.documentElement.classList.toggle('theoshift-show-tools')`)
+      run(`(function(){
+        var select=document.getElementById('theoshift-view-as-select');
+        if(select){select.scrollIntoView({behavior:'smooth',block:'center'});select.focus();}
+      })()`)
+      return
+    }
+    if (item.action === 'delete') {
+      run(`(function(){
+        var btn=document.querySelector('[data-app-action="delete"]');
+        if(btn)btn.click();
+      })()`)
     }
   }
 
@@ -237,6 +247,10 @@ export default function StaffWebPage({ path }: { path: string }) {
               onMessage={(event: { nativeEvent: { data: string } }) => {
                 try {
                   const data = JSON.parse(event.nativeEvent.data) as EventMenu & { type?: string }
+                  if (data.type === 'event-deleted') {
+                    router.navigate('/')
+                    return
+                  }
                   if (data.type === 'event-menu' && Array.isArray(data.items)) {
                     setMenu({ current: data.current, items: data.items, actions: data.actions || [] })
                   }

@@ -9,7 +9,9 @@ import EventModulesTab from '../../../components/EventModulesTab'
 import CloneEventModal, { CloneOptions } from '../../../components/CloneEventModal'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
+import { useSession } from 'next-auth/react'
 import Link from 'next/link'
+import { appPrompt } from '../../../lib/ui/prompt'
 
 // Helper function to format date for input[type="date"] without timezone issues
 const formatDateForInput = (dateString: string): string => {
@@ -90,12 +92,13 @@ interface EditEventPageProps {
 
 export default function EditEventPage({ event }: EditEventPageProps) {
   const router = useRouter()
+  const { data: session } = useSession()
   const eventId = event.id
+  const canDelete = (session?.user?.role || '').toUpperCase() === 'ADMIN'
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [showCloneConfirm, setShowCloneConfirm] = useState(false)
   const [cloneError, setCloneError] = useState('')
   const [activeTab, setActiveTab] = useState<'basic' | 'modules' | 'oversight'>('basic')
@@ -520,10 +523,15 @@ export default function EditEventPage({ event }: EditEventPageProps) {
   }
 
   const handleDeleteEvent = async () => {
-    if (!showDeleteConfirm) {
-      setShowDeleteConfirm(true)
-      return
-    }
+    const userInput = await appPrompt({
+      title: 'Delete event permanently?',
+      message: `This will permanently delete "${event.name}" and all related data. This action cannot be undone.`,
+      requiredValue: 'DELETE',
+      inputLabel: 'Type DELETE to confirm',
+      confirmLabel: 'Delete event',
+      tone: 'danger',
+    })
+    if (userInput !== 'DELETE') return
 
     try {
       const response = await fetch(`/api/events/${eventId}`, {
@@ -532,14 +540,14 @@ export default function EditEventPage({ event }: EditEventPageProps) {
       const data = await response.json()
 
       if (data.success) {
+        const bridge = (window as Window & { ReactNativeWebView?: { postMessage: (body: string) => void } }).ReactNativeWebView
+        bridge?.postMessage(JSON.stringify({ type: 'event-deleted' }))
         router.push('/events')
       } else {
         setError(data.error || 'Failed to delete event')
-        setShowDeleteConfirm(false)
       }
     } catch (err) {
       setError('An error occurred while deleting the event')
-      setShowDeleteConfirm(false)
     }
   }
 
@@ -1295,36 +1303,23 @@ export default function EditEventPage({ event }: EditEventPageProps) {
             </div>
 
             {/* Delete Event */}
-            <div className="flex flex-col gap-3 rounded-lg bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            {canDelete ? (
+            <div className="flex flex-col gap-3 rounded-lg bg-red-50 p-4">
               <div className="min-w-0">
                 <h4 className="text-sm font-medium text-red-900">Delete This Event</h4>
                 <p className="text-sm text-red-700 mt-1">
                   Permanently delete this event and all associated data. This action cannot be undone.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={handleDeleteEvent}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                    showDeleteConfirm
-                      ? 'bg-red-700 text-white hover:bg-red-800'
-                      : 'bg-white border border-red-300 text-red-700 hover:bg-red-50'
-                  }`}
-                >
-                  {showDeleteConfirm ? 'Confirm delete' : 'Delete'}
-                </button>
-                {showDeleteConfirm && (
-                  <button
-                    type="button"
-                    onClick={() => setShowDeleteConfirm(false)}
-                    className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-300 transition-colors"
-                  >
-                    Cancel
-                  </button>
-                )}
-              </div>
+              <button
+                type="button"
+                onClick={handleDeleteEvent}
+                className="w-full min-h-[48px] rounded-lg bg-red-600 px-4 py-3 text-base font-semibold text-white hover:bg-red-700 transition-colors"
+              >
+                Delete event
+              </button>
             </div>
+            ) : null}
           </div>
         </div>
       </div>

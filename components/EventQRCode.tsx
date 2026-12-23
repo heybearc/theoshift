@@ -187,24 +187,22 @@ export default function EventQRCode({ eventId, eventName, size = 200 }: EventQRC
                   </p>
 
                   {/* Actions */}
-                  <div className="theoshift-qr-actions flex flex-col sm:flex-row gap-2">
+                  <div className="theoshift-qr-actions flex flex-col gap-2">
                     <button
                       onClick={handleDownload}
-                      className="flex-1 inline-flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
                     >
-                      <span className="mr-2">💾</span>
                       Download
                     </button>
                     <button
                       onClick={handlePrint}
-                      className="flex-1 inline-flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
                     >
-                      <span className="mr-2">🖨️</span>
                       Print
                     </button>
                     <button
                       onClick={() => setShowModal(false)}
-                      className="flex-1 inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700"
+                      className="w-full min-h-[44px] inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700"
                     >
                       Close
                     </button>

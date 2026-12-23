@@ -1,11 +1,13 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* Global styles for TheoShift */
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* Global styles for TheoShift.
+   Keep the reset in @layer base so Tailwind padding and margin utilities still apply.
+   An unlayered * { padding: 0; margin: 0 } rule wins over every utility and collapses the UI. */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 }
 
 html,
@@ -38,8 +40,15 @@ html.theoshift-app .theoshift-fab {
 }
 
 html.theoshift-app main {
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
+  padding: 12px !important;
+  padding-bottom: 20px !important;
+}
+
+html.theoshift-app img[alt="TheoShift Logo"] {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
 }
 
 /* Phone pages: labels stay inside the control, and toolbars stack. */
@@ -112,10 +121,14 @@ html.theoshift-app:not(.theoshift-app-menu) .theoshift-event-chrome.is-open {
   gap: 12px;
 }
 
-/* The newer phone app draws this menu itself. View-as stays a single row. */
+/* The newer phone app draws this menu itself. View-as stays visible as its own row. */
 html.theoshift-app-menu .theoshift-phone-bar,
 html.theoshift-app-menu .theoshift-event-chrome {
   display: none !important;
+}
+
+html.theoshift-app-menu .theoshift-view-as {
+  display: flex !important;
 }
 
 html.theoshift-app-menu.theoshift-show-tools .theoshift-event-chrome {
@@ -126,6 +139,25 @@ html.theoshift-app-menu.theoshift-show-tools .theoshift-event-chrome {
 html.theoshift-app-menu.theoshift-show-tools .theoshift-event-toolbar > :not(.theoshift-view-as),
 html.theoshift-app-menu.theoshift-show-tools .theoshift-section-nav {
   display: none !important;
+}
+
+html.theoshift-app .theoshift-help-nav-links,
+html.theoshift-app .theoshift-help-user-menu {
+  display: none !important;
+}
+
+html.theoshift-app button,
+html.theoshift-app a[class*="rounded"],
+html.theoshift-app select,
+html.theoshift-app input,
+html.theoshift-app textarea {
+  min-height: 44px;
+}
+
+html.theoshift-app input[type="checkbox"],
+html.theoshift-app input[type="radio"] {
+  min-height: 20px;
+  min-width: 20px;
 }
 
 @media print {

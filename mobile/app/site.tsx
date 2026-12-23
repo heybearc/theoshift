@@ -12,6 +12,14 @@ type BrowserHandle = { goBack: () => void }
 
 const Browser = WebView as unknown as ComponentType<Record<string, unknown>>
 
+const hideSiteChrome = `
+  (function () {
+    document.documentElement.classList.add('theoshift-app')
+    document.cookie = 'theoshift_app=1; path=/; SameSite=Lax'
+  })()
+  true
+`
+
 function one(value: string | string[] | undefined): string {
   if (Array.isArray(value)) return value[0] || ''
   return value || ''
@@ -103,6 +111,8 @@ export default function SiteScreen() {
           domStorageEnabled
           setSupportMultipleWindows={false}
           originWhitelist={['https://*', 'http://*']}
+          injectedJavaScriptBeforeContentLoaded={hideSiteChrome}
+          injectedJavaScript={hideSiteChrome}
           onNavigationStateChange={onNavChange}
           onShouldStartLoadWithRequest={(request: { url: string }) => {
             const host = (() => {
