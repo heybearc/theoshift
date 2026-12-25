@@ -111,6 +111,7 @@ export default function MobileFeaturesHelp() {
           Positions is the day board. The older list and grid layout is gone.
           Event <strong>Settings</strong> uses the same pattern for its own sub-sections.
           On a phone, crowded pages keep one <strong>Actions</strong> control instead of a stack of long buttons. Lanyards shows each badge as a card, and the tracking sheet stays behind <strong>Tracking sheet</strong> until you open it.
+          On the event page, choose a volunteer under <strong>View as volunteer</strong> and tap <strong>Start View-As</strong> to open that person's dashboard. Administrators can tap <strong>Delete event</strong> on the event page or in Settings, then type DELETE to confirm.
         </p>
 
         <h3>Hamburger Menu</h3>

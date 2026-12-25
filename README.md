@@ -278,6 +278,7 @@ For issues or questions:
 4. Contact the project maintainer for deployment access
 
 ## 📝 Version History
+- **v4.49.1** (2026-12-25) - Phone layout, view-as, and event delete work again, and release notes stay readable in the app
 - **v4.49.0** (2026-12-18) - Mail goes through Cloudigan Mail, Positions opens the day board, and the phone shows the event QR code and the real event date
 - **v4.48.0** (2026-12-15) - Event chat can send an emoji or a GIF, and the phone opens event sections from Menu
 - **v4.47.1** (2026-12-14) - Oversight opens an event from the list, and the phone keeps one bar at the bottom

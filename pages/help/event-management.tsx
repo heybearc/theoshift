@@ -513,6 +513,31 @@ export default function EventManagementPage({ userRole }: EventManagementProps) 
             </div>
           </div>
 
+          {(userRole === 'ADMIN' || userRole === 'OVERSEER' || userRole === 'ASSISTANT_OVERSEER') && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">👀 View as volunteer</h2>
+              <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                <p className="text-gray-600 mb-3">
+                  Open an event, choose a volunteer under <strong>View as volunteer</strong>, and tap <strong>Start View-As</strong>.
+                  The volunteer dashboard opens so you can see assignments, documents, and chat the way that person sees them.
+                  Tap <strong>Exit Simulation</strong> when you are done. This works on the website and in the phone app.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {userRole === 'ADMIN' && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">🗑️ Delete an event</h2>
+              <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                <p className="text-gray-600 mb-3">
+                  Only an administrator can delete an event. Open the event and tap <strong>Delete event</strong>, or open Settings and use the same button there.
+                  Type DELETE to confirm. This permanently removes the event and its related data. In the phone app, you return to the event list after the event is gone.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Best Practices */}
           <div className="bg-green-50 border border-green-200 rounded-lg p-6">
             <h2 className="text-xl font-semibold text-green-900 mb-4">✅ Best Practices</h2>
