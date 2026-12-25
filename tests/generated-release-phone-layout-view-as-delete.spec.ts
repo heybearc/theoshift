@@ -45,6 +45,7 @@ test.describe('Generated release — phone layout, view-as, delete, release note
     await page.goto(`${BASE_URL}/events/${eventId}`)
     const viewAs = page.locator('#theoshift-view-as-select')
     await expect(viewAs).toBeVisible({ timeout: 15000 })
+    await expect.poll(async () => viewAs.locator('option').count(), { timeout: 15000 }).toBeGreaterThan(1)
 
     const optionCount = await viewAs.locator('option').count()
     expect(optionCount).toBeGreaterThan(1)
@@ -71,11 +72,14 @@ test.describe('Generated release — phone layout, view-as, delete, release note
         eventType: 'CIRCUIT_ASSEMBLY',
         startDate: '2027-06-01',
         endDate: '2027-06-01',
+        startTime: '09:00',
+        endTime: '16:00',
         location: 'Willoughby Assembly Hall',
       },
     })
-    expect(create.ok()).toBeTruthy()
-    const created = await create.json()
+    const createBody = await create.text()
+    expect(create.ok(), createBody).toBeTruthy()
+    const created = JSON.parse(createBody)
     const eventId = created?.data?.id
     expect(eventId).toBeTruthy()
 
