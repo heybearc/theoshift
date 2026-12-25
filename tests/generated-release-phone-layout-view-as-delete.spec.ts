@@ -58,9 +58,12 @@ test.describe('Generated release — phone layout, view-as, delete, release note
     await page.waitForURL(new RegExp(`/volunteer/dashboard\\?.*viewAsVolunteerId=${volunteerId}`), {
       timeout: 20000,
     })
+    await expect(page.getByText(/View-as volunteer simulation is active/i)).toBeVisible({ timeout: 15000 })
     if (volunteerName) {
       const firstName = volunteerName.split(' ')[0]
-      await expect(page.getByText(new RegExp(`Hi, ${firstName}`, 'i'))).toBeVisible({ timeout: 15000 })
+      await expect(page.getByRole('heading', { name: new RegExp(`Welcome, ${firstName}`, 'i') })).toBeVisible({
+        timeout: 15000,
+      })
     }
   })
 
